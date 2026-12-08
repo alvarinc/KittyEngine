@@ -1,34 +1,31 @@
-﻿using System.Windows.Media.Media3D;
+﻿using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Graphics
 {
     public class Rect3DHelper
     {
-        public static Point3D GetCenter(Rect3D bounds)
+        public static GamePoint3 GetCenter(GameBounds3 bounds)
         {
-            return new Point3D(
-                bounds.X + bounds.SizeX / 2,
-                bounds.Y + bounds.SizeY / 2,
-                bounds.Z + bounds.SizeZ / 2);
+            return bounds.Center;
         }
 
-        public static Rect3D CreateBoundingBox(IEnumerable<Rect3D> boundObjects)
+        public static GameBounds3 CreateBoundingBox(IEnumerable<GameBounds3> boundObjects)
         {
-            var first = boundObjects.First();
-            var minX = boundObjects.Min(x => x.X);
-            var minY = boundObjects.Min(x => x.Y);
-            var minZ = boundObjects.Min(x => x.Z);
-            var maxX = boundObjects.Max(x => x.X + x.SizeX);
-            var maxY = boundObjects.Max(x => x.Y + x.SizeY);
-            var maxZ = boundObjects.Max(x => x.Z + x.SizeZ);
+            var bounds = boundObjects.ToList();
+            var minX = bounds.Min(x => x.MinX);
+            var minY = bounds.Min(x => x.MinY);
+            var minZ = bounds.Min(x => x.MinZ);
+            var maxX = bounds.Max(x => x.MaxX);
+            var maxY = bounds.Max(x => x.MaxY);
+            var maxZ = bounds.Max(x => x.MaxZ);
 
-            return new Rect3D()
-            {
-                Location = new Point3D(minX, minY, minZ),
-                SizeX = maxX - minX,
-                SizeY = maxY - minY,
-                SizeZ = maxZ - minZ,
-            };
+            return new GameBounds3(
+                minX,
+                minY,
+                minZ,
+                maxX - minX,
+                maxY - minY,
+                maxZ - minZ);
         }
     }
 }

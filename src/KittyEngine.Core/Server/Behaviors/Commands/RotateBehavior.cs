@@ -1,5 +1,5 @@
 ﻿using KittyEngine.Core.Services.Logging;
-using System.Windows.Media.Media3D;
+using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Server.Behaviors.Commands
 {
@@ -14,30 +14,21 @@ namespace KittyEngine.Core.Server.Behaviors.Commands
 
         public override GameCommandResult OnCommandReceived(GameCommandContext context, GameCommandInput input)
         {
-            if (input.Command != "rotate3d")
+            if (input.Command != GameCommandInput.Rotate3D)
             {
                 return GameCommandResult.None;
             }
 
-            Vector3D _direction;
-            try
-            {
-                _direction = Vector3D.Parse(input.Args["direction"]);
-
-                if (_direction == new Vector3D(0, 0, 0))
-                {
-                    return GameCommandResult.None;
-                }
-            }
-            catch
+            if (!input.TryGetArgument("direction", out var directionValue) ||
+                !GameVector3.TryParse(directionValue, out var direction) ||
+                direction == GameVector3.Zero)
             {
                 return GameCommandResult.None;
             }
 
             var playerState = context.GameState.Players[context.Player.PeerId];
 
-            playerState.LookDirection = _direction;
-            playerState.LookDirection.Normalize();
+            playerState.LookDirection = direction.Normalize();
 
             _logger.Log(LogLevel.Info, $"[Server] Player {context.Player.PeerId} : {playerState.Name} look to: {playerState.LookDirection}");
 

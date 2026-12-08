@@ -5,6 +5,8 @@ using KittyEngine.Core.Graphics.Models.Builders;
 using KittyEngine.Core.Graphics.Renderer;
 using KittyEngine.Core.Graphics;
 using KittyEngine.Core.Physics;
+using KittyEngine.Core.Physics.Collisions;
+using KittyEngine.Core.Physics.Collisions.BVH;
 using KittyEngine.Core.Services.Configuration;
 using KittyEngine.Core.Services.IoC;
 using KittyEngine.Core.Services.Logging.Conenctors;
@@ -41,6 +43,8 @@ namespace KittyEngine.Core.Client.Behaviors.Compositions
 
             // State
             container.Register<ClientState>(ServiceBehavior.Scoped);
+            container.Register<IRenderSnapshotChannel, LatestRenderSnapshotChannel>(ServiceBehavior.Scoped);
+            container.Register<IClientPerformanceMetrics, ClientPerformanceMetrics>(ServiceBehavior.Scoped);
 
             // Behaviors
             container.Register<IClientBehaviorContainer, ClientBehaviorContainer>(ServiceBehavior.Scoped);
@@ -56,6 +60,9 @@ namespace KittyEngine.Core.Client.Behaviors.Compositions
 
             // Physics
             container.Register<IPrimitiveMoveService, PrimitiveMoveService>(ServiceBehavior.Scoped);
+            container.Register<ICollisionManager, CollisionManager>(ServiceBehavior.Scoped);
+            container.Register<IMapCollisionBuilder, MapCollisionBuilder>(ServiceBehavior.Scoped);
+            container.Register<IMovementSimulationService, MovementSimulationService>(ServiceBehavior.Scoped);
 
             // Maps
             container.Register<IContentService, ContentService>(ServiceBehavior.Scoped);

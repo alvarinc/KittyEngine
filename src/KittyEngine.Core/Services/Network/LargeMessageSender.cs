@@ -7,12 +7,21 @@ namespace KittyEngine.Core.Services.Network
     public class LargeMessageSender
     {
         private const int MaxChunkSize = 1024;
+        private const int MaxMessageSize = 4096 * MaxChunkSize;
         private Dictionary<string, Dictionary<ushort, byte[]>> sentMessages = new Dictionary<string, Dictionary<ushort, byte[]>>();
 
         // Compress and send a large message in chunks
         public void SendLargeMessage(NetPeer peer, byte[] data)
         {
+            ArgumentNullException.ThrowIfNull(peer);
+            ArgumentNullException.ThrowIfNull(data);
+
             byte[] compressedData = DataUtils.Compress(data);
+            if (compressedData.Length > MaxMessageSize)
+            {
+                throw new ArgumentException("The message exceeds the maximum supported size.", nameof(data));
+            }
+
             ushort totalChunks = (ushort)((compressedData.Length + MaxChunkSize - 1) / MaxChunkSize);
             string checksum = DataUtils.GenerateChecksum(compressedData);
 

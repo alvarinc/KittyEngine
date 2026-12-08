@@ -1,13 +1,13 @@
 ﻿
-using System.Windows.Media.Media3D;
+using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Physics
 {
     public interface IPrimitiveMoveService
     {
-        Vector3D GetMoveLongitudinal(IRigidBody body, double moveStep);
-        Vector3D GetMoveLateral(IRigidBody body, double moveStep);
-        Vector3D GetHorizontalRotation(IRigidBody body, double angleInDegree);
-        Vector3D GetVerticalRotation(IRigidBody body, double angleInDegree);
+        GameVector3 GetMoveLongitudinal(IRigidBody body, double moveStep);
+        GameVector3 GetMoveLateral(IRigidBody body, double moveStep);
+        GameVector3 GetHorizontalRotation(IRigidBody body, double angleInDegree);
+        GameVector3 GetVerticalRotation(IRigidBody body, double angleInDegree);
     }
 }

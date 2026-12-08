@@ -3,6 +3,7 @@ using KittyEngine.Core.Graphics;
 using System.Windows.Media.Media3D;
 using KittyEngine.Core.Graphics.Models.Builders;
 using KittyEngine.Core.Services.Logging;
+using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Physics.Collisions
 {
@@ -32,7 +33,7 @@ namespace KittyEngine.Core.Physics.Collisions
             var manager = new SATCollisionManager();
             var movedBodyTriangles = Triangle3DHelper.CreateTriangles(movedBodyRect3D);
 
-            var moveDirection = new Vector3D(parameters.MoveDirection.X, parameters.MoveDirection.Y, parameters.MoveDirection.Z);
+            var moveDirection = ToMediaVector(parameters.MoveDirection);
             moveDirection.Normalize();
 
             var objectCounter = 0;
@@ -55,14 +56,18 @@ namespace KittyEngine.Core.Physics.Collisions
             return result;
         }
 
-        public List<Point3D> GetCollidedPoints(CollisionDetectionParameters parameters, CollisionResult collisionResult)
+        public List<GamePoint3> GetCollidedPoints(CollisionDetectionParameters parameters, CollisionResult collisionResult)
         {
             var collidedTriangles = collisionResult.Collisions.SelectMany(x => x.CollidedTriangles).ToList();
             var movedBodyRect3D = parameters.RigidBody.GetBounds(parameters.RigidBody.Position + parameters.MoveDirection);
 
-            var intersectionPoints = Intersections.GetIntersectionPoints(movedBodyRect3D, collidedTriangles);
-            var insideVertices = Intersections.GetVerticesInsideRect3D(movedBodyRect3D, collidedTriangles);
-            var points = intersectionPoints.Union(insideVertices).Distinct().ToList();
+            var mediaBounds = ToMediaBounds(movedBodyRect3D);
+            var intersectionPoints = Intersections.GetIntersectionPoints(mediaBounds, collidedTriangles);
+            var insideVertices = Intersections.GetVerticesInsideRect3D(mediaBounds, collidedTriangles);
+            var points = intersectionPoints.Union(insideVertices)
+                .Distinct()
+                .Select(point => new GamePoint3(point.X, point.Y, point.Z))
+                .ToList();
 
             return points;
         }
@@ -80,7 +85,7 @@ namespace KittyEngine.Core.Physics.Collisions
             if (heightDifference > 0 && heightDifference <= maxStairHeight)
             {
                 // Adjust move direction to simulate climbing
-                var adjustedDirection = parameters.MoveDirection + new Vector3D(0, heightDifference + .1, 0);
+                var adjustedDirection = parameters.MoveDirection + new GameVector3(0, heightDifference + .1, 0);
 
                 // Check if the adjusted move is free of collisions
                 var adjustedMoveParameters = new CollisionDetectionParameters
@@ -107,14 +112,12 @@ namespace KittyEngine.Core.Physics.Collisions
         {
             var collidedTriangles = collisionResult.Collisions.SelectMany(x => x.CollidedTriangles).ToList();
             var slidableTriangles = collidedTriangles.Where(x => IsSlidableTriangle(x, parameters.MoveDirection));
-            var nearestTriangles = Graphics.Geometry3D.SortTrianglesByNearest(slidableTriangles, parameters.RigidBody.Position);
-
             var alternateSlidingDirection1 = parameters.MoveDirection;
             var alternateSlidingDirection2 = parameters.MoveDirection;
             foreach (var triangle in slidableTriangles)
             {
-                var normal = triangle.FaceNormal;
-                alternateSlidingDirection1 = alternateSlidingDirection1 - Vector3D.DotProduct(alternateSlidingDirection1, normal) * normal;
+                var normal = new GameVector3(triangle.FaceNormal.X, triangle.FaceNormal.Y, triangle.FaceNormal.Z);
+                alternateSlidingDirection1 = alternateSlidingDirection1 - alternateSlidingDirection1.Dot(normal) * normal;
 
                 if (alternateSlidingDirection2 == parameters.MoveDirection)
                 {
@@ -131,10 +134,10 @@ namespace KittyEngine.Core.Physics.Collisions
             return result;
         }
 
-        private WallSlidingResult CanWallSlide(CollisionDetectionParameters parameters, Vector3D alternateSlidingDirection1)
+        private WallSlidingResult CanWallSlide(CollisionDetectionParameters parameters, GameVector3 alternateSlidingDirection1)
         {
             var result = new WallSlidingResult();
-            var slidingAngle = Vector3D.AngleBetween(parameters.MoveDirection, alternateSlidingDirection1);
+            var slidingAngle = GameVector3.AngleBetween(parameters.MoveDirection, alternateSlidingDirection1);
             if (alternateSlidingDirection1 != parameters.MoveDirection && slidingAngle <= 90)
             {
                 var nearestMoveParameters = new CollisionDetectionParameters
@@ -156,11 +159,18 @@ namespace KittyEngine.Core.Physics.Collisions
             return result;
         }
 
-        private bool IsSlidableTriangle(Triangle3D triangle, Vector3D moveDirection)
+        private bool IsSlidableTriangle(Triangle3D triangle, GameVector3 moveDirection)
         {
-            var collisionAngle = Math.Round(Vector3D.AngleBetween(triangle.FaceNormal, moveDirection));
+            var normal = new GameVector3(triangle.FaceNormal.X, triangle.FaceNormal.Y, triangle.FaceNormal.Z);
+            var collisionAngle = Math.Round(GameVector3.AngleBetween(normal, moveDirection));
             return collisionAngle < 90;
         }
+
+        private static Vector3D ToMediaVector(GameVector3 vector) =>
+            new(vector.X, vector.Y, vector.Z);
+
+        private static Rect3D ToMediaBounds(GameBounds3 bounds) =>
+            new(bounds.X, bounds.Y, bounds.Z, bounds.Width, bounds.Height, bounds.Depth);
 
         private List<Triangle3D> CreateTrianglesAndTransform(LayeredModel3D model)
         {

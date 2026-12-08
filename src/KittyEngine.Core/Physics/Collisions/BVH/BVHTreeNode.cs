@@ -1,6 +1,6 @@
 ﻿using KittyEngine.Core.Graphics;
+using KittyEngine.Game.Math;
 using System.Collections.Generic;
-using System.Windows.Media.Media3D;
 
 namespace KittyEngine.Core.Physics.Collisions.BVH
 {
@@ -10,8 +10,8 @@ namespace KittyEngine.Core.Physics.Collisions.BVH
     /// <typeparam name="TModel3DReference">Type referencing data linked to your 3D model</typeparam>
     public class BVHTreeNode<TModel3DReference>
     {
-        public Rect3D Bounds { get; set; }
-        public Point3D Center { get; set; }
+        public GameBounds3 Bounds { get; set; }
+        public GamePoint3 Center { get; set; }
         public TModel3DReference Model3D { get; set; }
 
         public BVHTreeNode<TModel3DReference> Left { get; set; }
@@ -33,7 +33,7 @@ namespace KittyEngine.Core.Physics.Collisions.BVH
         /// </summary>
         /// <param name="rect">Bound box used to test collisions</param>
         /// <returns>List of collided BVH leaf nodes</returns>
-        public List<BVHTreeNode<TModel3DReference>> GetIntersected(Rect3D rect)
+        public List<BVHTreeNode<TModel3DReference>> GetIntersected(GameBounds3 rect)
         {
             var list = new List<BVHTreeNode<TModel3DReference>>();
             if (rect.IntersectsWith(Bounds))

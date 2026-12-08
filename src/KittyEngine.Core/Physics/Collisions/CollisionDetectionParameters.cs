@@ -1,6 +1,6 @@
 ﻿using KittyEngine.Core.Graphics.Models.Builders;
 using KittyEngine.Core.Physics.Collisions.BVH;
-using System.Windows.Media.Media3D;
+using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Physics.Collisions
 {
@@ -9,6 +9,6 @@ namespace KittyEngine.Core.Physics.Collisions
         public BVHTreeNode<LayeredModel3D> MapBvhTree { get; set; }
 
         public IRigidBody RigidBody { get; set; }
-        public Vector3D MoveDirection { get; set; }
+        public GameVector3 MoveDirection { get; set; }
     }
 }

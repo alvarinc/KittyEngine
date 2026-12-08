@@ -7,6 +7,8 @@ namespace KittyEngine.Core.Services
         private Stopwatch _totalStopwatch;
         private Stopwatch _deltaStopwatch;
 
+        public TimeSpan? FixedDeltaTime { get; set; }
+
         public GameTime()
         {
             _totalStopwatch = new Stopwatch();
@@ -17,6 +19,7 @@ namespace KittyEngine.Core.Services
         {
             _totalStopwatch.Reset();
             _deltaStopwatch.Reset();
+            Tick = 0;
         }
 
         public void Restart()
@@ -42,7 +45,13 @@ namespace KittyEngine.Core.Services
             _deltaStopwatch.Restart();
         }
 
-        public TimeSpan DeltaTime => _deltaStopwatch.Elapsed;
+        public void AdvanceTick()
+        {
+            Tick++;
+        }
+
+        public long Tick { get; private set; }
+        public TimeSpan DeltaTime => FixedDeltaTime ?? _deltaStopwatch.Elapsed;
         public TimeSpan TotalTime => _totalStopwatch.Elapsed;
     }
 }

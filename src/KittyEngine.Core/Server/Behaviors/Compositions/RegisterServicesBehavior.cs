@@ -3,6 +3,7 @@ using KittyEngine.Core.Graphics.Assets.Maps;
 using KittyEngine.Core.Graphics.Models.Builders;
 using KittyEngine.Core.Physics;
 using KittyEngine.Core.Physics.Collisions;
+using KittyEngine.Core.Physics.Collisions.BVH;
 using KittyEngine.Core.Services.Configuration;
 using KittyEngine.Core.Services.IoC;
 using KittyEngine.Core.Services.Logging;
@@ -46,6 +47,8 @@ namespace KittyEngine.Core.Server.Behaviors.Compositions
             container.Register<IImageAssetProvider, ImageAssetProvider>(ServiceBehavior.Scoped);
             container.Register<ILayeredModel3DFactory, LayeredModel3DFactory>(ServiceBehavior.Scoped);
             container.Register<ICollisionManager, CollisionManager>(ServiceBehavior.Scoped);
+            container.Register<IMovementSimulationService, MovementSimulationService>(ServiceBehavior.Scoped);
+            container.Register<IMapCollisionBuilder, MapCollisionBuilder>(ServiceBehavior.Scoped);
 
             // Entry point
             container.Register<Server>(ServiceBehavior.Scoped);

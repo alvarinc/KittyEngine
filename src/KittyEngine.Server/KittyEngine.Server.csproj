@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -8,8 +8,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\KittyEngine.Client\KittyEngine.Client.csproj" />
     <ProjectReference Include="..\KittyEngine.SampleMaps\KittyEngine.SampleMaps.csproj" />
   </ItemGroup>
 
 </Project>
+
+

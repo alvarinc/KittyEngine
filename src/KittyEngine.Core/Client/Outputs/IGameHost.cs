@@ -10,5 +10,7 @@ namespace KittyEngine.Core.Client.Outputs
         Viewport3D Viewport3D { get; }
 
         UserControl HostControl { get; }
+
+        void SetRenderCallback(Action callback);
     }
 }

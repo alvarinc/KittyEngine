@@ -13,7 +13,7 @@ namespace KittyEngine.Core.Server.Behaviors.Commands
 
         public override GameCommandResult OnCommandReceived(GameCommandContext context, GameCommandInput input)
         {
-            if (input.Command != "exit")
+            if (input.Command != GameCommandInput.Exit)
             {
                 return GameCommandResult.None;
             }

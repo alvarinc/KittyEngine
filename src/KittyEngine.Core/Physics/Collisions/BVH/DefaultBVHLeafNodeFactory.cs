@@ -1,5 +1,6 @@
 ﻿using KittyEngine.Core.Graphics.Models.Builders;
 using KittyEngine.Core.Graphics.Models.Definitions;
+using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Physics.Collisions.BVH
 {
@@ -25,7 +26,13 @@ namespace KittyEngine.Core.Physics.Collisions.BVH
                 yield return new BVHTreeNodeInfos<LayeredModel3D>
                 {
                     Model3D = layeredModel,
-                    Bounds = bounds
+                    Bounds = new GameBounds3(
+                        bounds.X,
+                        bounds.Y,
+                        bounds.Z,
+                        bounds.SizeX,
+                        bounds.SizeY,
+                        bounds.SizeZ)
                 };
             }
         }

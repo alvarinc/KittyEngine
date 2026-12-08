@@ -1,4 +1,4 @@
-﻿using System.Windows.Media.Media3D;
+﻿using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Physics.Collisions.BVH
 {
@@ -8,7 +8,7 @@ namespace KittyEngine.Core.Physics.Collisions.BVH
     /// <typeparam name="TModel3DReference">Type referencing data linked to your 3D model</typeparam>
     public class BVHTreeNodeInfos<TModel3DReference>
     {
-        public Rect3D Bounds { get; set; }
+        public GameBounds3 Bounds { get; set; }
         public TModel3DReference Model3D { get; set; }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using System.Windows.Media.Media3D;
+using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Graphics
 {
@@ -94,6 +95,17 @@ namespace KittyEngine.Core.Graphics
             meshes.Add(new Triangle3D(p2, p0, p1));
 
             return meshes;
+        }
+
+        public static List<Triangle3D> CreateTriangles(GameBounds3 bounds)
+        {
+            return CreateTriangles(new Rect3D(
+                bounds.X,
+                bounds.Y,
+                bounds.Z,
+                bounds.Width,
+                bounds.Height,
+                bounds.Depth));
         }
 
         public static List<Triangle3D> CreateTriangles(Rect3D rect)

@@ -1,6 +1,5 @@
 ﻿using KittyEngine.Core.Client.Outputs;
 using KittyEngine.Core.Graphics;
-using KittyEngine.Core.State;
 
 namespace KittyEngine.Core.Terminal.Renderer
 {
@@ -13,9 +12,9 @@ namespace KittyEngine.Core.Terminal.Renderer
             _host = host;
         }
 
-        public void RenderFrame(GameState _gameState, string playerId)
+        public void RenderFrame(RenderSnapshot snapshot)
         {
-            var player = _gameState.GetPlayer(playerId);
+            var player = snapshot.Players.FirstOrDefault(x => x.Guid == snapshot.LocalPlayerId);
             if (player == null)
             {
                 Console.WriteLine(">  Not on map yet.");

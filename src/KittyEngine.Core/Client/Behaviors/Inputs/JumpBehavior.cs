@@ -1,9 +1,9 @@
-﻿using KittyEngine.Core.Client.Input.WPFKeyboard;
 using KittyEngine.Core.Physics;
 using KittyEngine.Core.Server;
 using KittyEngine.Core.State;
+using KittyEngine.Core.Client.Input.WPFKeyboard;
+using KittyEngine.Game.Math;
 using System.Windows.Input;
-using System.Windows.Media.Media3D;
 
 namespace KittyEngine.Core.Client.Behaviors.Inputs
 {
@@ -19,7 +19,7 @@ namespace KittyEngine.Core.Client.Behaviors.Inputs
         public override GameCommandInput OnKeyboardEvent(GameState gameState, string playerId, KeyboardInput input)
         {
             var player = gameState.GetPlayer(playerId);
-            if (player == null || !player.IsGrounded)
+            if (player == null)
             {
                 return null;
             }
@@ -32,9 +32,9 @@ namespace KittyEngine.Core.Client.Behaviors.Inputs
 
             var jump = pressedKeys.Contains(Key.Space);
 
-            if (jump)
+            if (jump && player.IsGrounded)
             {
-                var zeroVector = new Vector3D(0, 0, 0);
+                var zeroVector = GameVector3.Zero;
 
                 var moveForwardVector = moveForward ? _primitiveMoveService.GetMoveLongitudinal(player, 1) : zeroVector;
                 var moveBackwardVector = moveBackward ? _primitiveMoveService.GetMoveLongitudinal(player, -1) : zeroVector;
@@ -45,7 +45,7 @@ namespace KittyEngine.Core.Client.Behaviors.Inputs
 
                 if (direction != zeroVector)
                 {
-                    direction.Normalize();
+                    direction = direction.Normalize();
                 }
 
                 return new GameCommandInput("jump")
@@ -53,6 +53,26 @@ namespace KittyEngine.Core.Client.Behaviors.Inputs
             }
 
             return null;
+        }
+
+        public override void ApplyPrediction(GameState gameState, string playerId, GameCommandInput input)
+        {
+            if (input.Command != GameCommandInput.Jump ||
+                !input.TryGetArgument("direction", out var directionValue) ||
+                !GameVector3.TryParse(directionValue, out var direction))
+            {
+                return;
+            }
+
+            var player = gameState.GetPlayer(playerId);
+            if (player == null || !player.IsGrounded)
+            {
+                return;
+            }
+
+            player.Velocity = direction;
+            player.VerticalVelocity = 60;
+            player.IsGrounded = false;
         }
     }
 }

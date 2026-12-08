@@ -1,15 +1,12 @@
 ﻿
 using KittyEngine.Core.Physics.Collisions;
 using KittyEngine.Core.State;
-using System.Windows.Media.Media3D;
+using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Physics
 {
     public class PhysicsEngine : IPhysicsEngine
     {
-        private const double Gravity = -9.80665; // Gravity acceleration (m/s^2)
-        private const double MaxFallSpeed = -50.0; // Terminal velocity
-
         private ICollisionManager _collisionManager;
 
         public PhysicsEngine(ICollisionManager collisionManager)
@@ -20,8 +17,8 @@ namespace KittyEngine.Core.Physics
         public bool UpdatePhysics(GameState gameState, double deltaTimeInMilliseconds)
         {
             var updated = false;
-            double deltaTime = deltaTimeInMilliseconds / 100.0; // Convert milliseconds to seconds
-            var zeroVector = new Vector3D(0, 0, 0);
+            double deltaTime = Math.Max(0, deltaTimeInMilliseconds) / 1000.0; // Convert milliseconds to seconds
+            var zeroVector = GameVector3.Zero;
 
             // Update physics here
             foreach (var player in gameState.Players.Values)
@@ -38,7 +35,7 @@ namespace KittyEngine.Core.Physics
                         var groundCollisionParams = new CollisionDetectionParameters
                         {
                             RigidBody = player,
-                            MoveDirection = new Vector3D(0, -1, 0),
+                            MoveDirection = new GameVector3(0, -1, 0),
                             MapBvhTree = gameState.MapBvhTree
                         };
 
@@ -49,7 +46,7 @@ namespace KittyEngine.Core.Physics
                             var points = _collisionManager.GetCollidedPoints(groundCollisionParams, groundCollisionResult);
                             var highestY = points.Count > 0 ? points.Max(x => x.Y) : groundCollisionParams.RigidBody.Position.Y;
 
-                            player.Position = new Point3D(player.Position.X, highestY + .1, player.Position.Z);
+                            player.Position = new GamePoint3(player.Position.X, highestY + .1, player.Position.Z);
                             player.Velocity = zeroVector;
                         }
 
@@ -67,7 +64,7 @@ namespace KittyEngine.Core.Physics
                 if (!player.IsGrounded)
                 {
                     // Apply gravity
-                    player.VerticalVelocity += Gravity * deltaTime;
+                    player.VerticalVelocity += PhysicsConstants.Gravity * deltaTime;
 
                     if (player.Velocity != zeroVector)
                     {
@@ -80,13 +77,13 @@ namespace KittyEngine.Core.Physics
                     }
 
                     // Clamp to terminal velocity
-                    if (player.VerticalVelocity < MaxFallSpeed)
+                    if (player.VerticalVelocity < PhysicsConstants.MaxFallSpeed)
                     {
-                        player.VerticalVelocity = MaxFallSpeed;
+                        player.VerticalVelocity = PhysicsConstants.MaxFallSpeed;
                     }
 
                     // Update vertical position
-                    var verticalMove = new Vector3D(0, player.VerticalVelocity * deltaTime, 0);
+                    var verticalMove = new GameVector3(0, player.VerticalVelocity * deltaTime, 0);
 
                     // Perform collision detection for vertical movement
                     var collisionParams = new CollisionDetectionParameters
@@ -99,7 +96,7 @@ namespace KittyEngine.Core.Physics
 
                     if (collisionResult.HasCollision && player.VerticalVelocity > 0)
                     {
-                        player.VerticalVelocity = Gravity * deltaTime;
+                        player.VerticalVelocity = PhysicsConstants.Gravity * deltaTime;
                         player.Velocity = zeroVector;
                     }
                     else if (collisionResult.HasCollision && player.VerticalVelocity < 0)
@@ -113,7 +110,7 @@ namespace KittyEngine.Core.Physics
                         var highestY = points.Count > 0 ? points.Max(x => x.Y) : collisionParams.RigidBody.Position.Y;
 
                         // Adjust position to rest on the ground
-                        player.Position = new Point3D(player.Position.X, highestY + .1, player.Position.Z);
+                        player.Position = new GamePoint3(player.Position.X, highestY + .1, player.Position.Z);
                     }
                     else
                     {

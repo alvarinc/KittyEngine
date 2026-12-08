@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Library</OutputType>
@@ -21,6 +21,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\KittyEngine.Contracts\KittyEngine.Contracts.csproj" />
+    <ProjectReference Include="..\KittyEngine.Game\KittyEngine.Game.csproj" />
     <PackageReference Include="LiteNetLib" Version="1.3.1" />
     <PackageReference Include="Microsoft.AspNetCore.JsonPatch" Version="9.0.0" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.1" />
@@ -42,3 +44,8 @@
   </ItemGroup>
 
 </Project>
+
+
+
+
+

@@ -1,5 +1,6 @@
 ﻿using KittyEngine.Core.Services.Logging;
-using System.Windows.Media.Media3D;
+using KittyEngine.Game.Math;
+using KittyEngine.Core.Physics;
 
 namespace KittyEngine.Core.Server.Behaviors.Commands
 {
@@ -16,18 +17,13 @@ namespace KittyEngine.Core.Server.Behaviors.Commands
         {
             var results = new GameCommandResult();
 
-            if (input.Command != "jump")
+            if (input.Command != GameCommandInput.Jump)
             {
                 return results;
             }
 
-            Vector3D direction;
-
-            try
-            {
-                direction = Vector3D.Parse(input.Args["direction"]);
-            }
-            catch
+            if (!input.TryGetArgument("direction", out var directionValue) ||
+                !GameVector3.TryParse(directionValue, out var direction))
             {
                 return results;
             }
@@ -39,7 +35,7 @@ namespace KittyEngine.Core.Server.Behaviors.Commands
             }
 
             playerState.Velocity = direction;
-            playerState.VerticalVelocity = 20;
+            playerState.VerticalVelocity = 60;
             playerState.IsGrounded = false;
 
             _logger.Log(LogLevel.Info, $"[Server] Player {context.Player.PeerId} : {playerState.Name} jump");

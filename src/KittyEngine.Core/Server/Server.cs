@@ -1,10 +1,10 @@
 ﻿namespace KittyEngine.Core.Server
 {
+    using KittyEngine.Contracts;
     using KittyEngine.Core.Services.Configuration;
     using KittyEngine.Core.Services.Logging;
     using KittyEngine.Core.Services.Network;
     using LiteNetLib;
-    using Newtonsoft.Json;
     using System;
 
     public class Server
@@ -16,12 +16,14 @@
         private ILogger _logger;
         private IConfigurationService _configuration;
         private IServerGameLogic _gameLogic;
+        private readonly IMessageSerializer _serializer;
 
         public Server(ILogger logger, IConfigurationService configuration, IServerGameLogic gameLogic)
         {
             _logger = logger;
             _configuration = configuration;
             _gameLogic = gameLogic;
+            _serializer = new JsonMessageSerializer();
 
             ConfigureServer();
         }
@@ -38,21 +40,52 @@
                 port = _configuration.GetDefaultServer().Port;
             }
 
+            token.ThrowIfCancellationRequested();
             _server.Start(port);
 
-            var gameTime = new Services.GameTime();
-            gameTime.Start();
-
-            _gameLogic.OnStartGame();
-
-            while (!token.IsCancellationRequested)
+            var gameTime = new Services.GameTime
             {
-                _gameLogic.GameLoop(gameTime);
+                FixedDeltaTime = TimeSpan.FromSeconds(1.0 / 60.0)
+            };
+            gameTime.Start();
+            var tickStopwatch = System.Diagnostics.Stopwatch.StartNew();
+            var nextTickMilliseconds = tickStopwatch.Elapsed.TotalMilliseconds;
+            var gameStarted = false;
+
+            try
+            {
+                _gameLogic.OnStartGame();
+                gameStarted = true;
+
+                while (!token.IsCancellationRequested)
+                {
+                    var sleepMilliseconds = nextTickMilliseconds - tickStopwatch.Elapsed.TotalMilliseconds;
+                    if (sleepMilliseconds > 0)
+                    {
+                        token.WaitHandle.WaitOne(TimeSpan.FromMilliseconds(Math.Min(sleepMilliseconds, 5)));
+                        continue;
+                    }
+
+                    gameTime.AdvanceTick();
+                    _gameLogic.GameLoop(gameTime);
+                    nextTickMilliseconds += gameTime.FixedDeltaTime.Value.TotalMilliseconds;
+
+                    if (tickStopwatch.Elapsed.TotalMilliseconds - nextTickMilliseconds > gameTime.FixedDeltaTime.Value.TotalMilliseconds * 4)
+                    {
+                        nextTickMilliseconds = tickStopwatch.Elapsed.TotalMilliseconds;
+                    }
+                }
             }
+            finally
+            {
+                if (gameStarted)
+                {
+                    _gameLogic.OnStopGame();
+                }
 
-            _gameLogic.OnStopGame();
-
-            _server.Stop();
+                _server.Stop();
+                _logger.Log(LogLevel.Info, "[Server] Stopped.");
+            }
         }
 
         public void SendMessage(GameCommandInput input)
@@ -62,17 +95,16 @@
 
         private void OnCompleteMessageReceived(NetPeer peer, string checksum, byte[] completeMessage)
         {
-            var message = System.Text.Encoding.UTF8.GetString(completeMessage);
-            _logger.Log(LogLevel.Info, $"[Server] Player {peer.Id} : command {message}");
             GameCommandInput input = null;
 
             try
             {
-                input = JsonConvert.DeserializeObject<GameCommandInput>(message);
+                var message = _serializer.Deserialize<GameCommandMessage>(completeMessage, "game-command");
+                input = GameCommandMessageMapper.ToDomain(message);
             }
             catch (Exception ex)
             {
-                _logger.Log(LogLevel.Info, $"[Server] invalid message from {peer.Id}");
+                _logger.Log(LogLevel.Warn, $"[Server] Invalid message from {peer.Id}: {ex.Message}");
             }
 
             if (input != null)
@@ -88,7 +120,7 @@
 
             _listener = new EventBasedNetListener();
             _server = new NetManager(_listener);
-            _gameLogic.Bind(new NetworkAdapter(_server));
+            _gameLogic.Bind(new NetworkAdapter(_server, _serializer));
 
             _listener.ConnectionRequestEvent += request =>
             {
@@ -103,16 +135,20 @@
                 _gameLogic.OnClientConnected(peer);
             };
 
+            _listener.PeerDisconnectedEvent += (peer, disconnectInfo) =>
+            {
+                _gameLogic.OnClientDisconnected(peer);
+            };
+
             _listener.NetworkReceiveEvent += (peer, reader, channel, deliveryMethod) =>
             {
                 try
                 {
-                    Console.WriteLine($"Received data on channel {channel} from {peer} using {deliveryMethod}");
-                    _largeMessageReceiver.OnNetworkReceive(peer, reader, deliveryMethod); // Delegate to existing handling
+                    _largeMessageReceiver.OnNetworkReceive(peer, reader, deliveryMethod);
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine($"Error processing data on channel {channel}: {ex.Message}");
+                    _logger.Log(LogLevel.Warn, $"[Server] Error processing data on channel {channel}: {ex.Message}");
                 }
             };
         }

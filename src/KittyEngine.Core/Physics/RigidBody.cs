@@ -1,18 +1,18 @@
-﻿using System.Windows.Media.Media3D;
+﻿using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Physics
 {
     public class RigidBody : IRigidBody
     {
-        public Point3D Position { get; set; }
-        public Vector3D LookDirection { get; set; }
-        public Vector3D UpDirection { get; set; }
+        public GamePoint3 Position { get; set; } = GamePoint3.Origin;
+        public GameVector3 LookDirection { get; set; } = new(0, 0, -1);
+        public GameVector3 UpDirection { get; set; } = new(0, 1, 0);
 
         public double SizeX { get; set; }
         public double SizeY { get; set; }
         public double SizeZ { get; set; }
 
-        public Vector3D Velocity { get; set; }
+        public GameVector3 Velocity { get; set; } = GameVector3.Zero;
         public double VerticalVelocity { get; set; }
         public bool IsGrounded { get; set; }
 
@@ -27,15 +27,17 @@ namespace KittyEngine.Core.Physics
             SizeX = body.SizeX;
             SizeY = body.SizeY;
             SizeZ = body.SizeZ;
+            Velocity = body.Velocity;
+            IsGrounded = body.IsGrounded;
         }
 
-        public Rect3D GetBounds(Point3D position)
+        public GameBounds3 GetBounds(GamePoint3 position)
         {
             var originX = position.X - SizeX / 2d;
             var originY = position.Y;
             var originZ = position.Z - SizeZ / 2d;
 
-            return new Rect3D(originX, originY, originZ, SizeX, SizeY, SizeZ);
+            return new GameBounds3(originX, originY, originZ, SizeX, SizeY, SizeZ);
         }
     }
 }

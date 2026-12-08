@@ -1,20 +1,20 @@
-﻿using System.Windows.Media.Media3D;
+﻿using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Physics
 {
     public interface IRigidBody
     {
-        Point3D Position { get; set; }
-        Vector3D LookDirection { get; set; }
-        Vector3D UpDirection { get; set; }
+        GamePoint3 Position { get; set; }
+        GameVector3 LookDirection { get; set; }
+        GameVector3 UpDirection { get; set; }
 
         double SizeX { get; set; }
         double SizeY { get; set; }
         double SizeZ { get; set; }
 
-        Vector3D Velocity { get; set; }
+        GameVector3 Velocity { get; set; }
         bool IsGrounded { get; set; }
 
-        Rect3D GetBounds(Point3D position);
+        GameBounds3 GetBounds(GamePoint3 position);
     }
 }

@@ -1,9 +1,6 @@
-﻿using LiteNetLib.Utils;
-using LiteNetLib;
-using Newtonsoft.Json;
+﻿using LiteNetLib;
 using KittyEngine.Core.Server;
 using KittyEngine.Core.Services.Network;
-using System.Text;
 
 namespace KittyEngine.Core.Client
 {
@@ -11,13 +8,16 @@ namespace KittyEngine.Core.Client
     {
         private NetManager _client;
         private LargeMessageSender _largeMessageSender;
+        private readonly IMessageSerializer _serializer;
+        private long _nextCommandSequence;
 
-        public int PeerId => _client.FirstPeer.Id;
+        public int? PeerId => _client.FirstPeer?.Id;
 
-        public NetworkAdapter(NetManager client)
+        public NetworkAdapter(NetManager client, IMessageSerializer? serializer = null)
         {
             _client = client;
             _largeMessageSender = new LargeMessageSender();
+            _serializer = serializer ?? new JsonMessageSerializer();
         }
 
         public void HandleServerEvents()
@@ -29,10 +29,13 @@ namespace KittyEngine.Core.Client
         {
             if (input != null && _client != null && _client.FirstPeer != null && _client.FirstPeer.ConnectionState == ConnectionState.Connected)
             {
-                var writer = new NetDataWriter();
-                var json = JsonConvert.SerializeObject(input);
+                if (input.CommandSequence <= 0)
+                {
+                    input.CommandSequence = ++_nextCommandSequence;
+                }
 
-                var data = Encoding.UTF8.GetBytes(json);
+                var message = GameCommandMessageMapper.ToContract(input);
+                var data = _serializer.Serialize(message, "game-command");
                 _largeMessageSender.SendLargeMessage(_client.FirstPeer, data);
             }
         }

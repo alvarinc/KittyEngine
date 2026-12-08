@@ -1,0 +1,22 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/Samples/">
+    <Project Path="KittyEngine.Client/KittyEngine.Client.csproj" />
+    <Project Path="KittyEngine.SampleGame/KittyEngine.SampleGame.csproj" />
+    <Project Path="KittyEngine.SampleMaps/KittyEngine.SampleMaps.csproj" />
+    <Project Path="KittyEngine.Server/KittyEngine.Server.csproj" />
+  </Folder>
+  <Project Path="../tests/KittyEngine.Core.Tests/KittyEngine.Core.Tests.csproj" />
+  <Project Path="KittyEngine.Contracts/KittyEngine.Contracts.csproj" />
+  <Project Path="KittyEngine.Game/KittyEngine.Game.csproj" />
+  <Project Path="KittyEngine.Core/KittyEngine.Core.csproj" />
+</Solution>
+
+
+
+
+

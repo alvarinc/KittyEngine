@@ -1,5 +1,7 @@
 ﻿
 using KittyEngine.Core.Services.IoC;
+using KittyEngine.Core.Server;
+using KittyEngine.Core.State;
 
 namespace KittyEngine.Core.Client.Behaviors
 {
@@ -15,6 +17,14 @@ namespace KittyEngine.Core.Client.Behaviors
         }
 
         public List<ClientBehavior> GetBehaviors() => _behaviors;
+
+        public void ApplyPrediction(GameState gameState, string playerId, GameCommandInput input)
+        {
+            foreach (var behavior in _behaviors)
+            {
+                behavior.ApplyPrediction(gameState, playerId, input);
+            }
+        }
 
         public void AddBehavior(ClientBehavior behavior)
         {

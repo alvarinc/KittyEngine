@@ -1,7 +1,7 @@
 ﻿using KittyEngine.Core.Graphics;
+using KittyEngine.Game.Math;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows.Media.Media3D;
 
 namespace KittyEngine.Core.Physics.Collisions.BVH
 {
@@ -63,17 +63,17 @@ namespace KittyEngine.Core.Physics.Collisions.BVH
             }
         }
 
-        private BVHPartition<TModel3DReference> CreatePartition(Rect3D bounds, IEnumerable<BVHTreeNode<TModel3DReference>> leafNodes)
+        private BVHPartition<TModel3DReference> CreatePartition(GameBounds3 bounds, IEnumerable<BVHTreeNode<TModel3DReference>> leafNodes)
         {
             // Sort by the most longer axis
             var sorter = new MergeSort();
             var sortedLeafNodes = leafNodes.ToList();
             
-            if (bounds.SizeX > bounds.SizeY && bounds.SizeX > bounds.SizeZ)
+            if (bounds.Width > bounds.Height && bounds.Width > bounds.Depth)
             {
                 sorter.Sort(sortedLeafNodes, x => x.Bounds.X);
             }
-            else if (bounds.SizeY > bounds.SizeX && bounds.SizeY > bounds.SizeZ)
+            else if (bounds.Height > bounds.Width && bounds.Height > bounds.Depth)
             {
                 sorter.Sort(sortedLeafNodes, x => x.Bounds.Y);
             }

@@ -1,4 +1,7 @@
 ﻿
+using KittyEngine.Core.Server;
+using KittyEngine.Core.State;
+
 namespace KittyEngine.Core.Client.Behaviors
 {
     public interface IClientBehaviorContainer
@@ -7,5 +10,7 @@ namespace KittyEngine.Core.Client.Behaviors
         void AddBehavior<TBehavior>() where TBehavior : ClientBehavior;
 
         List<ClientBehavior> GetBehaviors();
+
+        void ApplyPrediction(GameState gameState, string playerId, GameCommandInput input);
     }
 }

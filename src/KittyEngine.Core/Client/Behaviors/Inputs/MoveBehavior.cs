@@ -2,25 +2,27 @@
 using KittyEngine.Core.Physics;
 using KittyEngine.Core.Server;
 using KittyEngine.Core.State;
+using KittyEngine.Game.Math;
 using System.Windows.Input;
-using System.Windows.Media.Media3D;
 
 namespace KittyEngine.Core.Client.Behaviors.Inputs
 {
     public class MoveBehavior : ClientBehavior
     {
         private IPrimitiveMoveService _primitiveMoveService;
+        private IMovementSimulationService _movementSimulationService;
 
-        public MoveBehavior(IPrimitiveMoveService primitiveMoveService)
+        public MoveBehavior(IPrimitiveMoveService primitiveMoveService, IMovementSimulationService movementSimulationService)
         {
             _primitiveMoveService = primitiveMoveService;
+            _movementSimulationService = movementSimulationService;
 
         }
 
         public override GameCommandInput OnKeyboardEvent(GameState gameState, string playerId, KeyboardInput input)
         {
             var player = gameState.GetPlayer(playerId);
-            if (player == null || !player.IsGrounded)
+            if (player == null)
             {
                 return null;
             }
@@ -36,7 +38,7 @@ namespace KittyEngine.Core.Client.Behaviors.Inputs
 
             if (moveForward || moveBackward || moveLeft || moveRight)// || moveAscend || moveDescend)
             {
-                var zeroVector = new Vector3D(0, 0, 0);
+                var zeroVector = GameVector3.Zero;
 
                 var moveForwardVector = moveForward ? _primitiveMoveService.GetMoveLongitudinal(player, 1) : zeroVector;
                 var moveBackwardVector = moveBackward ? _primitiveMoveService.GetMoveLongitudinal(player, -1) : zeroVector;
@@ -50,7 +52,7 @@ namespace KittyEngine.Core.Client.Behaviors.Inputs
 
                 if (direction != zeroVector)
                 {
-                    direction.Normalize();
+                    direction = direction.Normalize();
 
                     return new GameCommandInput("move3d")
                         .WithArgument("direction", direction.ToString());
@@ -58,6 +60,25 @@ namespace KittyEngine.Core.Client.Behaviors.Inputs
             }
 
             return null;
+        }
+
+        public override void ApplyPrediction(GameState gameState, string playerId, GameCommandInput input)
+        {
+            if (input.Command != GameCommandInput.Move && input.Command != GameCommandInput.Move3D ||
+                !input.TryGetArgument("direction", out var directionValue) ||
+                !GameVector3.TryParse(directionValue, out var direction) ||
+                direction == GameVector3.Zero)
+            {
+                return;
+            }
+
+            var player = gameState.GetPlayer(playerId);
+            if (player == null || !player.IsGrounded)
+            {
+                return;
+            }
+
+            _movementSimulationService.ApplyMovement(gameState, player, direction);
         }
     }
 }

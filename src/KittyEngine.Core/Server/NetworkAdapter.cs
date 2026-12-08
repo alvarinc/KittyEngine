@@ -1,8 +1,6 @@
-﻿using LiteNetLib.Utils;
+﻿using KittyEngine.Contracts;
 using LiteNetLib;
-using Newtonsoft.Json;
 using KittyEngine.Core.Services.Network;
-using System.Text;
 
 namespace KittyEngine.Core.Server
 {
@@ -10,11 +8,14 @@ namespace KittyEngine.Core.Server
     {
         private NetManager _server;
         private LargeMessageSender _largeMessageSender;
+        private readonly IMessageSerializer _serializer;
+        private long _nextCommandSequence;
 
-        public NetworkAdapter(NetManager server)
+        public NetworkAdapter(NetManager server, IMessageSerializer? serializer = null)
         {
             _server = server;
             _largeMessageSender = new LargeMessageSender();
+            _serializer = serializer ?? new JsonMessageSerializer();
         }
 
         public IEnumerable<NetPeer> GetConnectedPeers()
@@ -29,11 +30,22 @@ namespace KittyEngine.Core.Server
                 return;
             }
 
-            var writer = new NetDataWriter();
-            var json = JsonConvert.SerializeObject(cmd);
-            Console.WriteLine($"Sending message: {json}");
+            var message = GameCommandMessageMapper.ToContract(cmd);
+            message.CommandSequence = cmd.CommandSequence > 0
+                ? cmd.CommandSequence
+                : ++_nextCommandSequence;
+            var data = _serializer.Serialize(message, "game-command");
+            _largeMessageSender.SendLargeMessage(peer, data);
+        }
 
-            var data = Encoding.UTF8.GetBytes(json);
+        public void SendSnapshot(NetPeer peer, GameStateSnapshotMessage snapshot)
+        {
+            if (peer == null)
+            {
+                return;
+            }
+
+            var data = _serializer.Serialize(snapshot, "game-state-snapshot", snapshot.SnapshotSequence, snapshot.ServerTick);
             _largeMessageSender.SendLargeMessage(peer, data);
         }
 

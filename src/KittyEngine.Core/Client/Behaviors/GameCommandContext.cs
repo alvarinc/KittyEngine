@@ -10,7 +10,7 @@ namespace KittyEngine.Core.Client.Behaviors
         public ClientState State { get; set; }
         public bool StateUpdated { get; set; }
 
-        public int PeerId => _adapter.PeerId;
+        public int PeerId => _adapter.PeerId ?? throw new InvalidOperationException("The client is not connected to a peer.");
 
         public GameCommandContext(NetworkAdapter adapter)
         {

@@ -1,5 +1,6 @@
 ﻿namespace KittyEngine.Core.Server
 {
+    using KittyEngine.Contracts;
     using KittyEngine.Core.Physics;
     using KittyEngine.Core.Server.Behaviors;
     using KittyEngine.Core.Server.Model;
@@ -11,6 +12,7 @@
     using Newtonsoft.Json;
     using Newtonsoft.Json.Serialization;
     using System;
+    using System.Collections.Concurrent;
     using System.Collections.Generic;
 
     public interface IServerGameLogic
@@ -18,6 +20,8 @@
         void Bind(NetworkAdapter networkAdapter);
 
         void OnClientConnected(NetPeer peer);
+
+        void OnClientDisconnected(NetPeer peer);
 
         void OnMessageReceived(NetPeer peer, GameCommandInput input);
 
@@ -49,15 +53,16 @@
             Full
         }
 
-        private static double _millisecondsPerUpdate = 10;
-
         private readonly ILogger _logger;
         private readonly IPhysicsEngine _physicsEngine;
         private readonly IServerBehaviorContainer _serverBehaviorContainer;
         private readonly ServerState _serverState;
+        private readonly GameCommandValidator _commandValidator = new();
+        private readonly Dictionary<int, long> _lastProcessedCommandSequenceByPeer = new();
+        private long _nextSnapshotSequence;
 
         private NetworkAdapter _networkAdapter;
-        private readonly Queue<GameCommandRequest> _gameCommmandRequests = new();
+        private readonly ConcurrentQueue<GameCommandRequest> _gameCommandRequests = new();
 
         public ServerGameLogic(ILogger logger, IPhysicsEngine physicsEngine, IServerBehaviorContainer serverBehaviorContainer, ServerState serverState)
         {
@@ -82,15 +87,30 @@
             EnsureIsConnected();
 
             // Register a new player for the client
-            _serverState.ConnectedUsers.Add(peer.Id, new Player(peer.Id));
+            _serverState.ConnectedUsers.TryAdd(peer.Id, new Player(peer.Id));
             _logger.Log(LogLevel.Info, $"[Server] Player {peer.Id} : connected.");
+        }
+
+        public void OnClientDisconnected(NetPeer peer)
+        {
+            _commandValidator.ResetPeer(peer.Id);
+            _lastProcessedCommandSequenceByPeer.Remove(peer.Id);
+            _serverState.GameState.Players.Remove(peer.Id);
+            _serverState.ConnectedUsers.Remove(peer.Id);
+            _logger.Log(LogLevel.Info, $"[Server] Player {peer.Id} : disconnected.");
         }
 
         public void OnMessageReceived(NetPeer peer, GameCommandInput input)
         {
             EnsureIsConnected();
 
-            _gameCommmandRequests.Enqueue(new GameCommandRequest(peer != null ? peer.Id : -1, input));
+            if (input == null || string.IsNullOrWhiteSpace(input.Command))
+            {
+                _logger.Log(LogLevel.Warn, "[Server] Ignored an empty command.");
+                return;
+            }
+
+            _gameCommandRequests.Enqueue(new GameCommandRequest(peer != null ? peer.Id : -1, input));
         }
 
         public void OnStartGame()
@@ -112,7 +132,7 @@
             var synchronizer = new StateSynchronizer<GameState>(_serverState.GameState);
 
             // Update players
-            var commandResultByPeers = ExecuteCommands();
+            var commandResultByPeers = ExecuteCommands(gameTime.Tick);
 
             // Update physics
             if (_physicsEngine.UpdatePhysics(_serverState.GameState, gameTime.DeltaTime.TotalMilliseconds))
@@ -121,9 +141,8 @@
             }
 
             // Send updated state to clients
-            SynchronizeClients(commandResultByPeers, synchronizer);
+            SynchronizeClients(commandResultByPeers, synchronizer, gameTime.Tick);
 
-            WaitForNextFrame(gameTime);
         }
 
         public void OnStopGame()
@@ -132,20 +151,6 @@
             foreach (var behavior in behaviors)
             {
                 behavior.OnStopGame();
-            }
-        }
-
-        private void WaitForNextFrame(GameTime gameTime)
-        {
-            var elapsed = gameTime.DeltaTime;
-            gameTime.Mark();
-            if (elapsed.TotalMilliseconds < _millisecondsPerUpdate)
-            {
-                System.Threading.Thread.Sleep((int)(_millisecondsPerUpdate - elapsed.TotalMilliseconds));
-            }
-            else if (elapsed.TotalMilliseconds > _millisecondsPerUpdate * 4)
-            {
-                _logger.Log(LogLevel.Warn, $"Server update took too long: {elapsed.TotalMilliseconds}ms");
             }
         }
 
@@ -158,14 +163,23 @@
             }
         }
 
-        private Dictionary<int, GameCommandResult> ExecuteCommands()
+        private Dictionary<int, GameCommandResult> ExecuteCommands(long currentServerTick)
         {
             var peerCommandResults = new Dictionary<int, GameCommandResult>();
 
-            while (_gameCommmandRequests.Count > 0)
+            while (_gameCommandRequests.TryDequeue(out var request))
             {
-                var request = _gameCommmandRequests.Dequeue();
+                if (!_commandValidator.TryValidate(request.PeerId, request.Input, currentServerTick, out var reason))
+                {
+                    _logger.Log(LogLevel.Warn, $"[Server] Rejected command from peer {request.PeerId}: {reason}");
+                    continue;
+                }
+
                 var result = ExecuteCommand(request);
+                if (request.PeerId >= 0 && request.Input.CommandSequence > 0)
+                {
+                    _lastProcessedCommandSequenceByPeer[request.PeerId] = request.Input.CommandSequence;
+                }
 
                 if (!peerCommandResults.TryGetValue(request.PeerId, out GameCommandResult currentResult))
                 {
@@ -191,7 +205,7 @@
                     return GameCommandResult.None;
                 }
 
-                if (request.Input.Command != "join" && string.IsNullOrEmpty(player.Guid))
+                if (request.Input.Command != GameCommandInput.Join && string.IsNullOrEmpty(player.Guid))
                 {
                     _logger.Log(LogLevel.Info, $"[Server] Player {request.PeerId} joined no games.");
                     return GameCommandResult.None;
@@ -233,7 +247,7 @@
             }
         }
 
-        private void SynchronizeClients(Dictionary<int, GameCommandResult> commandResultByPeers, StateSynchronizer<GameState> synchronizer)
+        private void SynchronizeClients(Dictionary<int, GameCommandResult> commandResultByPeers, StateSynchronizer<GameState> synchronizer, long serverTick)
         {
             if (!commandResultByPeers.Values.Any(x => x.StateUpdated))
             {
@@ -264,20 +278,42 @@
                 var stateSynchronizeCmd = fullStateSynchronizeCmd;
                 if (mode == PeerSynchronizationMode.Patch)
                 {
-                    var patchOperations = patchState.Operations.Where(p => !p.path.Equals($"/Players/{connectedPeer.Id}/{nameof(PlayerState.LookDirection)}")).ToList();
+                    var localLookDirectionPath = $"/Players/{connectedPeer.Id}/{nameof(PlayerState.LookDirection)}";
+                    var patchOperations = patchState.Operations
+                        .Where(p => !p.path.Equals(localLookDirectionPath, StringComparison.Ordinal)
+                            && !p.path.StartsWith(localLookDirectionPath + "/", StringComparison.Ordinal))
+                        .ToList();
 
                     var patchStateForPeer = new JsonPatchDocument(patchOperations, new DefaultContractResolver());
 
                     var patchCmd = new GameCommandInput("sync")
                         .WithArgument("entity", "gamestate")
                         .WithArgument("mode", "patch")
+                        .WithArgument("ack", _lastProcessedCommandSequenceByPeer.GetValueOrDefault(connectedPeer.Id).ToString())
                         .WithArgument("value", JsonConvert.SerializeObject(patchStateForPeer));
 
                     stateSynchronizeCmd = patchCmd;
                 }
 
                 _logger.Log(LogLevel.Info, $"[Server] Player {connectedPeer.Id} : {mode} synchronize");
-                _networkAdapter.SendMessage(connectedPeer, stateSynchronizeCmd);
+                
+                if (mode == PeerSynchronizationMode.Full)
+                {
+                    var snapshot = new GameStateSnapshotMessage
+                    {
+                        SnapshotSequence = ++_nextSnapshotSequence,
+                        ServerTick = serverTick,
+                        LastProcessedCommandSequence = _lastProcessedCommandSequenceByPeer.GetValueOrDefault(connectedPeer.Id),
+                        IsFull = true,
+                        StateJson = synchronizer.GetJsonSerializedState()
+                    };
+
+                    _networkAdapter.SendSnapshot(connectedPeer, snapshot);
+                }
+                else
+                {
+                    _networkAdapter.SendMessage(connectedPeer, stateSynchronizeCmd);
+                }
 
                 if (!_serverState.GameState.Players.ContainsKey(connectedPeer.Id))
                 {

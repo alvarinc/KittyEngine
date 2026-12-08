@@ -5,6 +5,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
 
 namespace KittyEngine.Core.Client.Outputs
 {
@@ -24,6 +25,8 @@ namespace KittyEngine.Core.Client.Outputs
         private IRenderer _renderer;
 
         private ISynchronizableOutput _hud;
+        private DispatcherTimer _renderTimer;
+        private Action _renderCallback;
 
         public Viewport3D Viewport3D 
         { 
@@ -66,7 +69,25 @@ namespace KittyEngine.Core.Client.Outputs
             Loaded += (s, e) =>
             {
                 Focus();
+                StartRenderLoop();
             };
+
+            Unloaded += (s, e) => _renderTimer?.Stop();
+        }
+
+        public void SetRenderCallback(Action callback)
+        {
+            _renderCallback = callback ?? throw new ArgumentNullException(nameof(callback));
+        }
+
+        private void StartRenderLoop()
+        {
+            _renderTimer = new DispatcherTimer(DispatcherPriority.Render, Dispatcher)
+            {
+                Interval = TimeSpan.FromMilliseconds(16)
+            };
+            _renderTimer.Tick += (s, e) => _renderCallback?.Invoke();
+            _renderTimer.Start();
         }
 
         public void Synchronize()

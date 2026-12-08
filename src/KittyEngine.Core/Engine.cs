@@ -97,7 +97,7 @@ namespace KittyEngine.Core
         /// <param name="server">Server connexion infos. If not set or null, get default values</param>
         /// <param name="onloadBehaviors">Custom behavior configuration</param>
         /// <returns>Client thread</returns>
-        public static Thread StartConsoleClient(PlayerInput player, ServerInput server, Action<List<CompositionBehavior>> onloadBehaviors = null)
+        public static Thread StartConsoleClient(PlayerInput player, ServerInput server, Action<List<CompositionBehavior>> onloadBehaviors = null, CancellationToken cancellationToken = default)
         {
             var container = _containerBuilder();
             var compositionBehaviors = new List<CompositionBehavior>()
@@ -131,7 +131,7 @@ namespace KittyEngine.Core
                 server = configuration.GetDefaultServer();
             }
 
-            var thread = new Thread(() => client.Run(player, server));
+            var thread = new Thread(() => client.Run(player, server, cancellationToken));
             thread.Name = "GameClient";
             thread.Start();
 
@@ -146,7 +146,7 @@ namespace KittyEngine.Core
         /// <param name="placeholder">WPF grid for host game</param>
         /// <param name="onloadBehaviors">Custom behavior configuration</param>
         /// <returns>Client thread</returns>
-        public static Thread StartWPFClient(PlayerInput player, ServerInput server = null, Grid placeholder = null, Action<List<CompositionBehavior>> onloadBehaviors = null, Action onTerminate = null)
+        public static Thread StartWPFClient(PlayerInput player, ServerInput server = null, Grid placeholder = null, Action<List<CompositionBehavior>> onloadBehaviors = null, Action onTerminate = null, CancellationToken cancellationToken = default)
         {
             var container = _containerBuilder();
             var compositionBehaviors = new List<CompositionBehavior>()
@@ -184,10 +184,10 @@ namespace KittyEngine.Core
                 server = configuration.GetDefaultServer();
             }
 
-            var thread = new Thread(() => 
-            { 
-                client.Run(player, server); 
-                
+            var thread = new Thread(() =>
+            {
+                client.Run(player, server, cancellationToken);
+
                 if (onTerminate != null)
                 {
                     placeholder.Dispatcher.Invoke(() => onTerminate());
@@ -206,7 +206,7 @@ namespace KittyEngine.Core
         /// <param name="port">Server connexion infos. If not set or null, get default values</param>
         /// <param name="onloadBehaviors">Custom behavior configuration</param>
         /// <returns>Server thread</returns>
-        public static Thread StartServer(int port = 0, Action<List<CompositionBehavior>> onloadBehaviors = null)
+        public static Thread StartServer(int port = 0, Action<List<CompositionBehavior>> onloadBehaviors = null, CancellationToken cancellationToken = default)
         {
             var container = _containerBuilder();
             var compositionBehaviors = new List<CompositionBehavior>()
@@ -237,7 +237,7 @@ namespace KittyEngine.Core
             // Start server
             var server = container.Get<Core.Server.Server>();
 
-            var thread = new Thread(() => server.Run(port));
+            var thread = new Thread(() => server.Run(port, cancellationToken));
             thread.Name = "GameServer";
             thread.Start();
 

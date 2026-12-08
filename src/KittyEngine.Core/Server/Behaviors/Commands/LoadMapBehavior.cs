@@ -10,13 +10,13 @@ namespace KittyEngine.Core.Server.Behaviors.Commands
     {
         private ILogger _logger;
         private IMapBuilderFactory _mapBuilderFactory;
-        private ILayeredModel3DFactory _layeredModel3DFactory;
+        private IMapCollisionBuilder _mapCollisionBuilder;
 
-        public LoadMapBehavior(ILogger logger, IMapBuilderFactory mapBuilderFactory, ILayeredModel3DFactory layeredModel3DFactory)
+        public LoadMapBehavior(ILogger logger, IMapBuilderFactory mapBuilderFactory, IMapCollisionBuilder mapCollisionBuilder)
         {
             _logger = logger;
             _mapBuilderFactory = mapBuilderFactory;
-            _layeredModel3DFactory = layeredModel3DFactory;
+            _mapCollisionBuilder = mapCollisionBuilder;
         }
 
         public override GameCommandResult OnCommandReceived(GameCommandContext context, GameCommandInput input)
@@ -38,9 +38,7 @@ namespace KittyEngine.Core.Server.Behaviors.Commands
             var maps = _mapBuilderFactory.GetMaps();
             context.GameState.Map = factory.CreateMap();
 
-            var leafNodefactory = new DefaultBVHLeafNodeFactory(_layeredModel3DFactory, context.GameState.Map.Volumes);
-            var bvhTreeBuilder = new BVHTreeBuilder<LayeredModel3D>();
-            context.GameState.MapBvhTree = bvhTreeBuilder.Build(leafNodefactory);
+            _mapCollisionBuilder.TryBuild(context.GameState);
 
             context.GameState.Status = State.GameStatus.Created;
             _logger.Log(LogLevel.Info, $"[Server] Loaded map <{context.GameState.Map.Name}>. {maps.Length} maps");

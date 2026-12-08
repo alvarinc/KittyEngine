@@ -13,6 +13,8 @@ namespace KittyEngine.Core.Services.Network
         public event CompleteMessageReceivedHandler OnCompleteMessageReceived;
 
         private const int RetryInterval = 100; // Milliseconds
+        private const int MaxReceivedChunks = 4096;
+        private const int MaxReceivedMessageSize = MaxReceivedChunks * 1024;
         private Dictionary<string, ReceivedMessage> receivedMessages = new Dictionary<string, ReceivedMessage>();
 
         // Handle incoming chunks and manage retry requests
@@ -22,6 +24,16 @@ namespace KittyEngine.Core.Services.Network
             ushort chunkIndex = reader.GetUShort();
             ushort totalChunks = reader.GetUShort();
             byte[] chunkData = reader.GetRemainingBytes();
+
+            if (string.IsNullOrWhiteSpace(checksum) ||
+                totalChunks == 0 ||
+                totalChunks > MaxReceivedChunks ||
+                chunkIndex >= totalChunks ||
+                chunkData.Length > 1024)
+            {
+                reader.Recycle();
+                return;
+            }
 
             if (!receivedMessages.ContainsKey(checksum))
             {
@@ -34,6 +46,14 @@ namespace KittyEngine.Core.Services.Network
             if (message.IsComplete)
             {
                 byte[] compressedData = message.ReassembleMessage();
+                if (compressedData.Length > MaxReceivedMessageSize ||
+                    !string.Equals(DataUtils.GenerateChecksum(compressedData), checksum, StringComparison.Ordinal))
+                {
+                    receivedMessages.Remove(checksum);
+                    reader.Recycle();
+                    return;
+                }
+
                 byte[] originalData = DataUtils.Decompress(compressedData);
 
                 receivedMessages.Remove(checksum);

@@ -1,5 +1,5 @@
 ﻿
-using System.Windows.Media.Media3D;
+using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Physics.Collisions
 {
@@ -11,6 +11,6 @@ namespace KittyEngine.Core.Physics.Collisions
 
         WallSlidingResult ComputeWallSliding(CollisionDetectionParameters parameters, CollisionResult collisionResult);
 
-        List<Point3D> GetCollidedPoints(CollisionDetectionParameters parameters, CollisionResult collisionResult);
+        List<GamePoint3> GetCollidedPoints(CollisionDetectionParameters parameters, CollisionResult collisionResult);
     }
 }

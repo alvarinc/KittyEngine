@@ -1,9 +1,11 @@
 ﻿namespace KittyEngine.Core.Client
 {
+    using KittyEngine.Contracts;
     using KittyEngine.Core.Client.Behaviors;
     using KittyEngine.Core.Client.Input;
     using KittyEngine.Core.Client.Outputs;
     using KittyEngine.Core.Graphics;
+    using KittyEngine.Core.Physics.Collisions.BVH;
     using KittyEngine.Core.Server;
     using KittyEngine.Core.Server.Model;
     using KittyEngine.Core.Services.Logging;
@@ -17,12 +19,19 @@
 
         void HandleServerMessage(GameCommandInput input);
 
-        void RenderLoop();
+        void HandleServerSnapshot(GameStateSnapshotMessage snapshot);
+
+        void SimulationLoop();
+
+        void RunSimulation(CancellationToken cancellationToken);
+
+        void NetworkLoop(CancellationToken cancellationToken);
     }
 
     internal class ClientGameLogic : IClientGameLogic
     {
         private static double _millisecondsPerUpdate = 5;
+        private const int MaxNetworkEventsPerTick = 2;
 
         private bool _gameStateUpdated = false;
 
@@ -34,8 +43,18 @@
         private IClientBehaviorContainer _behaviorContainer;
         private IGameHost _gameHost;
         private ClientState _clientState;
+        private readonly ClientPredictionHistory _predictionHistory = new();
+        private readonly IMapCollisionBuilder _mapCollisionBuilder;
+        private readonly IRenderSnapshotChannel _renderSnapshotChannel;
+        private readonly IClientPerformanceMetrics _performanceMetrics;
+        private readonly NetworkEventQueue<NetworkEvent> _networkEvents = new();
+        private long _clientSimulationTick;
 
-        public ClientGameLogic(ILogger logger, IRenderer renderer, IInputHandler inputHandler, ClientState clientState, IClientBehaviorContainer behaviorContainer, IGameHost gameHost)
+        private abstract record NetworkEvent;
+        private sealed record ServerMessageEvent(GameCommandInput Input) : NetworkEvent;
+        private sealed record ServerSnapshotEvent(GameStateSnapshotMessage Snapshot) : NetworkEvent;
+
+        public ClientGameLogic(ILogger logger, IRenderer renderer, IInputHandler inputHandler, ClientState clientState, IClientBehaviorContainer behaviorContainer, IGameHost gameHost, IMapCollisionBuilder mapCollisionBuilder, IRenderSnapshotChannel renderSnapshotChannel, IClientPerformanceMetrics performanceMetrics)
         {
             _logger = logger;
             _renderer = renderer;
@@ -43,6 +62,10 @@
             _behaviorContainer = behaviorContainer;
             _clientState = clientState;
             _gameHost = gameHost;
+            _mapCollisionBuilder = mapCollisionBuilder;
+            _renderSnapshotChannel = renderSnapshotChannel;
+            _performanceMetrics = performanceMetrics;
+            _gameHost.SetRenderCallback(RenderOutput);
         }
 
         public void Bind(NetworkAdapter networkAdapter)
@@ -57,6 +80,12 @@
 
         public void HandleServerMessage(GameCommandInput input)
         {
+            ArgumentNullException.ThrowIfNull(input);
+            _networkEvents.Enqueue(new ServerMessageEvent(input));
+        }
+
+        private void HandleServerMessageCore(GameCommandInput input)
+        {
             EnsureIsConnected();
 
             var behaviors = _behaviorContainer.GetBehaviors();
@@ -68,16 +97,160 @@
 
                 if (context.StateUpdated)
                 {
-                    _clientState.GameState = context.State.GameState;
                     _gameStateUpdated |= context.StateUpdated;
                 }
             }
+
+            if (input.Command == GameCommandInput.Synchronize && _gameStateUpdated)
+            {
+                var sequence = 0L;
+                var preserveLocalLookDirection = false;
+                if (input.TryGetArgument("ack", out var acknowledgedSequence))
+                {
+                    long.TryParse(acknowledgedSequence, out sequence);
+                }
+
+                if (input.TryGetArgument("mode", out var mode))
+                {
+                    preserveLocalLookDirection = string.Equals(mode, "patch", StringComparison.OrdinalIgnoreCase);
+                }
+
+                ReconcilePredictedState(sequence, preserveLocalLookDirection);
+                return;
+            }
+
+            PublishRenderSnapshot();
         }
 
-        public void RenderLoop()
+        public void HandleServerSnapshot(GameStateSnapshotMessage snapshot)
         {
-            var stopwatch = new Stopwatch();
-            stopwatch.Start();
+            ArgumentNullException.ThrowIfNull(snapshot);
+            _networkEvents.Enqueue(new ServerSnapshotEvent(snapshot));
+        }
+
+        private void HandleServerSnapshotCore(GameStateSnapshotMessage snapshot)
+        {
+            EnsureIsConnected();
+
+            if (snapshot == null || snapshot.SnapshotVersion != GameStateSnapshotMessage.CurrentSnapshotVersion)
+            {
+                _logger.Log(LogLevel.Warn, "[Client] Ignored snapshot with an unsupported version.");
+                return;
+            }
+
+            if (snapshot.SnapshotSequence <= _clientState.LastSnapshotSequence || snapshot.ServerTick < _clientState.LastServerTick)
+            {
+                _logger.Log(LogLevel.Debug, $"[Client] Ignored stale snapshot {snapshot.SnapshotSequence} at tick {snapshot.ServerTick}.");
+                return;
+            }
+
+            try
+            {
+                var gameState = JsonConvert.DeserializeObject<GameState>(snapshot.StateJson);
+                if (gameState == null)
+                {
+                    _logger.Log(LogLevel.Warn, "[Client] Ignored empty snapshot state.");
+                    return;
+                }
+
+                _clientState.AuthoritativeGameState = gameState;
+                _clientState.LastSnapshotSequence = snapshot.SnapshotSequence;
+                _clientState.LastServerTick = snapshot.ServerTick;
+                ReconcilePredictedState(snapshot.LastProcessedCommandSequence);
+            }
+            catch (JsonException exception)
+            {
+                _logger.Log(LogLevel.Warn, $"[Client] Invalid snapshot: {exception.Message}");
+            }
+
+        }
+
+        private void ReplayPendingCommands()
+        {
+            if (_clientState.ConnectedUser == null)
+            {
+                return;
+            }
+
+            foreach (var command in _predictionHistory.PendingCommands)
+            {
+                _behaviorContainer.ApplyPrediction(_clientState.GameState, _clientState.ConnectedUser.Guid, command);
+            }
+
+            _gameStateUpdated = true;
+        }
+
+        private void ReconcilePredictedState(long lastProcessedCommandSequence, bool preserveLocalLookDirection = false)
+        {
+            _predictionHistory.Acknowledge(lastProcessedCommandSequence);
+
+            try
+            {
+                var localPlayerId = _clientState.ConnectedUser?.Guid;
+                var previousLookDirection = default(KittyEngine.Game.Math.GameVector3);
+                var hasPreviousLookDirection = false;
+
+                if (preserveLocalLookDirection && !string.IsNullOrWhiteSpace(localPlayerId))
+                {
+                    var previousPlayer = _clientState.GameState?.GetPlayer(localPlayerId);
+                    if (previousPlayer != null)
+                    {
+                        previousLookDirection = previousPlayer.LookDirection;
+                        hasPreviousLookDirection = true;
+                    }
+                }
+
+                var authoritativeStateJson = JsonConvert.SerializeObject(_clientState.AuthoritativeGameState);
+                var predictedState = JsonConvert.DeserializeObject<GameState>(authoritativeStateJson);
+                if (predictedState == null)
+                {
+                    _logger.Log(LogLevel.Warn, "[Client] Failed to clone authoritative state for reconciliation.");
+                    return;
+                }
+
+                if (hasPreviousLookDirection)
+                {
+                    var predictedPlayer = predictedState.GetPlayer(localPlayerId!);
+                    if (predictedPlayer != null)
+                    {
+                        predictedPlayer.LookDirection = previousLookDirection;
+                    }
+                }
+
+                _clientState.GameState = predictedState;
+                _mapCollisionBuilder.TryBuild(_clientState.GameState);
+                ReplayPendingCommands();
+                PublishRenderSnapshot();
+            }
+            catch (JsonException exception)
+            {
+                _logger.Log(LogLevel.Warn, $"[Client] Reconciliation failed: {exception.Message}");
+            }
+        }
+
+        private void ApplyImmediatePredictionIfSupported(GameCommandInput input)
+        {
+            if (_clientState.ConnectedUser == null)
+            {
+                return;
+            }
+
+            if (input.Command != GameCommandInput.Jump &&
+                input.Command != GameCommandInput.Move &&
+                input.Command != GameCommandInput.Move3D &&
+                input.Command != GameCommandInput.Rotate3D)
+            {
+                return;
+            }
+
+            _behaviorContainer.ApplyPrediction(_clientState.GameState, _clientState.ConnectedUser.Guid, input);
+            _gameStateUpdated = true;
+        }
+
+        public void SimulationLoop()
+        {
+            var startTimestamp = Stopwatch.GetTimestamp();
+            _clientSimulationTick++;
 
             EnsureIsConnected();
 
@@ -85,26 +258,80 @@
 
             foreach (var input in inputs)
             {
+                if (input.ClientTick <= 0)
+                {
+                    input.ClientTick = _clientSimulationTick;
+                }
+
                 _networkAdapter.SendMessage(input);
+                if (input.CommandSequence > 0)
+                {
+                    _predictionHistory.Add(input);
+                    ApplyImmediatePredictionIfSupported(input);
+                }
             }
 
-            _networkAdapter.HandleServerEvents();
+            if (_gameStateUpdated)
+            {
+                PublishRenderSnapshot();
+            }
 
-            RenderOutput();
+            DrainNetworkEvents(MaxNetworkEventsPerTick);
 
-            WaitForNextFrame(stopwatch);
+            _performanceMetrics.RecordSimulationTick(Stopwatch.GetTimestamp() - startTimestamp);
+            WaitForNextFrame(startTimestamp);
         }
 
-        private void WaitForNextFrame(Stopwatch stopwatch)
+        private void DrainNetworkEvents(int maxEvents)
         {
-            stopwatch.Stop();
-            if (stopwatch.ElapsedMilliseconds < _millisecondsPerUpdate)
+            var startTimestamp = Stopwatch.GetTimestamp();
+            var processedEvents = 0;
+            _networkEvents.Drain(maxEvents, networkEvent =>
             {
-                System.Threading.Thread.Sleep((int)(_millisecondsPerUpdate - stopwatch.ElapsedMilliseconds));
+                processedEvents++;
+                switch (networkEvent)
+                {
+                    case ServerMessageEvent message:
+                        HandleServerMessageCore(message.Input);
+                        break;
+                    case ServerSnapshotEvent snapshot:
+                        HandleServerSnapshotCore(snapshot.Snapshot);
+                        break;
+                }
+            });
+            _performanceMetrics.RecordNetworkProcessing(
+                processedEvents,
+                Stopwatch.GetTimestamp() - startTimestamp,
+                _networkEvents.Count);
+        }
+
+        public void NetworkLoop(CancellationToken cancellationToken)
+        {
+            while (!cancellationToken.IsCancellationRequested)
+            {
+                _networkAdapter.HandleServerEvents();
+                Thread.Sleep(1);
+            }
+        }
+
+        public void RunSimulation(CancellationToken cancellationToken)
+        {
+            while (!cancellationToken.IsCancellationRequested)
+            {
+                SimulationLoop();
+            }
+        }
+
+        private void WaitForNextFrame(long startTimestamp)
+        {
+            var elapsedMilliseconds = (Stopwatch.GetTimestamp() - startTimestamp) * 1000d / Stopwatch.Frequency;
+            if (elapsedMilliseconds < _millisecondsPerUpdate)
+            {
+                System.Threading.Thread.Sleep((int)(_millisecondsPerUpdate - elapsedMilliseconds));
             }
             else
             {
-                _logger.Log(LogLevel.Warn, $"Client update took too long: {stopwatch.ElapsedMilliseconds}ms");
+                _logger.Log(LogLevel.Warn, $"Client update took too long: {elapsedMilliseconds:0.##}ms");
             }
         }
 
@@ -131,12 +358,21 @@
 
         private void RenderOutput()
         {
-            _gameHost.Dispatcher.Invoke(() => _gameHost.Synchronize());
+            _gameHost.Synchronize();
 
-            if (_clientState.ConnectedUser != null && _gameStateUpdated)
+            if (_renderSnapshotChannel.TryGetLatest(out var snapshot))
             {
-                _renderer.RenderFrame(_clientState.GameState, _clientState.ConnectedUser.Guid);
+                _renderer.RenderFrame(snapshot);
                 _gameStateUpdated = false;
+            }
+        }
+
+        private void PublishRenderSnapshot()
+        {
+            if (_clientState.ConnectedUser != null)
+            {
+                _renderSnapshotChannel.Publish(
+                    RenderSnapshot.FromGameState(_clientState.GameState, _clientState.ConnectedUser.Guid));
             }
         }
 

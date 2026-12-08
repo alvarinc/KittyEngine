@@ -13,6 +13,10 @@ namespace KittyEngine.Core.Client.Behaviors
         {
         }
 
+        public virtual void ApplyPrediction(GameState gameState, string playerId, GameCommandInput input)
+        {
+        }
+
         public virtual GameCommandInput OnMouseEvent(GameState gameState, string playerId, MouseInput input)
         {
             return null;

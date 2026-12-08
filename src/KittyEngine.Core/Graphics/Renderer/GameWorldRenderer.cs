@@ -1,7 +1,8 @@
 ﻿using KittyEngine.Core.Client.Outputs;
+using KittyEngine.Core.Graphics;
 using KittyEngine.Core.Graphics.Models.Builders;
 using KittyEngine.Core.Graphics.Models.Definitions;
-using KittyEngine.Core.State;
+using KittyEngine.Game.Math;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
@@ -13,15 +14,15 @@ namespace KittyEngine.Core.Graphics.Renderer
         private IGameWorldBuilder _gameWorldBuilder;
         private ILayeredModel3DFactory _modelFactory;
 
-        private ClientState _clientState;
         private Viewport3D _viewport3D;
         private PlayerCameraState _playerCameraState;
+        private readonly List<LayeredModel3D> _mapModels = new();
+        private readonly Dictionary<int, LayeredModel3D> _playerModels = new();
 
-        public GameWorldRenderer(IGameWorldBuilder gameWorldBuilder, ILayeredModel3DFactory modelFactory, ClientState clientState)
+        public GameWorldRenderer(IGameWorldBuilder gameWorldBuilder, ILayeredModel3DFactory modelFactory)
         {
             _gameWorldBuilder = gameWorldBuilder;
             _modelFactory = modelFactory;
-            _clientState = clientState;
         }
 
         public void RegisterOutput(IGameHost host)
@@ -32,13 +33,14 @@ namespace KittyEngine.Core.Graphics.Renderer
         public void LoadGameWorld(MapDefinition mapDefinition)
         {
             // Create map
-            _clientState.Graphics.Map.Clear();
-            _clientState.Graphics.Map.AddRange(_gameWorldBuilder.Create(mapDefinition));
+            _mapModels.Clear();
+            _mapModels.AddRange(_gameWorldBuilder.Create(mapDefinition));
 
             // Attach world
             _viewport3D.Children.Clear();
 
-            foreach (var layeredModel in _clientState.Graphics.Map)
+            _playerModels.Clear();
+            foreach (var layeredModel in _mapModels)
             {
                 _viewport3D.Children.Add(layeredModel.GetModel());
             }
@@ -48,37 +50,53 @@ namespace KittyEngine.Core.Graphics.Renderer
             _viewport3D.Camera = _playerCameraState.Camera;
         }
 
-        public void UpdateCamera()
+        public void UpdateCamera(RenderPlayerSnapshot player)
         {
-            var body = _clientState.GameState.GetPlayer(_clientState.ConnectedUser.Guid);
-            _playerCameraState.Camera.Position = body.Position + new Vector3D(0, 10, 0);
-            _playerCameraState.Camera.LookDirection = body.LookDirection;
+            _playerCameraState.Camera.Position = new Point3D(player.Position.X, player.Position.Y + 10, player.Position.Z);
+            _playerCameraState.Camera.LookDirection = new Vector3D(player.LookDirection.X, player.LookDirection.Y, player.LookDirection.Z);
         }
 
-        public void UpdatePlayers()
+        public void UpdatePlayers(IReadOnlyList<RenderPlayerSnapshot> players, int localPeerId)
         {
-            foreach (var player in _clientState.GameState.Players.Values)
+            var activePeerIds = players
+                .Where(player => player.PeerId != localPeerId)
+                .Select(player => player.PeerId)
+                .ToHashSet();
+
+            foreach (var removedPeerId in _playerModels.Keys.Where(peerId => !activePeerIds.Contains(peerId)).ToArray())
             {
-                if (player.PeerId == _clientState.ConnectedUser.PeerId)
+                _viewport3D.Children.Remove(_playerModels[removedPeerId].GetModel());
+                _playerModels.Remove(removedPeerId);
+            }
+
+            foreach (var player in players)
+            {
+                if (player.PeerId == localPeerId)
                 {
                     // Skip self
                     continue;
                 }
 
-                if (!_clientState.Graphics.Players.ContainsKey(player.PeerId))
+                if (!_playerModels.ContainsKey(player.PeerId))
                 {
                     var playerModel = CreatePlayerModel(player);
-                    _clientState.Graphics.Players.Add(player.PeerId, playerModel);
+                    _playerModels.Add(player.PeerId, playerModel);
                     _viewport3D.Children.Add(playerModel.GetModel());
                 }
 
-                var layeredModel = _clientState.Graphics.Players[player.PeerId];
-                var rect3D = player.GetBounds(player.Position);
+                var layeredModel = _playerModels[player.PeerId];
+                var rect3D = new GameBounds3(
+                    player.Position.X - player.SizeX / 2d,
+                    player.Position.Y,
+                    player.Position.Z - player.SizeZ / 2d,
+                    player.SizeX,
+                    player.SizeY,
+                    player.SizeZ);
                 layeredModel.Translate(new Vector3D(rect3D.X, rect3D.Y, rect3D.Z));
             }
         }
 
-        private LayeredModel3D CreatePlayerModel(PlayerState playerState, double opacity = .5)
+        private LayeredModel3D CreatePlayerModel(RenderPlayerSnapshot playerState, double opacity = .5)
         {
             var definition = new VolumeDefinition
             {

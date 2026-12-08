@@ -1,5 +1,6 @@
 ﻿using KittyEngine.Core.Services.Logging;
 using KittyEngine.Core.State;
+using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Server.Behaviors.Commands
 {
@@ -14,13 +15,18 @@ namespace KittyEngine.Core.Server.Behaviors.Commands
 
         public override GameCommandResult OnCommandReceived(GameCommandContext context, GameCommandInput input)
         {
-            if (input.Command != "join")
+            if (input.Command != GameCommandInput.Join)
             {
                 return GameCommandResult.None;
             }
 
-            var guid = input.Args["guid"];
-            var name = input.Args["name"];
+            if (!input.TryGetArgument("guid", out var guid) ||
+                !input.TryGetArgument("name", out var name) ||
+                string.IsNullOrWhiteSpace(guid) ||
+                string.IsNullOrWhiteSpace(name))
+            {
+                return GameCommandResult.None;
+            }
 
             var player = context.Player;
             player.Guid = guid;
@@ -29,10 +35,17 @@ namespace KittyEngine.Core.Server.Behaviors.Commands
             var playerState = new PlayerState(player.PeerId);
             playerState.Name = player.Name;
             playerState.Guid = player.Guid;
-            playerState.Position = context.GameState.Map.PlayerPosition;
-            playerState.LookDirection = context.GameState.Map.PlayerLookDirection;
+            playerState.IsGrounded = true;
+            playerState.Position = new GamePoint3(
+                context.GameState.Map.PlayerPosition.X,
+                context.GameState.Map.PlayerPosition.Y,
+                context.GameState.Map.PlayerPosition.Z);
+            playerState.LookDirection = new GameVector3(
+                context.GameState.Map.PlayerLookDirection.X,
+                context.GameState.Map.PlayerLookDirection.Y,
+                context.GameState.Map.PlayerLookDirection.Z);
 
-            context.GameState.Players.Add(player.PeerId, playerState);
+            context.GameState.Players[player.PeerId] = playerState;
 
             _logger.Log(LogLevel.Info, $"[Server] Player {player.PeerId} : {player.Name} joined the game");
 

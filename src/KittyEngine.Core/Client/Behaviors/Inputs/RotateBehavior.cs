@@ -3,6 +3,7 @@ using KittyEngine.Core.Physics;
 using KittyEngine.Core.Server;
 using KittyEngine.Core.Services.Configuration;
 using KittyEngine.Core.State;
+using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Client.Behaviors.Inputs
 {
@@ -58,6 +59,23 @@ namespace KittyEngine.Core.Client.Behaviors.Inputs
             }
 
             return null;
+        }
+
+        public override void ApplyPrediction(GameState gameState, string playerId, GameCommandInput input)
+        {
+            if (input.Command != GameCommandInput.Rotate3D ||
+                !input.TryGetArgument("direction", out var directionValue) ||
+                !GameVector3.TryParse(directionValue, out var direction) ||
+                direction == GameVector3.Zero)
+            {
+                return;
+            }
+
+            var player = gameState.GetPlayer(playerId);
+            if (player != null)
+            {
+                player.LookDirection = direction.Normalize();
+            }
         }
     }
 }

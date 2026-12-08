@@ -1,4 +1,5 @@
-﻿using LiteNetLib;
+﻿using KittyEngine.Core.Services.Logging;
+using LiteNetLib;
 using System.Net;
 using System.Net.Sockets;
 
@@ -10,94 +11,81 @@ namespace KittyEngine.Core.Services.Network
         void Connect(string address, int port);
         void PollEvents();
         void Stop();
-
         void SendLargeMessage(NetPeer peer, byte[] data);
     }
 
     public class GameNetworkManager : INetEventListener, IGameNetworkManager
     {
-        private NetManager netManager;
-        private LargeMessageSender sender;
-        private LargeMessageReceiver receiver;
+        private readonly NetManager _netManager;
+        private readonly LargeMessageSender _sender;
+        private readonly LargeMessageReceiver _receiver;
+        private readonly ILogger _logger;
 
-        public GameNetworkManager()
+        public GameNetworkManager(ILogger? logger = null)
         {
-            sender = new LargeMessageSender();
-            receiver = new LargeMessageReceiver();
-            receiver.OnCompleteMessageReceived += OnCompleteMessageReceived;
-            netManager = new NetManager(this);
+            _logger = logger ?? new NullLogger();
+            _sender = new LargeMessageSender();
+            _receiver = new LargeMessageReceiver();
+            _receiver.OnCompleteMessageReceived += OnCompleteMessageReceived;
+            _netManager = new NetManager(this);
         }
 
         public void Start(int port)
         {
-            if (!netManager.Start(port))
+            if (!_netManager.Start(port))
             {
-                Console.WriteLine("Failed to start NetManager!");
+                _logger.Log(LogLevel.Error, "Failed to start NetManager.");
                 return;
             }
 
-            Console.WriteLine($"Server started on port {port}");
+            _logger.Log(LogLevel.Info, $"Network manager started on port {port}.");
         }
 
         public void Connect(string address, int port)
         {
-            var peer = netManager.Connect(address, port, "SomeConnectionKey");
+            var peer = _netManager.Connect(address, port, "SomeConnectionKey");
             if (peer != null)
             {
-                Console.WriteLine($"Connecting to {address}:{port}");
+                _logger.Log(LogLevel.Info, $"Connecting to {address}:{port}.");
             }
             else
             {
-                Console.WriteLine($"Failed to connect to {address}:{port}");
+                _logger.Log(LogLevel.Warn, $"Failed to connect to {address}:{port}.");
             }
         }
 
-        public void PollEvents()
-        {
-            netManager.PollEvents();
-        }
+        public void PollEvents() => _netManager.PollEvents();
 
         public void Stop()
         {
-            netManager.Stop();
-            Console.WriteLine("Server stopped.");
+            _netManager.Stop();
+            _logger.Log(LogLevel.Info, "Network manager stopped.");
         }
 
-        public void SendLargeMessage(NetPeer peer, byte[] data)
-        {
-            sender.SendLargeMessage(peer, data);
-        }
+        public void SendLargeMessage(NetPeer peer, byte[] data) => _sender.SendLargeMessage(peer, data);
 
         private void OnCompleteMessageReceived(NetPeer peer, string checksum, byte[] completeMessage)
         {
-            // Handle the complete message here
-            string messageContent = System.Text.Encoding.UTF8.GetString(completeMessage);
-            Console.WriteLine($"Received complete message: {messageContent}");
+            _logger.Log(LogLevel.Debug, $"Received complete message from peer {peer.Id} ({completeMessage.Length} bytes).");
         }
 
-        // --- INetEventListener Implementation ---
+        public void OnPeerConnected(NetPeer peer) =>
+            _logger.Log(LogLevel.Info, $"Peer connected: {peer.Id}.");
 
-        public void OnPeerConnected(NetPeer peer)
-        {
-            Console.WriteLine($"Peer connected: {peer}");
-        }
-
-        public void OnPeerDisconnected(NetPeer peer, DisconnectInfo disconnectInfo)
-        {
-            Console.WriteLine($"Peer disconnected: {peer}, Reason: {disconnectInfo.Reason}");
-        }
+        public void OnPeerDisconnected(NetPeer peer, DisconnectInfo disconnectInfo) =>
+            _logger.Log(LogLevel.Info, $"Peer disconnected: {peer.Id}, reason: {disconnectInfo.Reason}.");
 
         public void OnConnectionRequest(ConnectionRequest request)
         {
             if (request.Data.GetString() == "SomeConnectionKey")
             {
                 request.Accept();
-                Console.WriteLine($"Accepted connection request from {request.RemoteEndPoint}");
+                _logger.Log(LogLevel.Info, $"Accepted connection request from {request.RemoteEndPoint}.");
             }
             else
             {
                 request.Reject();
-                Console.WriteLine($"Rejected connection request from {request.RemoteEndPoint}");
+                _logger.Log(LogLevel.Warn, $"Rejected connection request from {request.RemoteEndPoint}.");
             }
         }
 
@@ -105,11 +93,11 @@ namespace KittyEngine.Core.Services.Network
         {
             try
             {
-                receiver.OnNetworkReceive(peer, reader, deliveryMethod);
+                _receiver.OnNetworkReceive(peer, reader, deliveryMethod);
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error processing received data: {ex.Message}");
+                _logger.Log(LogLevel.Warn, $"Error processing received data from peer {peer.Id}: {ex.Message}");
             }
         }
 
@@ -117,28 +105,21 @@ namespace KittyEngine.Core.Services.Network
         {
             try
             {
-                Console.WriteLine($"Received data on channel {channelNumber} from {peer} using {deliveryMethod}");
-                receiver.OnNetworkReceive(peer, reader, deliveryMethod); // Delegate to existing handling
+                _receiver.OnNetworkReceive(peer, reader, deliveryMethod);
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error processing data on channel {channelNumber}: {ex.Message}");
+                _logger.Log(LogLevel.Warn, $"Error processing channel {channelNumber} from peer {peer.Id}: {ex.Message}");
             }
         }
 
-        public void OnNetworkReceiveUnconnected(IPEndPoint remoteEndPoint, NetPacketReader reader, UnconnectedMessageType messageType)
-        {
-            Console.WriteLine($"Received unconnected message from {remoteEndPoint}, Type: {messageType}");
-        }
+        public void OnNetworkReceiveUnconnected(IPEndPoint remoteEndPoint, NetPacketReader reader, UnconnectedMessageType messageType) =>
+            _logger.Log(LogLevel.Debug, $"Received unconnected message from {remoteEndPoint}, type: {messageType}.");
 
-        public void OnNetworkError(IPEndPoint endPoint, SocketError socketError)
-        {
-            Console.WriteLine($"Network error occurred. Endpoint: {endPoint}, SocketErrorCode: {socketError}");
-        }
+        public void OnNetworkError(IPEndPoint endPoint, SocketError socketError) =>
+            _logger.Log(LogLevel.Error, $"Network error at {endPoint}: {socketError}.");
 
-        public void OnNetworkLatencyUpdate(NetPeer peer, int latency)
-        {
-            Console.WriteLine($"Latency update from {peer}: {latency} ms");
-        }
+        public void OnNetworkLatencyUpdate(NetPeer peer, int latency) =>
+            _logger.Log(LogLevel.Debug, $"Peer {peer.Id} latency: {latency} ms.");
     }
 }

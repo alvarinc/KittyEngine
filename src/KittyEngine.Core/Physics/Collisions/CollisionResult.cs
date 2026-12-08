@@ -1,4 +1,4 @@
-﻿using System.Windows.Media.Media3D;
+﻿using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Physics.Collisions
 {
@@ -7,6 +7,6 @@ namespace KittyEngine.Core.Physics.Collisions
         public bool HasCollision => Collisions.Count > 0;
         public List<CollisionDetail> Collisions { get; set; } = new List<CollisionDetail>();
         public bool NearestMoveComputed { get; set; }
-        public Vector3D NearestMove { get; set; }
+        public GameVector3 NearestMove { get; set; }
     }
 }

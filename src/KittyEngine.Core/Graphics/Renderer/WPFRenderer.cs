@@ -1,5 +1,5 @@
 ﻿using KittyEngine.Core.Client.Outputs;
-using KittyEngine.Core.State;
+using KittyEngine.Core.Graphics;
 
 namespace KittyEngine.Core.Graphics.Renderer
 {
@@ -9,6 +9,7 @@ namespace KittyEngine.Core.Graphics.Renderer
         private bool _initialized = false;
 
         private IGameWorldRenderer _gameWorldRenderer;
+        private string _mapFingerprint = string.Empty;
 
         public WPFRenderer(IGameWorldRenderer gameWorldRenderer)
         {
@@ -21,28 +22,29 @@ namespace KittyEngine.Core.Graphics.Renderer
             _gameWorldRenderer.RegisterOutput(_host);
         }
 
-        public void RenderFrame(GameState _gameState, string playerId)
+        public void RenderFrame(RenderSnapshot snapshot)
         {
-            var player = _gameState.GetPlayer(playerId);
+            var player = snapshot.Players.FirstOrDefault(x => x.Guid == snapshot.LocalPlayerId);
             if (player == null)
             {
                 return;
             }
 
-            if (!_initialized)
+            if (!_initialized || _mapFingerprint != snapshot.MapFingerprint)
             {
                 _host.Dispatcher.Invoke(() =>
                 {
-                    _gameWorldRenderer.LoadGameWorld(_gameState.Map);
+                    _gameWorldRenderer.LoadGameWorld(snapshot.Map);
                 });
 
                 _initialized = true;
+                _mapFingerprint = snapshot.MapFingerprint;
             }
 
             _host.Dispatcher.Invoke(() =>
             {
-                _gameWorldRenderer.UpdateCamera();
-                _gameWorldRenderer.UpdatePlayers();
+                _gameWorldRenderer.UpdateCamera(player);
+                _gameWorldRenderer.UpdatePlayers(snapshot.Players, player.PeerId);
             });
         }
     }
