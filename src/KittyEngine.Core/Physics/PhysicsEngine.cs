@@ -1,11 +1,13 @@
-﻿
+
 using KittyEngine.Core.Physics.Collisions;
-using KittyEngine.Core.State;
+using KittyEngine.Core.Physics.Collisions.BVH;
+using KittyEngine.Domain.Physics;
+using KittyEngine.Domain.State;
 using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Physics
 {
-    public class PhysicsEngine : IPhysicsEngine
+    public class PhysicsEngine : KittyEngine.Domain.Physics.IPhysicsEngine
     {
         private ICollisionManager _collisionManager;
 
@@ -14,14 +16,17 @@ namespace KittyEngine.Core.Physics
             _collisionManager = collisionManager;
         }
 
-        public bool UpdatePhysics(GameState gameState, double deltaTimeInMilliseconds)
+        public bool UpdatePhysics(IEnumerable<IRigidBody> players, IMapCollisionIndex? mapCollisionIndex, double deltaTimeInMilliseconds)
         {
+            ArgumentNullException.ThrowIfNull(players);
+
             var updated = false;
             double deltaTime = Math.Max(0, deltaTimeInMilliseconds) / 1000.0; // Convert milliseconds to seconds
             var zeroVector = GameVector3.Zero;
+            var mapBvhTree = (mapCollisionIndex as KittyEngine.Core.Physics.Collisions.BVH.MapCollisionIndexAdapter)?.RootNode;
 
             // Update physics here
-            foreach (var player in gameState.Players.Values)
+            foreach (var player in players)
             {
                 if (player.IsGrounded) 
                 {
@@ -36,7 +41,7 @@ namespace KittyEngine.Core.Physics
                         {
                             RigidBody = player,
                             MoveDirection = new GameVector3(0, -1, 0),
-                            MapBvhTree = gameState.MapBvhTree
+                            MapBvhTree = mapBvhTree
                         };
 
                         var groundCollisionResult = _collisionManager.DetectCollisions(groundCollisionParams);
@@ -90,7 +95,7 @@ namespace KittyEngine.Core.Physics
                     {
                         RigidBody = player,
                         MoveDirection = verticalMove + player.Velocity,
-                        MapBvhTree = gameState.MapBvhTree
+                            MapBvhTree = mapBvhTree
                     };
                     var collisionResult = _collisionManager.DetectCollisions(collisionParams);
 

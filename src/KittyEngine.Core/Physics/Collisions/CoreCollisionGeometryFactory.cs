@@ -1,4 +1,5 @@
 using KittyEngine.Core.Graphics.Models.Definitions;
+using DomainCollisionGeometry = KittyEngine.Domain.Physics.CollisionGeometry;
 using KittyEngine.Game.Geometry;
 using KittyEngine.Game.Math;
 
@@ -6,11 +7,11 @@ namespace KittyEngine.Core.Physics.Collisions;
 
 public sealed class CoreCollisionGeometryFactory : ICollisionGeometryFactory
 {
-    public CollisionGeometry Create(ModelBaseDefinition definition, bool addTextures = false)
+    public DomainCollisionGeometry Create(ModelBaseDefinition definition, bool addTextures = false)
     {
         if (definition is not VolumeDefinition volume || volume.Metadata is null)
         {
-            return new CollisionGeometry
+            return new DomainCollisionGeometry
             {
                 Source = definition,
                 Bounds = new GameBounds3(0, 0, 0, 0, 0, 0),
@@ -63,7 +64,7 @@ public sealed class CoreCollisionGeometryFactory : ICollisionGeometryFactory
             maxY - minY,
             maxZ - minZ);
 
-        return new CollisionGeometry
+        return new DomainCollisionGeometry
         {
             Source = definition,
             Bounds = bounds,

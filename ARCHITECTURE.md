@@ -7,7 +7,7 @@ Evolve the WPF FPS proof of concept into a robust, professional architecture whi
 ## Initial State Observed
 
 - `KittyEngine.Core` groups the domain, simulation, networking, WPF rendering, input, configuration, and infrastructure.
-- `KittyEngine.Server` references `KittyEngine.Client`, creating an inverted dependency.
+- `KittyEngine.Server` references `KittyEngine.SampleConsoleClient`, creating an inverted dependency.
 - JSON serialization is performed directly in several adapters and network entry points.
 - The client and server loops use threads and blocking delays; `CancellationToken` is already accepted by `Client.Run` and `Server.Run`, but graceful shutdown is still incomplete.
 - Logging mixes the `ILogger` abstraction with direct calls to `Console.WriteLine`.
@@ -21,7 +21,7 @@ KittyEngine.Domain
         ↑
 KittyEngine.Application ← KittyEngine.Contracts
         ↑                         ↑
-KittyEngine.Server          KittyEngine.Client
+KittyEngine.Server          KittyEngine.SampleConsoleClient
         ↑                         ↑
 KittyEngine.Infrastructure  KittyEngine.Rendering.Wpf
 ```
@@ -84,7 +84,7 @@ The server must be independent of WPF and the client. The domain and simulation 
 ### Phase 1 Kickoff
 
 - Initial analysis documented.
-- `KittyEngine.Server -> KittyEngine.Client` dependency confirmed.
+- `KittyEngine.Server -> KittyEngine.SampleConsoleClient` dependency confirmed.
 - Duplicated JSON serialization in adapters and entry points confirmed.
 - `CancellationToken` already present in the `Client.Run` and `Server.Run` methods.
 

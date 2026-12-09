@@ -1,4 +1,5 @@
-﻿using KittyEngine.Core.Services.Logging;
+﻿using KittyEngine.Application.Server;
+using KittyEngine.Core.Services.Logging;
 using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Server.Behaviors.Commands
@@ -12,8 +13,13 @@ namespace KittyEngine.Core.Server.Behaviors.Commands
             _logger = logger;
         }
 
-        public override GameCommandResult OnCommandReceived(GameCommandContext context, GameCommandInput input)
+        public override GameCommandResult OnCommandReceived(IServerCommandContext context, GameCommandInput input)
         {
+            if (context is not GameCommandContext coreContext)
+            {
+                return GameCommandResult.None;
+            }
+
             if (input.Command != GameCommandInput.Rotate3D)
             {
                 return GameCommandResult.None;
@@ -26,11 +32,11 @@ namespace KittyEngine.Core.Server.Behaviors.Commands
                 return GameCommandResult.None;
             }
 
-            var playerState = context.GameState.Players[context.Player.PeerId];
+            var playerState = coreContext.GameState.Players[coreContext.Player.PeerId];
 
             playerState.LookDirection = direction.Normalize();
 
-            _logger.Log(LogLevel.Info, $"[Server] Player {context.Player.PeerId} : {playerState.Name} look to: {playerState.LookDirection}");
+            _logger.Log(LogLevel.Info, $"[Server] Player {coreContext.Player.PeerId} : {playerState.Name} look to: {playerState.LookDirection}");
 
             return new GameCommandResult { StateUpdated = true };
         }

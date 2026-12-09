@@ -1,12 +1,14 @@
-﻿namespace KittyEngine.Core.Server
+namespace KittyEngine.Core.Server
 {
+    using KittyEngine.Application.Server;
     using KittyEngine.Contracts;
-    using KittyEngine.Core.Physics;
+    using KittyEngine.Domain.Physics;
     using KittyEngine.Core.Server.Behaviors;
-    using KittyEngine.Core.Server.Model;
     using KittyEngine.Core.Services;
     using KittyEngine.Core.Services.Logging;
-    using KittyEngine.Core.State;
+    using KittyEngine.Core.Synchronization;
+    using KittyEngine.Domain.State;
+    using Player = KittyEngine.Domain.State.Player;
     using LiteNetLib;
     using Microsoft.AspNetCore.JsonPatch;
     using Newtonsoft.Json;
@@ -56,8 +58,9 @@
         private readonly ILogger _logger;
         private readonly IPhysicsEngine _physicsEngine;
         private readonly IServerBehaviorContainer _serverBehaviorContainer;
-        private readonly ServerState _serverState;
-        private readonly GameCommandValidator _commandValidator = new();
+        private readonly KittyEngine.Application.State.ServerState _applicationServerState;
+        private readonly GameState _serverGameState;
+        private readonly IGameCommandValidator _commandValidator;
         private readonly Dictionary<int, long> _lastProcessedCommandSequenceByPeer = new();
         private long _nextSnapshotSequence;
         private const long ServerDiagnosticsTickInterval = 60;
@@ -71,12 +74,24 @@
         private NetworkAdapter _networkAdapter;
         private readonly ConcurrentQueue<GameCommandRequest> _gameCommandRequests = new();
 
-        public ServerGameLogic(ILogger logger, IPhysicsEngine physicsEngine, IServerBehaviorContainer serverBehaviorContainer, ServerState serverState)
+        public ServerGameLogic(
+            ILogger logger,
+            IPhysicsEngine physicsEngine,
+            IServerBehaviorContainer serverBehaviorContainer,
+            KittyEngine.Application.State.ServerState applicationServerState,
+            IGameCommandValidator commandValidator)
         {
             _logger = logger;
             _physicsEngine = physicsEngine;
             _serverBehaviorContainer = serverBehaviorContainer;
-            _serverState = serverState;
+            _applicationServerState = applicationServerState;
+            _serverGameState = applicationServerState.GameState;
+            _commandValidator = commandValidator;
+        }
+
+        private void SyncServerGameStateToApplicationState()
+        {
+            _applicationServerState.GameState = _serverGameState;
         }
 
         public void Bind(NetworkAdapter networkAdapter)
@@ -94,7 +109,8 @@
             EnsureIsConnected();
 
             // Register a new player for the client
-            _serverState.ConnectedUsers.TryAdd(peer.Id, new Player(peer.Id));
+            _applicationServerState.ConnectedUsers.TryAdd(peer.Id, new Player(peer.Id));
+            SyncServerGameStateToApplicationState();
             _logger.Log(LogLevel.Info, $"[Server] Player {peer.Id} : connected.");
         }
 
@@ -102,8 +118,9 @@
         {
             _commandValidator.ResetPeer(peer.Id);
             _lastProcessedCommandSequenceByPeer.Remove(peer.Id);
-            _serverState.GameState.Players.Remove(peer.Id);
-            _serverState.ConnectedUsers.Remove(peer.Id);
+            _serverGameState.Players.Remove(peer.Id);
+            _applicationServerState.ConnectedUsers.Remove(peer.Id);
+            SyncServerGameStateToApplicationState();
             _logger.Log(LogLevel.Info, $"[Server] Player {peer.Id} : disconnected.");
         }
 
@@ -137,13 +154,16 @@
             // Get clients inputs
             _networkAdapter.HandlePeersEvents();
 
-            var synchronizer = new StateSynchronizer<GameState>(_serverState.GameState);
+            var synchronizer = new StateSynchronizer<GameState>(_serverGameState);
 
             // Update players
             var commandResultByPeers = ExecuteCommands(gameTime.Tick);
 
             // Update physics
-            _lastPhysicsUpdated = _physicsEngine.UpdatePhysics(_serverState.GameState, gameTime.DeltaTime.TotalMilliseconds);
+            _lastPhysicsUpdated = _physicsEngine.UpdatePhysics(
+                _serverGameState.Players.Values,
+                new KittyEngine.Core.Physics.Collisions.BVH.MapCollisionIndexAdapter(_serverGameState.MapBvhTree),
+                gameTime.DeltaTime.TotalMilliseconds);
             if (_lastPhysicsUpdated)
             {
                 StateUpdatedByServer(commandResultByPeers);
@@ -153,6 +173,7 @@
 
             // Send updated state to clients
             SynchronizeClients(commandResultByPeers, synchronizer, gameTime.Tick);
+            SyncServerGameStateToApplicationState();
             LogServerDiagnostics(commandResultByPeers);
 
         }
@@ -211,7 +232,7 @@
             Player player = null;
             if (request.PeerId != -1)
             {
-                if (!_serverState.ConnectedUsers.TryGetValue(request.PeerId, out player))
+                if (!_applicationServerState.ConnectedUsers.TryGetValue(request.PeerId, out player))
                 {
                     _logger.Log(LogLevel.Info, $"[Server] Player {request.PeerId} : Received a message from an unknown player.");
                     return GameCommandResult.None;
@@ -224,15 +245,17 @@
                 }
             }
 
-            var synchronizer = new StateSynchronizer<GameState>(_serverState.GameState);
+            var synchronizer = new StateSynchronizer<GameState>(_serverGameState);
 
             var behaviors = _serverBehaviorContainer.GetBehaviors();
             var result = new GameCommandResult();
             foreach (var behavior in behaviors)
             {
-                var commandResult = behavior.OnCommandReceived(new GameCommandContext(_networkAdapter, _serverState.GameState, player), request.Input);
+                var commandResult = behavior.OnCommandReceived(new GameCommandContext(_networkAdapter, _serverGameState, player), request.Input);
                 result = result.Append(commandResult);
             }
+
+            SyncServerGameStateToApplicationState();
 
             return result;
         }
@@ -293,7 +316,7 @@
                 var stateSynchronizeCmd = fullStateSynchronizeCmd;
                 if (mode == PeerSynchronizationMode.Patch)
                 {
-                    var localLookDirectionPath = $"/Players/{connectedPeer.Id}/{nameof(PlayerState.LookDirection)}";
+                    var localLookDirectionPath = $"/Players/{connectedPeer.Id}/{nameof(KittyEngine.Domain.State.PlayerState.LookDirection)}";
                     var patchOperations = patchState.Operations
                         .Where(p => !p.path.Equals(localLookDirectionPath, StringComparison.Ordinal)
                             && !p.path.StartsWith(localLookDirectionPath + "/", StringComparison.Ordinal)
@@ -333,11 +356,11 @@
                     _networkAdapter.SendMessage(connectedPeer, stateSynchronizeCmd);
                 }
 
-                if (!_serverState.GameState.Players.ContainsKey(connectedPeer.Id))
+                if (!_serverGameState.Players.ContainsKey(connectedPeer.Id))
                 {
                     _logger.Log(LogLevel.Info, $"[Server] Player {connectedPeer.Id} : Disconnect");
                     connectedPeer.Disconnect();
-                    _serverState.ConnectedUsers.Remove(connectedPeer.Id);
+                    _applicationServerState.ConnectedUsers.Remove(connectedPeer.Id);
                 }
             }
         }
@@ -365,7 +388,7 @@
             _nextServerDiagnosticsTick = _lastServerTick + ServerDiagnosticsTickInterval;
 
             var stateUpdated = commandResultByPeers.Values.Any(x => x.StateUpdated);
-            var playerSample = _serverState.GameState.Players.Values
+            var playerSample = _serverGameState.Players.Values
                 .OrderBy(x => x.PeerId)
                 .Select(x => $"p{x.PeerId}:y={x.Position.Y:0.00},vy={x.VerticalVelocity:0.00},g={x.IsGrounded}")
                 .Take(3)
@@ -374,7 +397,7 @@
 
             _logger.Log(
                 LogLevel.Info,
-                $"[ServerDiag] tick={_lastServerTick};cmdResults={_lastCommandCount};physicsUpdated={_lastPhysicsUpdated};stateUpdated={stateUpdated};patchSent={_lastPatchedPeerCount};fullSent={_lastFullPeerCount};connected={_serverState.ConnectedUsers.Count};gamePlayers={_serverState.GameState.Players.Count};{players}");
+                $"[ServerDiag] tick={_lastServerTick};cmdResults={_lastCommandCount};physicsUpdated={_lastPhysicsUpdated};stateUpdated={stateUpdated};patchSent={_lastPatchedPeerCount};fullSent={_lastFullPeerCount};connected={_applicationServerState.ConnectedUsers.Count};gamePlayers={_serverGameState.Players.Count};{players}");
         }
     }
 }

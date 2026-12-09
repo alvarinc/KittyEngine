@@ -1,8 +1,9 @@
 using KittyEngine.Rendering.Wpf.Client.Input;
 using KittyEngine.Core.Client.Input;
-using KittyEngine.Core.Client.Outputs;
+using KittyEngine.Application.Client;
+using KittyEngine.Application.State;
+using KittyEngine.Contracts.Client.Outputs;
 using KittyEngine.Core.Graphics;
-using KittyEngine.Core.State;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;

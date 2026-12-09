@@ -1,7 +1,8 @@
-﻿using KittyEngine.Core.Server;
+using KittyEngine.Application.Client;
+using KittyEngine.Application.Server;
 using KittyEngine.Core.Physics.Collisions.BVH;
 using KittyEngine.Core.Services.Logging;
-using KittyEngine.Core.State;
+using KittyEngine.Domain.State;
 using Microsoft.AspNetCore.JsonPatch;
 using Newtonsoft.Json;
 
@@ -18,8 +19,13 @@ namespace KittyEngine.Core.Client.Behaviors.Commands
             _mapCollisionBuilder = mapCollisionBuilder;
 
         }
-        public override void OnCommandReceived(GameCommandContext context, GameCommandInput input)
+        public override void OnCommandReceived(IClientCommandContext context, GameCommandInput input)
         {
+            if (context is not GameCommandContext coreContext)
+            {
+                return;
+            }
+
             if (input.Command != "sync")
             {
                 return;
@@ -45,12 +51,13 @@ namespace KittyEngine.Core.Client.Behaviors.Commands
                         return;
                     }
 
-                    context.State.AuthoritativeGameState = gameState;
-                    context.StateUpdated = true;
+                    coreContext.AuthoritativeGameState = gameState;
+                    coreContext.State.AuthoritativeGameState = gameState;
+                    coreContext.StateUpdated = true;
                 }
                 else if (mode == "patch")
                 {
-                    if (context.State.AuthoritativeGameState == null)
+                    if (coreContext.AuthoritativeGameState == null)
                     {
                         _logger.Log(LogLevel.Warn, "[Client] Ignored patch synchronization without an authoritative game state.");
                         return;
@@ -64,7 +71,7 @@ namespace KittyEngine.Core.Client.Behaviors.Commands
                     }
 
                     var patchError = false;
-                    jsonPatch.ApplyTo(context.State.AuthoritativeGameState, error =>
+                    jsonPatch.ApplyTo(coreContext.AuthoritativeGameState, error =>
                     {
                         patchError = true;
                         _logger.Log(LogLevel.Error, $"[Client] Synchronization patch failed: {error.ErrorMessage}");
@@ -75,7 +82,8 @@ namespace KittyEngine.Core.Client.Behaviors.Commands
                         return;
                     }
 
-                    context.StateUpdated = true;
+                    coreContext.State.AuthoritativeGameState = coreContext.AuthoritativeGameState;
+                    coreContext.StateUpdated = true;
                 }
                 else
                 {
@@ -89,7 +97,14 @@ namespace KittyEngine.Core.Client.Behaviors.Commands
                 return;
             }
 
-            var player = context.State.AuthoritativeGameState?.Players.Values.FirstOrDefault(x => x.Guid == context.State.ConnectedUser.Guid);
+            var connectedUserGuid = coreContext.State.ConnectedUser?.Guid;
+            if (string.IsNullOrWhiteSpace(connectedUserGuid))
+            {
+                _logger.Log(LogLevel.Info, "[Client] Synchronization applied. No connected user yet.");
+                return;
+            }
+
+            var player = coreContext.AuthoritativeGameState?.Players.Values.FirstOrDefault(x => x.Guid == connectedUserGuid);
             if (player != null)
             {
                 _logger.Log(LogLevel.Info, $"[Client] {player.PeerId} ({player.Name}) : Position: {player.Position.X}, {player.Position.Y}, {player.Position.Z}");

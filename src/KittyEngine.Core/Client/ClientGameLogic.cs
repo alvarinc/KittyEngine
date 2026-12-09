@@ -1,15 +1,15 @@
-﻿namespace KittyEngine.Core.Client
+namespace KittyEngine.Core.Client
 {
+    using KittyEngine.Application.Server;
+    using KittyEngine.Application.Client;
     using KittyEngine.Contracts;
     using KittyEngine.Core.Client.Behaviors;
     using KittyEngine.Core.Client.Input;
-    using KittyEngine.Core.Client.Outputs;
+    using KittyEngine.Contracts.Client.Outputs;
     using KittyEngine.Core.Graphics;
     using KittyEngine.Core.Physics.Collisions.BVH;
-    using KittyEngine.Core.Server;
-    using KittyEngine.Core.Server.Model;
+    using KittyEngine.Domain.State;
     using KittyEngine.Core.Services.Logging;
-    using KittyEngine.Core.State;
     using Newtonsoft.Json;
     using System.Diagnostics;
 
@@ -42,7 +42,8 @@
         private IInputHandler _inputHandler;
         private IClientBehaviorContainer _behaviorContainer;
         private IGameHost _gameHost;
-        private ClientState _clientState;
+        private readonly KittyEngine.Application.State.ClientState _applicationClientState;
+        private GameState _authoritativeGameState;
         private readonly ClientPredictionHistory _predictionHistory = new();
         private readonly IMapCollisionBuilder _mapCollisionBuilder;
         private readonly IRenderSnapshotChannel _renderSnapshotChannel;
@@ -56,18 +57,38 @@
         private long _publishedSnapshots;
         private long _renderedFrames;
 
-        public ClientGameLogic(ILogger logger, IRenderer renderer, IInputHandler inputHandler, ClientState clientState, IClientBehaviorContainer behaviorContainer, IGameHost gameHost, IMapCollisionBuilder mapCollisionBuilder, IRenderSnapshotChannel renderSnapshotChannel, IClientPerformanceMetrics performanceMetrics)
+        public ClientGameLogic(
+            ILogger logger,
+            IRenderer renderer,
+            IInputHandler inputHandler,
+            KittyEngine.Application.State.ClientState applicationClientState,
+            IClientBehaviorContainer behaviorContainer,
+            IGameHost gameHost,
+            IMapCollisionBuilder mapCollisionBuilder,
+            IRenderSnapshotChannel renderSnapshotChannel,
+            IClientPerformanceMetrics performanceMetrics)
         {
             _logger = logger;
             _renderer = renderer;
             _inputHandler = inputHandler;
             _behaviorContainer = behaviorContainer;
-            _clientState = clientState;
+            _applicationClientState = applicationClientState;
+            _authoritativeGameState = applicationClientState.AuthoritativeGameState;
             _gameHost = gameHost;
             _mapCollisionBuilder = mapCollisionBuilder;
             _renderSnapshotChannel = renderSnapshotChannel;
             _performanceMetrics = performanceMetrics;
             _gameHost.SetRenderCallback(RenderOutput);
+        }
+
+        private void SyncBridgeToApplicationState()
+        {
+            _applicationClientState.AuthoritativeGameState = _authoritativeGameState;
+        }
+
+        private void SyncApplicationControlState()
+        {
+            // Mode is application-owned during bridge phase.
         }
 
         public void Bind(NetworkAdapter networkAdapter)
@@ -100,14 +121,17 @@
 
             foreach (var behavior in behaviors)
             {
-                var context = new GameCommandContext(_networkAdapter) { State = _clientState };
+                var context = new GameCommandContext(_networkAdapter, _applicationClientState, _authoritativeGameState);
                 behavior.OnCommandReceived(context, input);
+                _authoritativeGameState = context.AuthoritativeGameState;
 
                 if (context.StateUpdated)
                 {
                     _gameStateUpdated |= context.StateUpdated;
                 }
             }
+
+            SyncBridgeToApplicationState();
 
             if (input.Command == GameCommandInput.Synchronize && _gameStateUpdated)
             {
@@ -147,7 +171,7 @@
                 return;
             }
 
-            if (snapshot.SnapshotSequence <= _clientState.LastSnapshotSequence || snapshot.ServerTick < _clientState.LastServerTick)
+            if (snapshot.SnapshotSequence <= _applicationClientState.LastSnapshotSequence || snapshot.ServerTick < _applicationClientState.LastServerTick)
             {
                 _logger.Log(LogLevel.Debug, $"[Client] Ignored stale snapshot {snapshot.SnapshotSequence} at tick {snapshot.ServerTick}.");
                 return;
@@ -162,10 +186,11 @@
                     return;
                 }
 
-                _clientState.AuthoritativeGameState = gameState;
-                _clientState.LastSnapshotSequence = snapshot.SnapshotSequence;
-                _clientState.LastServerTick = snapshot.ServerTick;
+                _authoritativeGameState = gameState;
+                _applicationClientState.LastSnapshotSequence = snapshot.SnapshotSequence;
+                _applicationClientState.LastServerTick = snapshot.ServerTick;
                 ReconcilePredictedState(snapshot.LastProcessedCommandSequence);
+                SyncBridgeToApplicationState();
             }
             catch (JsonException exception)
             {
@@ -176,15 +201,19 @@
 
         private void ReplayPendingCommands()
         {
-            if (_clientState.ConnectedUser == null)
+            if (_applicationClientState.ConnectedUser == null)
             {
                 return;
             }
 
+            var predictedGameState = _applicationClientState.GameState;
+
             foreach (var command in _predictionHistory.PendingCommands)
             {
-                _behaviorContainer.ApplyPrediction(_clientState.GameState, _clientState.ConnectedUser.Guid, command);
+                _behaviorContainer.ApplyPrediction(predictedGameState, _applicationClientState.ConnectedUser.Guid, command);
             }
+
+            _applicationClientState.GameState = predictedGameState;
 
             _gameStateUpdated = true;
         }
@@ -195,13 +224,13 @@
 
             try
             {
-                var localPlayerId = _clientState.ConnectedUser?.Guid;
+                var localPlayerId = _applicationClientState.ConnectedUser?.Guid;
                 var previousLookDirection = default(KittyEngine.Game.Math.GameVector3);
                 var hasPreviousLookDirection = false;
 
                 if (preserveLocalLookDirection && !string.IsNullOrWhiteSpace(localPlayerId))
                 {
-                    var previousPlayer = _clientState.GameState?.GetPlayer(localPlayerId);
+                    var previousPlayer = _applicationClientState.GameState?.GetPlayer(localPlayerId);
                     if (previousPlayer != null)
                     {
                         previousLookDirection = previousPlayer.LookDirection;
@@ -209,7 +238,7 @@
                     }
                 }
 
-                var authoritativeStateJson = JsonConvert.SerializeObject(_clientState.AuthoritativeGameState);
+                var authoritativeStateJson = JsonConvert.SerializeObject(_authoritativeGameState);
                 var predictedState = JsonConvert.DeserializeObject<GameState>(authoritativeStateJson);
                 if (predictedState == null)
                 {
@@ -226,8 +255,8 @@
                     }
                 }
 
-                _clientState.GameState = predictedState;
-                _mapCollisionBuilder.TryBuild(_clientState.GameState);
+                _applicationClientState.GameState = predictedState;
+                _mapCollisionBuilder.TryBuild(predictedState);
                 ReplayPendingCommands();
                 PublishRenderSnapshot();
             }
@@ -239,7 +268,7 @@
 
         private void ApplyImmediatePredictionIfSupported(GameCommandInput input)
         {
-            if (_clientState.ConnectedUser == null)
+            if (_applicationClientState.ConnectedUser == null)
             {
                 return;
             }
@@ -252,14 +281,17 @@
                 return;
             }
 
-            _behaviorContainer.ApplyPrediction(_clientState.GameState, _clientState.ConnectedUser.Guid, input);
+            _behaviorContainer.ApplyPrediction(_applicationClientState.GameState, _applicationClientState.ConnectedUser.Guid, input);
             _gameStateUpdated = true;
+            SyncBridgeToApplicationState();
         }
 
         public void SimulationLoop()
         {
             var startTimestamp = Stopwatch.GetTimestamp();
             _clientSimulationTick++;
+
+            SyncApplicationControlState();
 
             EnsureIsConnected();
 
@@ -272,6 +304,12 @@
                     input.ClientTick = _clientSimulationTick;
                 }
 
+                var maxAcceptedClientTick = _applicationClientState.LastServerTick + 60;
+                if (input.ClientTick > maxAcceptedClientTick)
+                {
+                    input.ClientTick = maxAcceptedClientTick;
+                }
+
                 _networkAdapter.SendMessage(input);
                 if (input.CommandSequence > 0)
                 {
@@ -279,6 +317,8 @@
                     ApplyImmediatePredictionIfSupported(input);
                 }
             }
+
+            SyncBridgeToApplicationState();
 
             if (_gameStateUpdated)
             {
@@ -351,21 +391,23 @@
 
         private List<GameCommandInput> HandleInputEvents()
         {
-            if (_clientState.ConnectedUser == null)
+            if (_applicationClientState.ConnectedUser == null)
             {
                 return new List<GameCommandInput>();
             }
 
-            var playerId = _clientState.ConnectedUser.Guid;
+            var playerId = _applicationClientState.ConnectedUser.Guid;
             
-            var playerStateBeforeEvents = JsonConvert.SerializeObject(_clientState.GameState.GetPlayer(playerId));
-            var inputs = _inputHandler.HandleEvents(_clientState.GameState, playerId);
-            var playerStateAfterEvents = JsonConvert.SerializeObject(_clientState.GameState.GetPlayer(playerId));
+            var playerStateBeforeEvents = JsonConvert.SerializeObject(_applicationClientState.GameState.GetPlayer(playerId));
+            var inputs = _inputHandler.HandleEvents(_applicationClientState.GameState, playerId);
+            var playerStateAfterEvents = JsonConvert.SerializeObject(_applicationClientState.GameState.GetPlayer(playerId));
 
             // If the player's state has changed as a result of input handling,
             // we need to re-render the frame to reflect those changes.
             // Other changes to the game state will be handled when server messages are processed.
             _gameStateUpdated |= playerStateBeforeEvents != playerStateAfterEvents;
+
+            SyncBridgeToApplicationState();
 
             return inputs;
         }
@@ -384,10 +426,10 @@
 
         private void PublishRenderSnapshot()
         {
-            if (_clientState.ConnectedUser != null)
+            if (_applicationClientState.ConnectedUser != null)
             {
                 _renderSnapshotChannel.Publish(
-                    RenderSnapshot.FromGameState(_clientState.GameState, _clientState.ConnectedUser.Guid));
+                    RenderSnapshot.FromGameState(_applicationClientState.GameState, _applicationClientState.ConnectedUser.Guid));
                 Interlocked.Increment(ref _publishedSnapshots);
             }
         }
@@ -401,9 +443,9 @@
 
             _nextClientDiagnosticsTick = _clientSimulationTick + ClientDiagnosticsTickInterval;
 
-            var localPlayer = _clientState.ConnectedUser == null
+            var localPlayer = _applicationClientState.ConnectedUser == null
                 ? null
-                : _clientState.GameState.GetPlayer(_clientState.ConnectedUser.Guid);
+                : _applicationClientState.GameState.GetPlayer(_applicationClientState.ConnectedUser.Guid);
 
             var localPlayerState = localPlayer == null
                 ? "local=none"
@@ -411,7 +453,7 @@
 
             _logger.Log(
                 LogLevel.Info,
-                $"[ClientDiag] tick={_clientSimulationTick};mode={_clientState.Mode};queue={_networkEvents.Count};stateUpdated={_gameStateUpdated};syncRx={Volatile.Read(ref _receivedSyncCommands)};syncReconcile={Volatile.Read(ref _reconciledSyncCommands)};snapPub={Volatile.Read(ref _publishedSnapshots)};frames={Volatile.Read(ref _renderedFrames)};{localPlayerState}");
+                $"[ClientDiag] tick={_clientSimulationTick};mode={_applicationClientState.Mode};queue={_networkEvents.Count};stateUpdated={_gameStateUpdated};syncRx={Volatile.Read(ref _receivedSyncCommands)};syncReconcile={Volatile.Read(ref _reconciledSyncCommands)};snapPub={Volatile.Read(ref _publishedSnapshots)};frames={Volatile.Read(ref _renderedFrames)};{localPlayerState}");
         }
 
         private void EnsureIsConnected()
@@ -421,7 +463,7 @@
                 throw new InvalidOperationException("No network adapter connected.");
             }
 
-            if (_clientState.Mode == ClientMode.Terminated)
+            if (_applicationClientState.Mode == ClientMode.Terminated)
             {
                 _networkAdapter.SendMessage(new GameCommandInput("exit"));
             }

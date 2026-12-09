@@ -1,5 +1,5 @@
 using KittyEngine.Core.Client.Input;
-using KittyEngine.Core.Client.Outputs;
+using KittyEngine.Contracts.Client.Outputs;
 using KittyEngine.Rendering.Wpf.Client.Outputs;
 using KittyEngine.Rendering.Wpf.Client.Input;
 using KittyEngine.Core.GameEngine.Graphics.Assets;
@@ -10,6 +10,7 @@ using KittyEngine.Core.Physics.Collisions;
 using KittyEngine.Core.Services.IoC;
 using KittyEngine.Rendering.Wpf.Graphics.Renderer;
 using KittyEngine.Rendering.Wpf.Collision;
+
 
 namespace KittyEngine.Rendering.Wpf;
 

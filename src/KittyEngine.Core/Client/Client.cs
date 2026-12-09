@@ -1,8 +1,8 @@
-﻿namespace KittyEngine.Core.Client
+namespace KittyEngine.Core.Client
 {
+    using KittyEngine.Application.Server;
     using KittyEngine.Contracts;
-    using KittyEngine.Core.Client.Model;
-    using KittyEngine.Core.Server;
+    using KittyEngine.Contracts.Client.Model;
     using KittyEngine.Core.Services.Logging;
     using KittyEngine.Core.Services.Network;
     using LiteNetLib;

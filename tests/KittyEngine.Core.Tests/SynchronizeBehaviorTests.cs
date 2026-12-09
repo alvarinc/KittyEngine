@@ -1,11 +1,14 @@
+using KittyEngine.Application.Client;
 using KittyEngine.Core.Client;
 using KittyEngine.Core.Client.Behaviors;
 using KittyEngine.Core.Client.Behaviors.Commands;
+using KittyEngine.Application.Server;
 using KittyEngine.Core.Physics.Collisions.BVH;
-using KittyEngine.Core.Server;
-using KittyEngine.Core.Server.Model;
 using KittyEngine.Core.Services.Logging;
-using KittyEngine.Core.State;
+using Player = KittyEngine.Domain.State.Player;
+using DomainGameState = KittyEngine.Domain.State.GameState;
+using DomainPlayerState = KittyEngine.Domain.State.PlayerState;
+using AppClientState = KittyEngine.Application.State.ClientState;
 using LiteNetLib;
 using Microsoft.AspNetCore.JsonPatch;
 using Newtonsoft.Json;
@@ -21,8 +24,8 @@ public sealed class SynchronizeBehaviorTests
         var state = CreateClientState();
         var behavior = new SynchronizeBehavior(new NullLogger(), new NoOpMapCollisionBuilder());
 
-        var fullState = new GameState();
-        fullState.Players[1] = new PlayerState(1)
+        var fullState = new DomainGameState();
+        fullState.Players[1] = new DomainPlayerState(1)
         {
             Guid = "player",
             Position = new KittyEngine.Game.Math.GamePoint3(12, 0, 0)
@@ -63,9 +66,35 @@ public sealed class SynchronizeBehaviorTests
         Assert.Equal(1, state.GameState.Players[1].Position.X);
     }
 
-    private static ClientState CreateClientState()
+    [Fact]
+    public void FullSync_DoesNotThrowWhenConnectedUserIsMissing()
     {
-        var state = new ClientState
+        var state = CreateClientState();
+        state.ConnectedUser = null;
+        var behavior = new SynchronizeBehavior(new NullLogger(), new NoOpMapCollisionBuilder());
+
+        var fullState = new DomainGameState();
+        fullState.Players[1] = new DomainPlayerState(1)
+        {
+            Guid = "player",
+            Position = new KittyEngine.Game.Math.GamePoint3(12, 0, 0)
+        };
+
+        var input = new GameCommandInput(GameCommandInput.Synchronize)
+            .WithArgument("entity", "gamestate")
+            .WithArgument("mode", "full")
+            .WithArgument("value", JsonConvert.SerializeObject(fullState));
+
+        var context = CreateContext(state);
+        behavior.OnCommandReceived(context, input);
+
+        Assert.True(context.StateUpdated);
+        Assert.Equal(12, state.AuthoritativeGameState.Players[1].Position.X);
+    }
+
+    private static AppClientState CreateClientState()
+    {
+        var state = new AppClientState
         {
             ConnectedUser = new Player(1)
             {
@@ -74,14 +103,14 @@ public sealed class SynchronizeBehaviorTests
             }
         };
 
-        state.GameState.Players[1] = new PlayerState(1)
+        state.GameState.Players[1] = new DomainPlayerState(1)
         {
             Guid = "player",
             Position = new KittyEngine.Game.Math.GamePoint3(1, 0, 0)
         };
 
-        state.AuthoritativeGameState = new GameState();
-        state.AuthoritativeGameState.Players[1] = new PlayerState(1)
+        state.AuthoritativeGameState = new DomainGameState();
+        state.AuthoritativeGameState.Players[1] = new DomainPlayerState(1)
         {
             Guid = "player",
             Position = new KittyEngine.Game.Math.GamePoint3(5, 0, 0)
@@ -90,17 +119,15 @@ public sealed class SynchronizeBehaviorTests
         return state;
     }
 
-    private static GameCommandContext CreateContext(ClientState state)
+    private static GameCommandContext CreateContext(AppClientState state)
     {
         var adapter = new KittyEngine.Core.Client.NetworkAdapter(new NetManager(new EventBasedNetListener()));
-        return new GameCommandContext(adapter)
-        {
-            State = state
-        };
+        var context = new GameCommandContext(adapter, state, state.AuthoritativeGameState);
+        return context;
     }
 
     private sealed class NoOpMapCollisionBuilder : IMapCollisionBuilder
     {
-        public bool TryBuild(GameState gameState) => true;
+        public bool TryBuild(DomainGameState gameState) => true;
     }
 }

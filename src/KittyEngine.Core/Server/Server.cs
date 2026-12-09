@@ -1,5 +1,7 @@
 ﻿namespace KittyEngine.Core.Server
 {
+    using KittyEngine.Application.Server;
+
     using KittyEngine.Contracts;
     using KittyEngine.Core.Services.Configuration;
     using KittyEngine.Core.Services.Logging;

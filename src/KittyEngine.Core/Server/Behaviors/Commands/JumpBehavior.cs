@@ -1,4 +1,5 @@
-﻿using KittyEngine.Core.Services.Logging;
+﻿using KittyEngine.Application.Server;
+using KittyEngine.Core.Services.Logging;
 using KittyEngine.Game.Math;
 using KittyEngine.Core.Physics;
 
@@ -13,8 +14,13 @@ namespace KittyEngine.Core.Server.Behaviors.Commands
             _logger = logger;
         }
 
-        public override GameCommandResult OnCommandReceived(GameCommandContext context, GameCommandInput input)
+        public override GameCommandResult OnCommandReceived(IServerCommandContext context, GameCommandInput input)
         {
+            if (context is not GameCommandContext coreContext)
+            {
+                return GameCommandResult.None;
+            }
+
             var results = new GameCommandResult();
 
             if (input.Command != GameCommandInput.Jump)
@@ -28,7 +34,7 @@ namespace KittyEngine.Core.Server.Behaviors.Commands
                 return results;
             }
 
-            var playerState = context.GameState.Players[context.Player.PeerId];
+            var playerState = coreContext.GameState.Players[coreContext.Player.PeerId];
             if (!playerState.IsGrounded)
             {
                 return results;
@@ -38,7 +44,7 @@ namespace KittyEngine.Core.Server.Behaviors.Commands
             playerState.VerticalVelocity = 60;
             playerState.IsGrounded = false;
 
-            _logger.Log(LogLevel.Info, $"[Server] Player {context.Player.PeerId} : {playerState.Name} jump");
+            _logger.Log(LogLevel.Info, $"[Server] Player {coreContext.Player.PeerId} : {playerState.Name} jump");
 
             results.StateUpdated = true;
             return results;

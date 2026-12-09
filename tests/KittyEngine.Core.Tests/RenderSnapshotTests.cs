@@ -1,7 +1,6 @@
 using KittyEngine.Core.Graphics;
 using KittyEngine.Core.Graphics.Models.Definitions;
-using KittyEngine.Core.Server.Model;
-using KittyEngine.Core.State;
+using KittyEngine.Domain.State;
 using KittyEngine.Game.Math;
 using Xunit;
 
@@ -54,12 +53,12 @@ public sealed class RenderSnapshotTests
     [Fact]
     public void FromGameState_CopiesMapAndNestedDefinitions()
     {
-        var texture = new TextureMetadata { Name = "wall", RatioX = 1 };
-        var volume = new VolumeDefinition
+        var texture = new KittyEngine.Domain.Graphics.Models.Definitions.TextureMetadata { Name = "wall", RatioX = 1 };
+        var volume = new KittyEngine.Domain.Graphics.Models.Definitions.VolumeDefinition
         {
             Color = GameColors.White,
             Position = new GamePoint3(1, 2, 3),
-            Metadata = new VolumeMetadata
+            Metadata = new KittyEngine.Domain.Graphics.Models.Definitions.VolumeMetadata
             {
                 XSize = 4,
                 TextureFront = texture
@@ -67,10 +66,10 @@ public sealed class RenderSnapshotTests
         };
         var state = new GameState
         {
-            Map = new MapDefinition
+            Map = new KittyEngine.Domain.Graphics.Models.Definitions.MapDefinition
             {
                 Name = "original",
-                Volumes = new List<VolumeDefinition> { volume }
+                Volumes = new List<KittyEngine.Domain.Graphics.Models.Definitions.VolumeDefinition> { volume }
             }
         };
 
@@ -92,17 +91,17 @@ public sealed class RenderSnapshotTests
     {
         var state = new GameState
         {
-            Map = new MapDefinition
+            Map = new KittyEngine.Domain.Graphics.Models.Definitions.MapDefinition
             {
                 Name = "stable-map",
-                Volumes = new List<VolumeDefinition>
+                Volumes = new List<KittyEngine.Domain.Graphics.Models.Definitions.VolumeDefinition>
                 {
                     new()
                     {
                         Index = 1,
                         Color = GameColors.White,
                         Position = new GamePoint3(1, 2, 3),
-                        Metadata = new VolumeMetadata { XSize = 4, YSize = 5, ZSize = 6 }
+                        Metadata = new KittyEngine.Domain.Graphics.Models.Definitions.VolumeMetadata { XSize = 4, YSize = 5, ZSize = 6 }
                     }
                 }
             }
@@ -120,17 +119,17 @@ public sealed class RenderSnapshotTests
     {
         var state = new GameState
         {
-            Map = new MapDefinition
+            Map = new KittyEngine.Domain.Graphics.Models.Definitions.MapDefinition
             {
                 Name = "same-name",
-                Volumes = new List<VolumeDefinition>
+                Volumes = new List<KittyEngine.Domain.Graphics.Models.Definitions.VolumeDefinition>
                 {
                     new()
                     {
                         Index = 1,
                         Color = GameColors.White,
                         Position = new GamePoint3(0, 0, 0),
-                        Metadata = new VolumeMetadata { XSize = 4, YSize = 4, ZSize = 4 }
+                        Metadata = new KittyEngine.Domain.Graphics.Models.Definitions.VolumeMetadata { XSize = 4, YSize = 4, ZSize = 4 }
                     }
                 }
             }

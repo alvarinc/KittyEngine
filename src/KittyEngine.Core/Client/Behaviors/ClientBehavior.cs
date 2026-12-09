@@ -1,14 +1,14 @@
-﻿using KittyEngine.Core.Client.Input.Models;
-using KittyEngine.Core.Server;
-using KittyEngine.Core.State;
-
+using KittyEngine.Contracts.Client.Input.Models;
+using KittyEngine.Application.Client;
+using KittyEngine.Application.Server;
+using KittyEngine.Domain.State;
 namespace KittyEngine.Core.Client.Behaviors
 {
     public abstract class ClientBehavior
     {
         public virtual void OnRenderOutput() { }
 
-        public virtual void OnCommandReceived(GameCommandContext context, GameCommandInput input)
+        public virtual void OnCommandReceived(IClientCommandContext context, GameCommandInput input)
         {
         }
 

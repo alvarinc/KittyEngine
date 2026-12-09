@@ -1,9 +1,11 @@
 using KittyEngine.Core.Graphics.Models.Definitions;
+using KittyEngine.Domain.Physics;
 using KittyEngine.Game.Math;
+using DomainCollisionGeometry = KittyEngine.Domain.Physics.CollisionGeometry;
 
 namespace KittyEngine.Core.Physics.Collisions.BVH;
 
-public sealed class DefaultCollisionGeometryLeafNodeFactory : IBVHLeafNodeFactory<CollisionGeometry>
+public sealed class DefaultCollisionGeometryLeafNodeFactory : IBVHLeafNodeFactory<DomainCollisionGeometry>
 {
     private readonly ICollisionGeometryFactory _collisionGeometryFactory;
     private readonly IEnumerable<ModelBaseDefinition> _objectDefinitions;
@@ -14,12 +16,12 @@ public sealed class DefaultCollisionGeometryLeafNodeFactory : IBVHLeafNodeFactor
         _objectDefinitions = objectDefinitions;
     }
 
-    public IEnumerable<BVHTreeNodeInfos<CollisionGeometry>> CreateLeafNodes()
+    public IEnumerable<BVHTreeNodeInfos<DomainCollisionGeometry>> CreateLeafNodes()
     {
         foreach (var definition in _objectDefinitions)
         {
             var geometry = _collisionGeometryFactory.Create(definition, false);
-            yield return new BVHTreeNodeInfos<CollisionGeometry>
+            yield return new BVHTreeNodeInfos<DomainCollisionGeometry>
             {
                 Model3D = geometry,
                 Bounds = new GameBounds3(

@@ -1,4 +1,4 @@
-using KittyEngine.Core.Server;
+using KittyEngine.Application.Server;
 using Xunit;
 
 namespace KittyEngine.Core.Tests;

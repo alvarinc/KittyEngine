@@ -1,4 +1,4 @@
-﻿using KittyEngine.Core.Client.Outputs;
+using KittyEngine.Contracts.Client.Outputs;
 using KittyEngine.Core.Graphics.Models.Definitions;
 using KittyEngine.Core.Graphics;
 

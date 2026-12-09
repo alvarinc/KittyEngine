@@ -1,6 +1,6 @@
-﻿using KittyEngine.Core.Client.Input;
-using KittyEngine.Core.Client.Outputs;
+using KittyEngine.Contracts.Client.Outputs;
 using KittyEngine.Core.GameEngine.Graphics.Assets;
+using KittyEngine.Domain.Physics;
 using KittyEngine.Core.Graphics;
 using KittyEngine.Core.Physics;
 using KittyEngine.Core.Physics.Collisions;
@@ -9,8 +9,6 @@ using KittyEngine.Core.Services.Configuration;
 using KittyEngine.Core.Services.IoC;
 using KittyEngine.Core.Services.Logging.Conenctors;
 using KittyEngine.Core.Services.Logging;
-using KittyEngine.Core.State;
-using KittyEngine.Core.Terminal.Renderer;
 using System.ComponentModel;
 
 namespace KittyEngine.Core.Client.Behaviors.Compositions
@@ -40,7 +38,7 @@ namespace KittyEngine.Core.Client.Behaviors.Compositions
             container.Register<ILogger, Logger>(ServiceBehavior.Scoped);
 
             // State
-            container.Register<ClientState>(ServiceBehavior.Scoped);
+            container.Register<KittyEngine.Application.State.ClientState>(ServiceBehavior.Scoped);
             container.Register<IRenderSnapshotChannel, LatestRenderSnapshotChannel>(ServiceBehavior.Scoped);
             container.Register<IClientPerformanceMetrics, ClientPerformanceMetrics>(ServiceBehavior.Scoped);
 
@@ -57,6 +55,7 @@ namespace KittyEngine.Core.Client.Behaviors.Compositions
             }
 
             // Physics
+            container.Register<ICollisionGeometryFactory, CoreCollisionGeometryFactory>(ServiceBehavior.Scoped);
             container.Register<IPrimitiveMoveService, PrimitiveMoveService>(ServiceBehavior.Scoped);
             container.Register<ICollisionManager, CollisionManager>(ServiceBehavior.Scoped);
             container.Register<IMapCollisionBuilder, MapCollisionBuilder>(ServiceBehavior.Scoped);
@@ -74,28 +73,14 @@ namespace KittyEngine.Core.Client.Behaviors.Compositions
 
         private void OnConsoleStartup(IServiceContainer container)
         {
-            // Console Input
-            container.Register<IInputHandler, ConsoleInputHanlder>(ServiceBehavior.Scoped);
-
-            // Console Output
-            container.Register<IRenderer, TerminalRenderer>(ServiceBehavior.Scoped);
+            // Console-specific adapter wiring is expected from host-level composition
+            // (e.g. KittyEngine.Rendering.Console.RegisterConsoleServicesBehavior).
         }
 
         private void OnWPFStartup(IServiceContainer container)
         {
-            RegisterWpfRenderingAdapter(container);
-        }
-
-        private static void RegisterWpfRenderingAdapter(IServiceContainer container)
-        {
-            var registrarType = Type.GetType("KittyEngine.Rendering.Wpf.WpfRenderingRegistrar, KittyEngine.Rendering.Wpf");
-            var registerMethod = registrarType?.GetMethod("Register", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
-            if (registerMethod == null)
-            {
-                throw new InvalidOperationException("WPF rendering adapter is not available. Ensure KittyEngine.Rendering.Wpf is referenced by the host application.");
-            }
-
-            registerMethod.Invoke(null, new object[] { container });
+            // WPF-specific adapter wiring is now expected from host-level composition
+            // (e.g. KittyEngine.Rendering.Wpf.RegisterWpfServicesBehavior).
         }
     }
 }

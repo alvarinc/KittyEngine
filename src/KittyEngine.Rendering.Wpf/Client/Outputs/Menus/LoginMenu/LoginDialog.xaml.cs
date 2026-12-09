@@ -1,4 +1,4 @@
-using KittyEngine.Core.Client.Model;
+using KittyEngine.Contracts.Client.Model;
 using System.Windows;
 
 namespace KittyEngine.Rendering.Wpf.Client.Outputs

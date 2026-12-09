@@ -1,4 +1,5 @@
-﻿using KittyEngine.Core.Services.Logging;
+﻿using KittyEngine.Application.Server;
+using KittyEngine.Core.Services.Logging;
 
 namespace KittyEngine.Core.Server.Behaviors.Commands
 {
@@ -11,15 +12,20 @@ namespace KittyEngine.Core.Server.Behaviors.Commands
             _logger = logger;
         }
 
-        public override GameCommandResult OnCommandReceived(GameCommandContext context, GameCommandInput input)
+        public override GameCommandResult OnCommandReceived(IServerCommandContext context, GameCommandInput input)
         {
+            if (context is not GameCommandContext coreContext)
+            {
+                return GameCommandResult.None;
+            }
+
             if (input.Command != GameCommandInput.Exit)
             {
                 return GameCommandResult.None;
             }
 
-            _logger.Log(LogLevel.Info, $"[Server] Player {context.Player.PeerId} : {context.Player.Name} requested to stop. Remove from game.");
-            context.GameState.Players.Remove(context.Player.PeerId);
+            _logger.Log(LogLevel.Info, $"[Server] Player {coreContext.Player.PeerId} : {coreContext.Player.Name} requested to stop. Remove from game.");
+            coreContext.GameState.Players.Remove(coreContext.Player.PeerId);
 
             return new GameCommandResult
             {

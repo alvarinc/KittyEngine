@@ -1,7 +1,8 @@
 using KittyEngine.Core.Graphics.Models.Definitions;
 using KittyEngine.Core.Physics.Collisions;
 using KittyEngine.Core.Physics.Collisions.BVH;
-using KittyEngine.Core.State;
+using KittyEngine.Domain.State;
+using KittyEngine.Domain.Physics;
 using Xunit;
 
 namespace KittyEngine.Core.Tests;
@@ -11,9 +12,12 @@ public sealed class MapCollisionBuilderTests
     [Fact]
     public void TryBuild_ReturnsFalseAndClearsTreeForEmptyMap()
     {
-        var state = new GameState
+        var state = new KittyEngine.Domain.State.GameState
         {
-            Map = new MapDefinition { Volumes = new List<VolumeDefinition>() }
+            Map = new KittyEngine.Domain.Graphics.Models.Definitions.MapDefinition
+            {
+                Volumes = new List<KittyEngine.Domain.Graphics.Models.Definitions.VolumeDefinition>()
+            }
         };
         var builder = new MapCollisionBuilder(new ThrowingCollisionGeometryFactory());
 

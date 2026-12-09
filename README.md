@@ -2,9 +2,9 @@
 
 ### How to use
 
-Start `KittyEngine.Server`. Then start `KittyEngine.SampleGame`
+Start `KittyEngine.SampleServer`. Then start `KittyEngine.SampleWPFClient`
 
-For use an other map, change `KittyEngine.SampleMaps.MapNames` value in file `src\KittyEngine.Server\StartupBehavior.cs`
+For use an other map, change `KittyEngine.SampleMaps.MapNames` value in file `src\KittyEngine.SampleServer\StartupBehavior.cs`
 
 ### Commands
 

@@ -4,6 +4,7 @@ using KittyEngine.Core.Physics.Collisions;
 using KittyEngine.Game.Geometry;
 using KittyEngine.Game.Math;
 using System.Windows.Media.Media3D;
+using DomainCollisionGeometry = KittyEngine.Domain.Physics.CollisionGeometry;
 
 namespace KittyEngine.Rendering.Wpf.Collision;
 
@@ -16,7 +17,7 @@ public sealed class WpfCollisionGeometryFactory : ICollisionGeometryFactory
         _layeredModel3DFactory = layeredModel3DFactory;
     }
 
-    public CollisionGeometry Create(ModelBaseDefinition definition, bool addTextures = false)
+    public DomainCollisionGeometry Create(ModelBaseDefinition definition, bool addTextures = false)
     {
         var layeredModel = _layeredModel3DFactory.Build(definition, addTextures);
         var bounds = layeredModel.GetModel().Content.Bounds;
@@ -44,7 +45,7 @@ public sealed class WpfCollisionGeometryFactory : ICollisionGeometryFactory
             _ = triangle.FaceNormal;
         }
 
-        return new CollisionGeometry
+        return new DomainCollisionGeometry
         {
             Source = layeredModel,
             Bounds = new GameBounds3(bounds.X, bounds.Y, bounds.Z, bounds.SizeX, bounds.SizeY, bounds.SizeZ),

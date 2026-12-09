@@ -1,5 +1,5 @@
-using KittyEngine.Core.State;
-
+using KittyEngine.Domain.Physics;
+using KittyEngine.Core.Graphics.Models.Definitions;
 namespace KittyEngine.Core.Physics.Collisions.BVH;
 
 public sealed class MapCollisionBuilder : IMapCollisionBuilder
@@ -11,11 +11,13 @@ public sealed class MapCollisionBuilder : IMapCollisionBuilder
         _collisionGeometryFactory = collisionGeometryFactory;
     }
 
-    public bool TryBuild(GameState gameState)
+    public bool TryBuild(KittyEngine.Domain.State.GameState gameState)
     {
         ArgumentNullException.ThrowIfNull(gameState);
 
-        var volumes = gameState.Map?.Volumes;
+        var coreMap = MapDefinitionMapper.ToCoreMapDefinition(gameState.Map);
+
+        var volumes = coreMap?.Volumes;
         if (volumes == null || volumes.Count == 0)
         {
             gameState.MapBvhTree = null;

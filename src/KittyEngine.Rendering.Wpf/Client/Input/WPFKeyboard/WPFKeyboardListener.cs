@@ -1,6 +1,6 @@
 using System.Windows.Controls;
 using System.Windows.Input;
-using KittyEngine.Core.Client.Input.Models;
+using KittyEngine.Contracts.Client.Input.Models;
 
 namespace KittyEngine.Rendering.Wpf.Client.Input.WPFKeyboard
 {

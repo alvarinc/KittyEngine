@@ -1,8 +1,7 @@
-﻿
-using KittyEngine.Core.Services.IoC;
-using KittyEngine.Core.Server;
-using KittyEngine.Core.State;
 
+using KittyEngine.Application.Server;
+using KittyEngine.Core.Services.IoC;
+using KittyEngine.Domain.State;
 namespace KittyEngine.Core.Client.Behaviors
 {
     public class ClientBehaviorContainer : IClientBehaviorContainer

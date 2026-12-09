@@ -1,7 +1,7 @@
-using KittyEngine.Core.Physics;
-using KittyEngine.Core.Server;
-using KittyEngine.Core.State;
-using KittyEngine.Core.Client.Input.Models;
+using KittyEngine.Application.Server;
+using KittyEngine.Domain.Physics;
+using KittyEngine.Domain.State;
+using KittyEngine.Contracts.Client.Input.Models;
 using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Client.Behaviors.Inputs

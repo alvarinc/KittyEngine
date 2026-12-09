@@ -1,7 +1,9 @@
-﻿using KittyEngine.Core.Graphics.Assets.Maps;
+using KittyEngine.Application.Server;
+using KittyEngine.Core.Graphics.Assets.Maps;
+using KittyEngine.Core.Graphics.Models.Definitions;
 using KittyEngine.Core.Physics.Collisions.BVH;
 using KittyEngine.Core.Services.Logging;
-
+using KittyEngine.Domain.State;
 namespace KittyEngine.Core.Server.Behaviors.Commands
 {
     public class LoadMapBehavior : ServerBehavior
@@ -17,8 +19,13 @@ namespace KittyEngine.Core.Server.Behaviors.Commands
             _mapCollisionBuilder = mapCollisionBuilder;
         }
 
-        public override GameCommandResult OnCommandReceived(GameCommandContext context, GameCommandInput input)
+        public override GameCommandResult OnCommandReceived(IServerCommandContext context, GameCommandInput input)
         {
+            if (context is not GameCommandContext coreContext)
+            {
+                return GameCommandResult.None;
+            }
+
             if (input.Command != "loadmap")
             {
                 return GameCommandResult.None;
@@ -26,7 +33,7 @@ namespace KittyEngine.Core.Server.Behaviors.Commands
 
             var _mapName = input.Args["name"];
 
-            if (context.Player != null)
+            if (coreContext.Player != null)
             {
                 _logger.Log(LogLevel.Info, $"[Server] Loadmap can only be executed at server level.");
                 return GameCommandResult.None;
@@ -34,12 +41,12 @@ namespace KittyEngine.Core.Server.Behaviors.Commands
 
             var factory = _mapBuilderFactory.Get(_mapName);
             var maps = _mapBuilderFactory.GetMaps();
-            context.GameState.Map = factory.CreateMap();
+            coreContext.GameState.Map = MapDefinitionMapper.ToDomainMapDefinition(factory.CreateMap());
 
-            _mapCollisionBuilder.TryBuild(context.GameState);
+            _mapCollisionBuilder.TryBuild(coreContext.GameState);
 
-            context.GameState.Status = State.GameStatus.Created;
-            _logger.Log(LogLevel.Info, $"[Server] Loaded map <{context.GameState.Map.Name}>. {maps.Length} maps");
+            coreContext.GameState.Status = GameStatus.Created;
+            _logger.Log(LogLevel.Info, $"[Server] Loaded map <{coreContext.GameState.Map.Name}>. {maps.Length} maps");
 
             return new GameCommandResult
             {

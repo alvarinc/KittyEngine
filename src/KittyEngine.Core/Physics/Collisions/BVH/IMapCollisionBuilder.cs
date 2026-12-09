@@ -1,8 +1,6 @@
-using KittyEngine.Core.State;
-
 namespace KittyEngine.Core.Physics.Collisions.BVH;
 
 public interface IMapCollisionBuilder
 {
-    bool TryBuild(GameState gameState);
+    bool TryBuild(KittyEngine.Domain.State.GameState gameState);
 }

@@ -1,5 +1,6 @@
-﻿using KittyEngine.Game.Math;
-
+using KittyEngine.Game.Math;
+using KittyEngine.Domain.Physics;
+using KittyEngine.Domain.State;
 namespace KittyEngine.Core.Physics
 {
     public class PrimitiveMoveService : IPrimitiveMoveService

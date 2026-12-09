@@ -1,8 +1,8 @@
-﻿using KittyEngine.Core.Client.Input.Models;
-using KittyEngine.Core.Physics;
-using KittyEngine.Core.Server;
+using KittyEngine.Contracts.Client.Input.Models;
+using KittyEngine.Application.Server;
+using KittyEngine.Domain.Physics;
 using KittyEngine.Core.Services.Configuration;
-using KittyEngine.Core.State;
+using KittyEngine.Domain.State;
 using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Client.Behaviors.Inputs
@@ -32,7 +32,7 @@ namespace KittyEngine.Core.Client.Behaviors.Inputs
                 return null;
             }
 
-            var body = new RigidBody(player);
+            var body = new KittyEngine.Domain.State.RigidBody(player);
 
             var moveSettings = _configurationService.GetMouseSettings();
 

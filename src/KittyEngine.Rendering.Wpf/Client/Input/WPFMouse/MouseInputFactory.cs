@@ -1,9 +1,9 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using CoreMouseButtonState = KittyEngine.Core.Client.Input.Models.MouseButtonState;
-using CoreMouseInput = KittyEngine.Core.Client.Input.Models.MouseInput;
-using CoreMouseInputType = KittyEngine.Core.Client.Input.Models.MouseInputType;
+using CoreMouseButtonState = KittyEngine.Contracts.Client.Input.Models.MouseButtonState;
+using CoreMouseInput = KittyEngine.Contracts.Client.Input.Models.MouseInput;
+using CoreMouseInputType = KittyEngine.Contracts.Client.Input.Models.MouseInputType;
 
 namespace KittyEngine.Rendering.Wpf.Client.Input.WPFMouse
 {

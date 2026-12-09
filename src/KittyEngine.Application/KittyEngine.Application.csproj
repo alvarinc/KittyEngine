@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+	<TargetFramework>$(DotNetTargetFramework)</TargetFramework>
+	<ImplicitUsings>enable</ImplicitUsings>
+	<Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+	<ProjectReference Include="..\KittyEngine.Domain\KittyEngine.Domain.csproj" />
+	<ProjectReference Include="..\KittyEngine.Contracts\KittyEngine.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Physics\" />
+  </ItemGroup>
+
+</Project>

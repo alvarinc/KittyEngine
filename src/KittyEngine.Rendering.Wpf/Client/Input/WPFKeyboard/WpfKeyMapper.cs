@@ -1,4 +1,4 @@
-using KittyEngine.Core.Client.Input.Models;
+using KittyEngine.Contracts.Client.Input.Models;
 using System.Windows.Input;
 
 namespace KittyEngine.Rendering.Wpf.Client.Input.WPFKeyboard;

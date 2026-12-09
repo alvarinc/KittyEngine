@@ -1,4 +1,5 @@
-﻿using KittyEngine.Contracts;
+﻿using KittyEngine.Application.Server;
+using KittyEngine.Contracts;
 using LiteNetLib;
 using KittyEngine.Core.Services.Network;
 

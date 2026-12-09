@@ -1,4 +1,6 @@
-﻿using KittyEngine.Core.GameEngine.Graphics.Assets;
+using KittyEngine.Core.GameEngine.Graphics.Assets;
+using KittyEngine.Application.Server;
+using KittyEngine.Domain.Physics;
 using KittyEngine.Core.Graphics.Assets.Maps;
 using KittyEngine.Core.Physics;
 using KittyEngine.Core.Physics.Collisions;
@@ -7,8 +9,6 @@ using KittyEngine.Core.Services.Configuration;
 using KittyEngine.Core.Services.IoC;
 using KittyEngine.Core.Services.Logging;
 using KittyEngine.Core.Services.Logging.Conenctors;
-using KittyEngine.Core.State;
-
 namespace KittyEngine.Core.Server.Behaviors.Compositions
 {
     public class RegisterServicesBehavior : CompositionBehavior
@@ -32,7 +32,7 @@ namespace KittyEngine.Core.Server.Behaviors.Compositions
             container.Register<IPhysicsEngine, PhysicsEngine>(ServiceBehavior.Scoped);
 
             // State
-            container.Register<ServerState>(ServiceBehavior.Scoped);
+            container.Register<KittyEngine.Application.State.ServerState>(ServiceBehavior.Scoped);
 
             // Behaviors
             container.Register<IServerBehaviorContainer, ServerBehaviorContainer>(ServiceBehavior.Scoped);
@@ -42,6 +42,7 @@ namespace KittyEngine.Core.Server.Behaviors.Compositions
             container.Register<IMapBuilderFactory, MapBuilderFactory>(ServiceBehavior.Scoped);
 
             // Game logic
+            container.Register<IGameCommandValidator, GameCommandValidator>(ServiceBehavior.Scoped);
             container.Register<IServerGameLogic, ServerGameLogic>(ServiceBehavior.Scoped);
             container.Register<ICollisionGeometryFactory, CoreCollisionGeometryFactory>(ServiceBehavior.Scoped);
             container.Register<ICollisionManager, CollisionManager>(ServiceBehavior.Scoped);

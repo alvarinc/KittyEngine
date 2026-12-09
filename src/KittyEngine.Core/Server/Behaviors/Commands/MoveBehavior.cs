@@ -1,4 +1,5 @@
-﻿using KittyEngine.Core.Physics;
+﻿using KittyEngine.Application.Server;
+using KittyEngine.Domain.Physics;
 using KittyEngine.Core.Services.Logging;
 using KittyEngine.Game.Math;
 
@@ -15,8 +16,13 @@ namespace KittyEngine.Core.Server.Behaviors.Commands
             _movementSimulationService = movementSimulationService;
         }
 
-        public override GameCommandResult OnCommandReceived(GameCommandContext context, GameCommandInput input)
+        public override GameCommandResult OnCommandReceived(IServerCommandContext context, GameCommandInput input)
         {
+            if (context is not GameCommandContext coreContext)
+            {
+                return GameCommandResult.None;
+            }
+
             if (input.Command != GameCommandInput.Move && input.Command != GameCommandInput.Move3D)
             {
                 return GameCommandResult.None;
@@ -28,18 +34,21 @@ namespace KittyEngine.Core.Server.Behaviors.Commands
             {
                 return GameCommandResult.None;
             }
-            var playerState = context.GameState.Players[context.Player.PeerId];
+            var playerState = coreContext.GameState.Players[coreContext.Player.PeerId];
             if (!playerState.IsGrounded)
             {
                 return GameCommandResult.None;
             }
 
-            var appliedDirection = _movementSimulationService.ApplyMovement(context.GameState, playerState, gameDirection);
+            var appliedDirection = _movementSimulationService.ApplyMovement(
+                playerState,
+                gameDirection,
+                new KittyEngine.Core.Physics.Collisions.BVH.MapCollisionIndexAdapter(coreContext.GameState.MapBvhTree));
             var playerMoved = appliedDirection != null;
 
             if (playerMoved)
             {
-                _logger.Log(LogLevel.Info, $"[Server] Player {context.Player.PeerId} : {playerState.Name} moved to: {playerState.Position}");
+                _logger.Log(LogLevel.Info, $"[Server] Player {coreContext.Player.PeerId} : {playerState.Name} moved to: {playerState.Position}");
             }
 
             return new GameCommandResult { StateUpdated = playerMoved };

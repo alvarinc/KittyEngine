@@ -1,5 +1,5 @@
+using KittyEngine.Application.Server;
 using KittyEngine.Contracts;
-using KittyEngine.Core.Server;
 using KittyEngine.Core.Services.Network;
 using Xunit;
 

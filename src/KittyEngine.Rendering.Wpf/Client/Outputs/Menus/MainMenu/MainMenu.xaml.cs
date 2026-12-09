@@ -20,7 +20,7 @@ namespace KittyEngine.Rendering.Wpf.Client.Outputs.Menus.OutGameMenu
 
         private void btnExit_Click(object sender, RoutedEventArgs e)
         {
-            Application.Current.MainWindow.Close();
+            System.Windows.Application.Current.MainWindow.Close();
         }
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e)

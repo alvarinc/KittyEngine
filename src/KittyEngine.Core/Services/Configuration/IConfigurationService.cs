@@ -1,4 +1,4 @@
-﻿using KittyEngine.Core.Client.Model;
+using KittyEngine.Contracts.Client.Model;
 
 namespace KittyEngine.Core.Services.Configuration
 {

@@ -1,4 +1,6 @@
-﻿namespace KittyEngine.Core.Server.Behaviors
+﻿using KittyEngine.Application.Server;
+
+namespace KittyEngine.Core.Server.Behaviors
 {
     public class ServerBehavior
     {
@@ -6,7 +8,7 @@
         {
         }
 
-        public virtual GameCommandResult OnCommandReceived(GameCommandContext context, GameCommandInput input)
+        public virtual GameCommandResult OnCommandReceived(IServerCommandContext context, GameCommandInput input)
         {
             return new GameCommandResult();
         }

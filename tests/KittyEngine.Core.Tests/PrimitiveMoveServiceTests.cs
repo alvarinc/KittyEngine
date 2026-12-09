@@ -1,4 +1,6 @@
 using KittyEngine.Core.Physics;
+using KittyEngine.Domain.Physics;
+using KittyEngine.Domain.State;
 using KittyEngine.Game.Math;
 using Xunit;
 

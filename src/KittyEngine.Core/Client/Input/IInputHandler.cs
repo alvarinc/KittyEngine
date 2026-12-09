@@ -1,6 +1,4 @@
-﻿using KittyEngine.Core.Server;
-using KittyEngine.Core.State;
-
+using KittyEngine.Application.Server;
 namespace KittyEngine.Core.Client.Input
 {
     public interface IInputHandler
@@ -12,6 +10,6 @@ namespace KittyEngine.Core.Client.Input
 
         void RegisterEvents(object gameHost);
 
-        List<GameCommandInput> HandleEvents(GameState gameState, string playerId);
+        List<GameCommandInput> HandleEvents(KittyEngine.Domain.State.GameState gameState, string playerId);
     }
 }

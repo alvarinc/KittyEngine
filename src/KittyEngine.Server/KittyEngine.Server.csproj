@@ -1,16 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <OutputType>Exe</OutputType>
-    <TargetFramework>$(DotNetWindowsTargetFramework)</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
+	<TargetFramework>$(DotNetWindowsTargetFramework)</TargetFramework>
+	<ImplicitUsings>enable</ImplicitUsings>
+	<Nullable>enable</Nullable>
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\KittyEngine.SampleMaps\KittyEngine.SampleMaps.csproj" />
+	<ProjectReference Include="..\KittyEngine.Core\KittyEngine.Core.csproj" />
   </ItemGroup>
 
 </Project>
-
-

@@ -1,4 +1,6 @@
-using KittyEngine.Core.State;
+using KittyEngine.Core.Synchronization;
+using DomainGameState = KittyEngine.Domain.State.GameState;
+using DomainPlayerState = KittyEngine.Domain.State.PlayerState;
 using Microsoft.AspNetCore.JsonPatch;
 using Xunit;
 
@@ -9,8 +11,8 @@ public class StateSynchronizationTests
     [Fact]
     public void JsonPatch_CanUpdateNestedPlayerPosition()
     {
-        var state = new GameState();
-        var player = new PlayerState(0)
+        var state = new DomainGameState();
+        var player = new DomainPlayerState(0)
         {
             Guid = "player"
         };

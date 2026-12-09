@@ -1,6 +1,6 @@
 using KittyEngine.Core.Physics;
 using KittyEngine.Core.Physics.Collisions;
-using KittyEngine.Core.State;
+using KittyEngine.Domain.State;
 using KittyEngine.Game.Math;
 using Xunit;
 
@@ -15,7 +15,10 @@ public sealed class MovementSimulationServiceTests
         var state = CreateState(player);
         var service = new MovementSimulationService(new StubCollisionManager());
 
-        var result = service.ApplyMovement(state, player, new GameVector3(1, 0, 0));
+        var result = service.ApplyMovement(
+            player,
+            new GameVector3(1, 0, 0),
+            new KittyEngine.Core.Physics.Collisions.BVH.MapCollisionIndexAdapter(state.MapBvhTree));
 
         Assert.Equal(new GameVector3(1, 0, 0), result);
         Assert.Equal(1, player.Position.X);
@@ -32,7 +35,10 @@ public sealed class MovementSimulationServiceTests
             Stair = new StairClimbingResult { CanClimbStairs = true, Direction = new GameVector3(1, 1, 0) }
         });
 
-        var result = service.ApplyMovement(state, player, new GameVector3(1, 0, 0));
+        var result = service.ApplyMovement(
+            player,
+            new GameVector3(1, 0, 0),
+            new KittyEngine.Core.Physics.Collisions.BVH.MapCollisionIndexAdapter(state.MapBvhTree));
 
         Assert.Equal(new GameVector3(1, 1, 0), result);
         Assert.Equal(1, player.Position.X);

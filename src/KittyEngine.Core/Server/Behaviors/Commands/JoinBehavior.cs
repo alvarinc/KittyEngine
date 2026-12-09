@@ -1,5 +1,6 @@
-﻿using KittyEngine.Core.Services.Logging;
-using KittyEngine.Core.State;
+using KittyEngine.Application.Server;
+using KittyEngine.Core.Services.Logging;
+using KittyEngine.Domain.State;
 using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Server.Behaviors.Commands
@@ -13,8 +14,13 @@ namespace KittyEngine.Core.Server.Behaviors.Commands
             _logger = logger;
         }
 
-        public override GameCommandResult OnCommandReceived(GameCommandContext context, GameCommandInput input)
+        public override GameCommandResult OnCommandReceived(IServerCommandContext context, GameCommandInput input)
         {
+            if (context is not GameCommandContext coreContext)
+            {
+                return GameCommandResult.None;
+            }
+
             if (input.Command != GameCommandInput.Join)
             {
                 return GameCommandResult.None;
@@ -28,7 +34,7 @@ namespace KittyEngine.Core.Server.Behaviors.Commands
                 return GameCommandResult.None;
             }
 
-            var player = context.Player;
+            var player = coreContext.Player;
             player.Guid = guid;
             player.Name = name;
 
@@ -37,15 +43,15 @@ namespace KittyEngine.Core.Server.Behaviors.Commands
             playerState.Guid = player.Guid;
             playerState.IsGrounded = true;
             playerState.Position = new GamePoint3(
-                context.GameState.Map.PlayerPosition.X,
-                context.GameState.Map.PlayerPosition.Y,
-                context.GameState.Map.PlayerPosition.Z);
+                coreContext.GameState.Map.PlayerPosition.X,
+                coreContext.GameState.Map.PlayerPosition.Y,
+                coreContext.GameState.Map.PlayerPosition.Z);
             playerState.LookDirection = new GameVector3(
-                context.GameState.Map.PlayerLookDirection.X,
-                context.GameState.Map.PlayerLookDirection.Y,
-                context.GameState.Map.PlayerLookDirection.Z);
+                coreContext.GameState.Map.PlayerLookDirection.X,
+                coreContext.GameState.Map.PlayerLookDirection.Y,
+                coreContext.GameState.Map.PlayerLookDirection.Z);
 
-            context.GameState.Players[player.PeerId] = playerState;
+            coreContext.GameState.Players[player.PeerId] = playerState;
 
             _logger.Log(LogLevel.Info, $"[Server] Player {player.PeerId} : {player.Name} joined the game");
 
@@ -53,7 +59,7 @@ namespace KittyEngine.Core.Server.Behaviors.Commands
               .WithArgument("guid", player.Guid)
               .WithArgument("name", player.Name);
 
-            context.SendMessage(player.PeerId, command);
+            coreContext.SendMessage(player.PeerId, command);
 
             return new GameCommandResult
             {

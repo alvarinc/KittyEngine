@@ -1,12 +1,13 @@
-﻿using KittyEngine.Core.Server.Model;
-using KittyEngine.Core.State;
+using KittyEngine.Application.Server;
+using KittyEngine.Domain.State;
+using Player = KittyEngine.Domain.State.Player;
 using LiteNetLib;
 
 namespace KittyEngine.Core.Server.Behaviors
 {
-    public class GameCommandContext
+    public class GameCommandContext : IServerCommandContext
     {
-        private NetworkAdapter _adapter;
+        private readonly NetworkAdapter _adapter;
         public GameState GameState { get; }
         public Player Player { get; }
 

@@ -1,4 +1,4 @@
-﻿using KittyEngine.Core.Client.Outputs;
+using KittyEngine.Contracts.Client.Outputs;
 
 namespace KittyEngine.Core.Graphics
 {

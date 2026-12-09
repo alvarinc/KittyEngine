@@ -1,23 +1,23 @@
-﻿using KittyEngine.Core.Client.Input.Models;
-using KittyEngine.Core.Server;
-using KittyEngine.Core.State;
-
+using KittyEngine.Contracts.Client.Input.Models;
+using KittyEngine.Application.Client;
+using KittyEngine.Application.State;
+using KittyEngine.Application.Server;
 namespace KittyEngine.Core.Client.Behaviors.Inputs
 {
     public class ExitBehavior : ClientBehavior
     {
-        ClientState _clientState;
+        private readonly ClientState _applicationClientState;
 
-        public ExitBehavior(ClientState clientState)
+        public ExitBehavior(ClientState applicationClientState)
         {
-            _clientState = clientState;
+            _applicationClientState = applicationClientState;
         }
 
-        public override GameCommandInput OnKeyboardEvent(GameState gameState, string playerId, KeyboardInput input)
+        public override GameCommandInput OnKeyboardEvent(KittyEngine.Domain.State.GameState gameState, string playerId, KeyboardInput input)
         {
             if (input.PressedKeys.Contains(GameKey.Escape))
             {
-                _clientState.Mode = ClientMode.InGameMenu;
+                _applicationClientState.Mode = ClientMode.InGameMenu;
                 //return new GameCommandInput("exit");
             }
 

@@ -1,4 +1,5 @@
-﻿using KittyEngine.Core.Physics.Collisions.BVH;
+using KittyEngine.Domain.Physics;
+using KittyEngine.Domain.State;
 using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Physics.Collisions

@@ -1,7 +1,7 @@
-﻿using KittyEngine.Core.Client.Input.Models;
-using KittyEngine.Core.Physics;
-using KittyEngine.Core.Server;
-using KittyEngine.Core.State;
+using KittyEngine.Contracts.Client.Input.Models;
+using KittyEngine.Application.Server;
+using KittyEngine.Domain.Physics;
+using KittyEngine.Domain.State;
 using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Client.Behaviors.Inputs
@@ -77,7 +77,10 @@ namespace KittyEngine.Core.Client.Behaviors.Inputs
                 return;
             }
 
-            _movementSimulationService.ApplyMovement(gameState, player, direction);
+            _movementSimulationService.ApplyMovement(
+                player,
+                direction,
+                new KittyEngine.Core.Physics.Collisions.BVH.MapCollisionIndexAdapter(gameState.MapBvhTree));
         }
     }
 }

@@ -70,7 +70,7 @@ namespace KittyEngine.Rendering.Wpf.Graphics.Models.Builders
             return layeredModel;
         }
 
-        private Material CreateMaterial(string filepath, KittyEngine.Core.Graphics.Models.Definitions.SkyboxFace face)
+        private Material CreateMaterial(string filepath, SkyboxFace face)
         {
             var materiaGroup = new MaterialGroup();
 

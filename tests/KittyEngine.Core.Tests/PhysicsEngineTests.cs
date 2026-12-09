@@ -1,6 +1,6 @@
 using KittyEngine.Core.Physics;
 using KittyEngine.Core.Physics.Collisions;
-using KittyEngine.Core.State;
+using KittyEngine.Domain.State;
 using KittyEngine.Game.Math;
 using Xunit;
 
@@ -21,7 +21,10 @@ public class PhysicsEngineTests
 
         var engine = new PhysicsEngine(new NoCollisionManager());
 
-        engine.UpdatePhysics(state, 0);
+        engine.UpdatePhysics(
+            state.Players.Values,
+            new KittyEngine.Core.Physics.Collisions.BVH.MapCollisionIndexAdapter(state.MapBvhTree),
+            0);
 
         Assert.Equal(PhysicsConstants.JumpSpeed, player.VerticalVelocity);
         Assert.False(player.IsGrounded);
@@ -40,7 +43,10 @@ public class PhysicsEngineTests
 
         var engine = new PhysicsEngine(new NoCollisionManager());
 
-        engine.UpdatePhysics(state, 10_000);
+        engine.UpdatePhysics(
+            state.Players.Values,
+            new KittyEngine.Core.Physics.Collisions.BVH.MapCollisionIndexAdapter(state.MapBvhTree),
+            10_000);
 
         Assert.Equal(PhysicsConstants.MaxFallSpeed, player.VerticalVelocity);
     }
@@ -58,7 +64,10 @@ public class PhysicsEngineTests
 
         var engine = new PhysicsEngine(new NoCollisionManager());
 
-        engine.UpdatePhysics(state, 100);
+        engine.UpdatePhysics(
+            state.Players.Values,
+            new KittyEngine.Core.Physics.Collisions.BVH.MapCollisionIndexAdapter(state.MapBvhTree),
+            100);
 
         Assert.Equal(PhysicsConstants.Gravity * 0.1, player.VerticalVelocity, 6);
         Assert.Equal(PhysicsConstants.Gravity * 0.1 * 0.1, player.Position.Y, 6);
@@ -77,7 +86,10 @@ public class PhysicsEngineTests
 
         var engine = new PhysicsEngine(new NoCollisionManager());
 
-        engine.UpdatePhysics(state, -100);
+        engine.UpdatePhysics(
+            state.Players.Values,
+            new KittyEngine.Core.Physics.Collisions.BVH.MapCollisionIndexAdapter(state.MapBvhTree),
+            -100);
 
         Assert.Equal(0, player.VerticalVelocity);
         Assert.Equal(0, player.Position.Y);
@@ -91,6 +103,6 @@ public class PhysicsEngineTests
 
         public WallSlidingResult ComputeWallSliding(CollisionDetectionParameters parameters, CollisionResult collisionResult) => new();
 
-        public List<GamePoint3> GetCollidedPoints(CollisionDetectionParameters parameters, CollisionResult collisionResult) => new();
+        public List<KittyEngine.Game.Math.GamePoint3> GetCollidedPoints(CollisionDetectionParameters parameters, CollisionResult collisionResult) => new();
     }
 }

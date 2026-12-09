@@ -1,10 +1,12 @@
 using KittyEngine.Core.Physics.Collisions;
-using KittyEngine.Core.State;
+using KittyEngine.Core.Physics.Collisions.BVH;
+using KittyEngine.Domain.Physics;
+using KittyEngine.Domain.State;
 using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Physics;
 
-public sealed class MovementSimulationService : IMovementSimulationService
+public sealed class MovementSimulationService : KittyEngine.Domain.Physics.IMovementSimulationService
 {
     private readonly ICollisionManager _collisionManager;
 
@@ -13,12 +15,13 @@ public sealed class MovementSimulationService : IMovementSimulationService
         _collisionManager = collisionManager;
     }
 
-    public GameVector3? ApplyMovement(GameState gameState, PlayerState player, GameVector3 direction)
+    public GameVector3? ApplyMovement(IRigidBody player, GameVector3 direction, IMapCollisionIndex? mapCollisionIndex)
     {
-        ArgumentNullException.ThrowIfNull(gameState);
         ArgumentNullException.ThrowIfNull(player);
 
-        if (direction == GameVector3.Zero || !player.IsGrounded || gameState.MapBvhTree == null)
+        var mapBvhTree = (mapCollisionIndex as KittyEngine.Core.Physics.Collisions.BVH.MapCollisionIndexAdapter)?.RootNode;
+
+        if (direction == GameVector3.Zero || !player.IsGrounded || mapBvhTree == null)
         {
             return null;
         }
@@ -27,7 +30,7 @@ public sealed class MovementSimulationService : IMovementSimulationService
         {
             RigidBody = player,
             MoveDirection = direction,
-            MapBvhTree = gameState.MapBvhTree
+            MapBvhTree = mapBvhTree
         };
 
         var collisionResult = _collisionManager.DetectCollisions(parameters);
@@ -46,7 +49,7 @@ public sealed class MovementSimulationService : IMovementSimulationService
         return wallResult.CanWallSlide ? Apply(player, wallResult.Direction) : null;
     }
 
-    private static GameVector3 Apply(PlayerState player, GameVector3 direction)
+    private static GameVector3 Apply(IRigidBody player, GameVector3 direction)
     {
         player.Position += direction;
         player.Velocity = direction;

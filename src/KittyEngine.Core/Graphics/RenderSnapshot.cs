@@ -1,4 +1,5 @@
 using KittyEngine.Core.Graphics.Models.Definitions;
+using KittyEngine.Domain.State;
 using KittyEngine.Game.Math;
 using Newtonsoft.Json;
 using System.Security.Cryptography;
@@ -23,7 +24,7 @@ public sealed record RenderSnapshot(
 {
     public string MapFingerprint { get; init; } = string.Empty;
 
-    public static RenderSnapshot FromGameState(State.GameState gameState, string localPlayerId)
+    public static RenderSnapshot FromGameState(GameState gameState, string localPlayerId)
     {
         ArgumentNullException.ThrowIfNull(gameState);
 
@@ -39,7 +40,7 @@ public sealed record RenderSnapshot(
                 player.SizeZ))
             .ToArray();
 
-        var map = CloneMap(gameState.Map);
+        var map = CloneMap(MapDefinitionMapper.ToCoreMapDefinition(gameState.Map));
         return new RenderSnapshot(map, players, localPlayerId)
         {
             MapFingerprint = ComputeMapFingerprint(map)

@@ -1,10 +1,11 @@
 using KittyEngine.Core.Client.Behaviors.Inputs;
-using KittyEngine.Core.Client.Model;
+using KittyEngine.Application.Server;
+using KittyEngine.Contracts.Client.Model;
 using KittyEngine.Core.Physics;
 using KittyEngine.Core.Physics.Collisions;
-using KittyEngine.Core.Server;
 using KittyEngine.Core.Services.Configuration;
-using KittyEngine.Core.State;
+using KittyEngine.Domain.Physics;
+using KittyEngine.Domain.State;
 using KittyEngine.Game.Math;
 using Xunit;
 
@@ -72,12 +73,12 @@ public sealed class ClientPredictionBehaviorTests
         Assert.Equal(0, player.LookDirection.Z);
     }
 
-    private sealed class TestPrimitiveMoveService : KittyEngine.Core.Physics.IPrimitiveMoveService
+    private sealed class TestPrimitiveMoveService : IPrimitiveMoveService
     {
-        public GameVector3 GetMoveLongitudinal(KittyEngine.Core.Physics.IRigidBody body, double moveStep) => new(0, 0, moveStep);
-        public GameVector3 GetMoveLateral(KittyEngine.Core.Physics.IRigidBody body, double moveStep) => new(moveStep, 0, 0);
-        public GameVector3 GetHorizontalRotation(KittyEngine.Core.Physics.IRigidBody body, double angleInDegree) => body.LookDirection;
-        public GameVector3 GetVerticalRotation(KittyEngine.Core.Physics.IRigidBody body, double angleInDegree) => body.LookDirection;
+        public GameVector3 GetMoveLongitudinal(IRigidBody body, double moveStep) => new(0, 0, moveStep);
+        public GameVector3 GetMoveLateral(IRigidBody body, double moveStep) => new(moveStep, 0, 0);
+        public GameVector3 GetHorizontalRotation(IRigidBody body, double angleInDegree) => body.LookDirection;
+        public GameVector3 GetVerticalRotation(IRigidBody body, double angleInDegree) => body.LookDirection;
     }
 
     private sealed class ClearPathCollisionManager : ICollisionManager

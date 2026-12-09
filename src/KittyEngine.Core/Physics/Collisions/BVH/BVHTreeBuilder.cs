@@ -1,4 +1,4 @@
-﻿using KittyEngine.Core.Graphics;
+﻿using KittyEngine.Domain.Physics;
 using KittyEngine.Game.Math;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,7 +22,7 @@ namespace KittyEngine.Core.Physics.Collisions.BVH
 
             var root = new BVHTreeNode<TModel3DReference>
             {
-                Bounds = Rect3DHelper.CreateBoundingBox(leafNodes.Select(x => x.Bounds))
+                Bounds = CreateBoundingBox(leafNodes.Select(x => x.Bounds))
             };
 
             CreateHierarchy(root, leafNodes);
@@ -50,17 +50,37 @@ namespace KittyEngine.Core.Physics.Collisions.BVH
 
                 node.Left = new BVHTreeNode<TModel3DReference>
                 {
-                    Bounds = Rect3DHelper.CreateBoundingBox(partition.LeftNodes.Select(x => x.Bounds)),
+                    Bounds = CreateBoundingBox(partition.LeftNodes.Select(x => x.Bounds)),
                 };
 
                 node.Right = new BVHTreeNode<TModel3DReference>
                 {
-                    Bounds = Rect3DHelper.CreateBoundingBox(partition.RightNodes.Select(x => x.Bounds)),
+                    Bounds = CreateBoundingBox(partition.RightNodes.Select(x => x.Bounds)),
                 };
                 
                 CreateHierarchy(node.Left, partition.LeftNodes);
                 CreateHierarchy(node.Right, partition.RightNodes);
             }
+
+        }
+
+        private static GameBounds3 CreateBoundingBox(IEnumerable<GameBounds3> boundObjects)
+        {
+            var bounds = boundObjects.ToList();
+            var minX = bounds.Min(x => x.MinX);
+            var minY = bounds.Min(x => x.MinY);
+            var minZ = bounds.Min(x => x.MinZ);
+            var maxX = bounds.Max(x => x.MaxX);
+            var maxY = bounds.Max(x => x.MaxY);
+            var maxZ = bounds.Max(x => x.MaxZ);
+
+            return new GameBounds3(
+                minX,
+                minY,
+                minZ,
+                maxX - minX,
+                maxY - minY,
+                maxZ - minZ);
         }
 
         private BVHPartition<TModel3DReference> CreatePartition(GameBounds3 bounds, IEnumerable<BVHTreeNode<TModel3DReference>> leafNodes)

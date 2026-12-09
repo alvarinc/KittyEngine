@@ -1,5 +1,5 @@
 ﻿using LiteNetLib;
-using KittyEngine.Core.Server;
+using KittyEngine.Application.Server;
 using KittyEngine.Core.Services.Network;
 
 namespace KittyEngine.Core.Client

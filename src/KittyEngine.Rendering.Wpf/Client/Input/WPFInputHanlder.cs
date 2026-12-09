@@ -1,13 +1,12 @@
 using KittyEngine.Core.Client.Behaviors;
+using KittyEngine.Application.Server;
 using KittyEngine.Rendering.Wpf.Client.Input;
-using KittyEngine.Core.Client.Input.Models;
+using KittyEngine.Contracts.Client.Input.Models;
 using KittyEngine.Core.Client.Input;
-using KittyEngine.Core.Client.Outputs;
+using KittyEngine.Contracts.Client.Outputs;
 using KittyEngine.Rendering.Wpf.Client.Input.WPFKeyboard;
 using KittyEngine.Rendering.Wpf.Client.Input.WPFMouse;
 using KittyEngine.Rendering.Wpf.Client.Outputs;
-using KittyEngine.Core.Server;
-using KittyEngine.Core.State;
 using System.Windows.Controls;
 
 namespace KittyEngine.Rendering.Wpf.Client.Input
@@ -59,7 +58,7 @@ namespace KittyEngine.Rendering.Wpf.Client.Input
             _mouseListener.RegisterMouseEvents(() => (UserControl)gameHostInterface.HostControl, () => (Viewport3D)gameHostInterface.RenderSurface);
         }
 
-        public List<GameCommandInput> HandleEvents(GameState gameState, string playerId)
+        public List<GameCommandInput> HandleEvents(KittyEngine.Domain.State.GameState gameState, string playerId)
         {
             var results = new List<GameCommandInput>();
             var clientBehaviors = _behaviorContainer.GetBehaviors();

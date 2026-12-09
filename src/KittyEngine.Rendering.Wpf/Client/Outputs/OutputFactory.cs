@@ -1,5 +1,5 @@
-using KittyEngine.Core.State;
-using KittyEngine.Core.Client.Outputs;
+using KittyEngine.Application.State;
+using KittyEngine.Contracts.Client.Outputs;
 using System.Windows.Controls;
 using System.Windows.Input;
 
