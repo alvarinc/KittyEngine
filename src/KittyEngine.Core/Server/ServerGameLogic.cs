@@ -60,6 +60,13 @@
         private readonly GameCommandValidator _commandValidator = new();
         private readonly Dictionary<int, long> _lastProcessedCommandSequenceByPeer = new();
         private long _nextSnapshotSequence;
+        private const long ServerDiagnosticsTickInterval = 60;
+        private long _nextServerDiagnosticsTick = ServerDiagnosticsTickInterval;
+        private long _lastServerTick;
+        private bool _lastPhysicsUpdated;
+        private int _lastCommandCount;
+        private int _lastPatchedPeerCount;
+        private int _lastFullPeerCount;
 
         private NetworkAdapter _networkAdapter;
         private readonly ConcurrentQueue<GameCommandRequest> _gameCommandRequests = new();
@@ -125,6 +132,7 @@
         public void GameLoop(GameTime gameTime)
         {
             EnsureIsConnected();
+            _lastServerTick = gameTime.Tick;
 
             // Get clients inputs
             _networkAdapter.HandlePeersEvents();
@@ -135,13 +143,17 @@
             var commandResultByPeers = ExecuteCommands(gameTime.Tick);
 
             // Update physics
-            if (_physicsEngine.UpdatePhysics(_serverState.GameState, gameTime.DeltaTime.TotalMilliseconds))
+            _lastPhysicsUpdated = _physicsEngine.UpdatePhysics(_serverState.GameState, gameTime.DeltaTime.TotalMilliseconds);
+            if (_lastPhysicsUpdated)
             {
                 StateUpdatedByServer(commandResultByPeers);
             }
 
+            _lastCommandCount = commandResultByPeers.Count;
+
             // Send updated state to clients
             SynchronizeClients(commandResultByPeers, synchronizer, gameTime.Tick);
+            LogServerDiagnostics(commandResultByPeers);
 
         }
 
@@ -249,6 +261,9 @@
 
         private void SynchronizeClients(Dictionary<int, GameCommandResult> commandResultByPeers, StateSynchronizer<GameState> synchronizer, long serverTick)
         {
+            _lastPatchedPeerCount = 0;
+            _lastFullPeerCount = 0;
+
             if (!commandResultByPeers.Values.Any(x => x.StateUpdated))
             {
                 return;
@@ -281,7 +296,8 @@
                     var localLookDirectionPath = $"/Players/{connectedPeer.Id}/{nameof(PlayerState.LookDirection)}";
                     var patchOperations = patchState.Operations
                         .Where(p => !p.path.Equals(localLookDirectionPath, StringComparison.Ordinal)
-                            && !p.path.StartsWith(localLookDirectionPath + "/", StringComparison.Ordinal))
+                            && !p.path.StartsWith(localLookDirectionPath + "/", StringComparison.Ordinal)
+                            && !ContainsReadOnlyComputedSegment(p.path))
                         .ToList();
 
                     var patchStateForPeer = new JsonPatchDocument(patchOperations, new DefaultContractResolver());
@@ -299,6 +315,7 @@
                 
                 if (mode == PeerSynchronizationMode.Full)
                 {
+                    _lastFullPeerCount++;
                     var snapshot = new GameStateSnapshotMessage
                     {
                         SnapshotSequence = ++_nextSnapshotSequence,
@@ -312,6 +329,7 @@
                 }
                 else
                 {
+                    _lastPatchedPeerCount++;
                     _networkAdapter.SendMessage(connectedPeer, stateSynchronizeCmd);
                 }
 
@@ -322,6 +340,41 @@
                     _serverState.ConnectedUsers.Remove(connectedPeer.Id);
                 }
             }
+        }
+
+        private static bool ContainsReadOnlyComputedSegment(string? path)
+        {
+            if (string.IsNullOrWhiteSpace(path))
+            {
+                return false;
+            }
+
+            var segments = path.Split('/', StringSplitOptions.RemoveEmptyEntries);
+            return segments.Any(segment =>
+                segment.Equals(nameof(KittyEngine.Game.Math.GameVector3.Length), StringComparison.Ordinal)
+                || segment.Equals(nameof(KittyEngine.Game.Math.GameVector3.LengthSquared), StringComparison.Ordinal));
+        }
+
+        private void LogServerDiagnostics(Dictionary<int, GameCommandResult> commandResultByPeers)
+        {
+            if (_lastServerTick < _nextServerDiagnosticsTick)
+            {
+                return;
+            }
+
+            _nextServerDiagnosticsTick = _lastServerTick + ServerDiagnosticsTickInterval;
+
+            var stateUpdated = commandResultByPeers.Values.Any(x => x.StateUpdated);
+            var playerSample = _serverState.GameState.Players.Values
+                .OrderBy(x => x.PeerId)
+                .Select(x => $"p{x.PeerId}:y={x.Position.Y:0.00},vy={x.VerticalVelocity:0.00},g={x.IsGrounded}")
+                .Take(3)
+                .ToArray();
+            var players = playerSample.Length == 0 ? "players=none" : string.Join("|", playerSample);
+
+            _logger.Log(
+                LogLevel.Info,
+                $"[ServerDiag] tick={_lastServerTick};cmdResults={_lastCommandCount};physicsUpdated={_lastPhysicsUpdated};stateUpdated={stateUpdated};patchSent={_lastPatchedPeerCount};fullSent={_lastFullPeerCount};connected={_serverState.ConnectedUsers.Count};gamePlayers={_serverState.GameState.Players.Count};{players}");
         }
     }
 }

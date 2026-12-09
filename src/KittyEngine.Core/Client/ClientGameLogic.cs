@@ -49,6 +49,12 @@
         private readonly IClientPerformanceMetrics _performanceMetrics;
         private readonly ClientNetworkEventQueue _networkEvents = new();
         private long _clientSimulationTick;
+        private const long ClientDiagnosticsTickInterval = 120;
+        private long _nextClientDiagnosticsTick = ClientDiagnosticsTickInterval;
+        private long _receivedSyncCommands;
+        private long _reconciledSyncCommands;
+        private long _publishedSnapshots;
+        private long _renderedFrames;
 
         public ClientGameLogic(ILogger logger, IRenderer renderer, IInputHandler inputHandler, ClientState clientState, IClientBehaviorContainer behaviorContainer, IGameHost gameHost, IMapCollisionBuilder mapCollisionBuilder, IRenderSnapshotChannel renderSnapshotChannel, IClientPerformanceMetrics performanceMetrics)
         {
@@ -77,6 +83,12 @@
         public void HandleServerMessage(GameCommandInput input)
         {
             ArgumentNullException.ThrowIfNull(input);
+
+            if (input.Command == GameCommandInput.Synchronize)
+            {
+                Interlocked.Increment(ref _receivedSyncCommands);
+            }
+
             _networkEvents.EnqueueCommand(input);
         }
 
@@ -111,6 +123,7 @@
                     preserveLocalLookDirection = string.Equals(mode, "patch", StringComparison.OrdinalIgnoreCase);
                 }
 
+                Interlocked.Increment(ref _reconciledSyncCommands);
                 ReconcilePredictedState(sequence, preserveLocalLookDirection);
                 return;
             }
@@ -273,6 +286,7 @@
             }
 
             DrainNetworkEvents(MaxNetworkEventsPerTick);
+            LogClientDiagnostics();
 
             _performanceMetrics.RecordSimulationTick(Stopwatch.GetTimestamp() - startTimestamp);
             WaitForNextFrame(startTimestamp);
@@ -363,6 +377,7 @@
             if (_renderSnapshotChannel.TryGetLatest(out var snapshot))
             {
                 _renderer.RenderFrame(snapshot);
+                Interlocked.Increment(ref _renderedFrames);
                 _gameStateUpdated = false;
             }
         }
@@ -373,7 +388,30 @@
             {
                 _renderSnapshotChannel.Publish(
                     RenderSnapshot.FromGameState(_clientState.GameState, _clientState.ConnectedUser.Guid));
+                Interlocked.Increment(ref _publishedSnapshots);
             }
+        }
+
+        private void LogClientDiagnostics()
+        {
+            if (_clientSimulationTick < _nextClientDiagnosticsTick)
+            {
+                return;
+            }
+
+            _nextClientDiagnosticsTick = _clientSimulationTick + ClientDiagnosticsTickInterval;
+
+            var localPlayer = _clientState.ConnectedUser == null
+                ? null
+                : _clientState.GameState.GetPlayer(_clientState.ConnectedUser.Guid);
+
+            var localPlayerState = localPlayer == null
+                ? "local=none"
+                : $"localY={localPlayer.Position.Y:0.00};vy={localPlayer.VerticalVelocity:0.00};grounded={localPlayer.IsGrounded}";
+
+            _logger.Log(
+                LogLevel.Info,
+                $"[ClientDiag] tick={_clientSimulationTick};mode={_clientState.Mode};queue={_networkEvents.Count};stateUpdated={_gameStateUpdated};syncRx={Volatile.Read(ref _receivedSyncCommands)};syncReconcile={Volatile.Read(ref _reconciledSyncCommands)};snapPub={Volatile.Read(ref _publishedSnapshots)};frames={Volatile.Read(ref _renderedFrames)};{localPlayerState}");
         }
 
         private void EnsureIsConnected()
