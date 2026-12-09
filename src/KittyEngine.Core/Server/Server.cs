@@ -41,7 +41,12 @@
             }
 
             token.ThrowIfCancellationRequested();
-            _server.Start(port);
+            var started = _server.Start(port);
+            if (!started)
+            {
+                _logger.Log(LogLevel.Error, $"[Server] Failed to bind on port {port}. The address is likely already in use.");
+                return;
+            }
 
             var gameTime = new Services.GameTime
             {

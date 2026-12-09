@@ -20,7 +20,9 @@ namespace KittyEngine.Core.Server
 
         public IEnumerable<NetPeer> GetConnectedPeers()
         {
-            return _server.ConnectedPeerList;
+            var peers = new List<NetPeer>();
+            _server.GetConnectedPeers(peers);
+            return peers;
         }
 
         public void SendMessage(NetPeer peer, GameCommandInput cmd)

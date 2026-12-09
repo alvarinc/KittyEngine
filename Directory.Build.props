@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+	<DotNetTargetFramework>net10.0</DotNetTargetFramework>
+	<DotNetWindowsTargetFramework>net10.0-windows</DotNetWindowsTargetFramework>
+
+	<LiteNetLibVersion>2.1.5</LiteNetLibVersion>
+	<MicrosoftAspNetCoreJsonPatchVersion>11.0.1</MicrosoftAspNetCoreJsonPatchVersion>
+	<MicrosoftExtensionsDependencyInjectionVersion>11.0.1</MicrosoftExtensionsDependencyInjectionVersion>
+	<SerilogVersion>4.4.2</SerilogVersion>
+	<SerilogSinksFileVersion>8.0.0</SerilogSinksFileVersion>
+	<SystemDrawingCommonVersion>11.0.1</SystemDrawingCommonVersion>
+	<MicrosoftNETTestSdkVersion>18.13.0</MicrosoftNETTestSdkVersion>
+	<XunitVersion>2.9.3</XunitVersion>
+	<XunitRunnerVisualStudioVersion>4.0.2</XunitRunnerVisualStudioVersion>
+  </PropertyGroup>
+</Project>
