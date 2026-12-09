@@ -10,10 +10,13 @@
   <ItemGroup>
     <Compile Remove="Client\Input\ConsoleKeyboard\**" />
     <Compile Remove="Client\Input\Models\**" />
+    <Compile Remove="State\**" />
     <EmbeddedResource Remove="Client\Input\ConsoleKeyboard\**" />
     <EmbeddedResource Remove="Client\Input\Models\**" />
+    <EmbeddedResource Remove="State\**" />
     <None Remove="Client\Input\ConsoleKeyboard\**" />
     <None Remove="Client\Input\Models\**" />
+    <None Remove="State\**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -43,7 +46,6 @@
 
   <ItemGroup>
     <Folder Include="Server\Model\" />
-    <Folder Include="State\Adapters\" />
   </ItemGroup>
 
 </Project>
