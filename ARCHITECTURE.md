@@ -501,7 +501,7 @@ Move on to Phase 3.1 (`RenderSnapshot`) and then 3.2 (asynchronous publication) 
 
 ### Status
 
-✅ **Completed** — thread-safe latest-wins publication and robust client network/simulation orchestration, with rendering driven by the UI host.
+✅ **Completed** — asynchronous publication, loop separation, and network coalescing are validated, with rendering driven by the UI host.
 
 ### Completed Work
 
@@ -530,24 +530,24 @@ Move on to Phase 3.1 (`RenderSnapshot`) and then 3.2 (asynchronous publication) 
 - Removed the direct dispatcher and renderer call from the simulation loop.
 - Stopped the timer when the WPF host is unloaded.
 - Added a concurrent snapshot-channel publication test.
+- Added a dedicated client network queue preserving FIFO ordering for commands while coalescing snapshots with a latest-wins policy.
+- Added snapshot-coalescing metrics to observe and diagnose network burst pressure.
+- Added contract tests for command/snapshot ordering, coalescing behavior, and network-drain budget enforcement.
 
-### Transition Limitation
+### Phase Closure
 
-- Input processing is currently still executed in `ClientGameLogic.SimulationLoop`; further separation of the simulation thread and network polling may be addressed later.
 - Added a dedicated `NetworkLoop(CancellationToken)` for LiteNetLib polling.
 - `Client.Run` now orchestrates network and simulation tasks with coordinated cancellation.
-- Temporarily protected `ClientState` mutations using a critical section shared by network handlers and the simulation.
 - LiteNetLib callbacks are now simple event producers that enqueue events in a concurrent FIFO queue.
 - The simulation thread drains and processes network commands and snapshots in their order of arrival.
 - Local input is processed before network events to preserve movement responsiveness.
 - Network draining is limited to two events per tick; remaining events stay in the FIFO queue.
 - Added thread-safe metrics for simulation ticks, processed network events, queue depth, and cumulative durations.
 - Added peak simulation/network duration and queue-depth metrics, with immutable metric snapshots.
+- Intermediate snapshots are coalesced as latest-wins in the network queue to reduce costly burst processing.
 
-### Transition Limitations
+### Remaining Limitations
 
-- Network events are transferred through a concurrent queue and then processed exclusively by the simulation thread.
-- The mutable `ClientState` model is no longer mutated directly by LiteNetLib callbacks.
 - During a network burst, reconciliation may be delayed by a few ticks to avoid blocking local input.
 - `IClientPerformanceMetrics` makes it possible to measure the average cost of ticks and network processing before further optimization.
 - `CaptureSnapshot()` also exposes maximum values, which are useful for identifying occasional stutters that would be hidden by an average.

@@ -47,12 +47,8 @@
         private readonly IMapCollisionBuilder _mapCollisionBuilder;
         private readonly IRenderSnapshotChannel _renderSnapshotChannel;
         private readonly IClientPerformanceMetrics _performanceMetrics;
-        private readonly NetworkEventQueue<NetworkEvent> _networkEvents = new();
+        private readonly ClientNetworkEventQueue _networkEvents = new();
         private long _clientSimulationTick;
-
-        private abstract record NetworkEvent;
-        private sealed record ServerMessageEvent(GameCommandInput Input) : NetworkEvent;
-        private sealed record ServerSnapshotEvent(GameStateSnapshotMessage Snapshot) : NetworkEvent;
 
         public ClientGameLogic(ILogger logger, IRenderer renderer, IInputHandler inputHandler, ClientState clientState, IClientBehaviorContainer behaviorContainer, IGameHost gameHost, IMapCollisionBuilder mapCollisionBuilder, IRenderSnapshotChannel renderSnapshotChannel, IClientPerformanceMetrics performanceMetrics)
         {
@@ -81,7 +77,7 @@
         public void HandleServerMessage(GameCommandInput input)
         {
             ArgumentNullException.ThrowIfNull(input);
-            _networkEvents.Enqueue(new ServerMessageEvent(input));
+            _networkEvents.EnqueueCommand(input);
         }
 
         private void HandleServerMessageCore(GameCommandInput input)
@@ -125,7 +121,7 @@
         public void HandleServerSnapshot(GameStateSnapshotMessage snapshot)
         {
             ArgumentNullException.ThrowIfNull(snapshot);
-            _networkEvents.Enqueue(new ServerSnapshotEvent(snapshot));
+            _networkEvents.EnqueueSnapshot(snapshot);
         }
 
         private void HandleServerSnapshotCore(GameStateSnapshotMessage snapshot)
@@ -289,20 +285,21 @@
             _networkEvents.Drain(maxEvents, networkEvent =>
             {
                 processedEvents++;
-                switch (networkEvent)
+                switch (networkEvent.Type)
                 {
-                    case ServerMessageEvent message:
-                        HandleServerMessageCore(message.Input);
+                    case ClientNetworkEventType.Command:
+                        HandleServerMessageCore(networkEvent.Command!);
                         break;
-                    case ServerSnapshotEvent snapshot:
-                        HandleServerSnapshotCore(snapshot.Snapshot);
+                    case ClientNetworkEventType.Snapshot:
+                        HandleServerSnapshotCore(networkEvent.Snapshot!);
                         break;
                 }
             });
             _performanceMetrics.RecordNetworkProcessing(
                 processedEvents,
                 Stopwatch.GetTimestamp() - startTimestamp,
-                _networkEvents.Count);
+                _networkEvents.Count,
+                _networkEvents.ConsumeCoalescedSnapshots());
         }
 
         public void NetworkLoop(CancellationToken cancellationToken)

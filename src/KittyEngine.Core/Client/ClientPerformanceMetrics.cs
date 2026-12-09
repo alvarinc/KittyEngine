@@ -10,7 +10,8 @@ public sealed record ClientPerformanceMetricsSnapshot(
     long TotalNetworkProcessingTimeTicks,
     long MaximumSimulationTimeTicks,
     long MaximumNetworkProcessingTimeTicks,
-    long MaximumNetworkQueueDepth)
+    long MaximumNetworkQueueDepth,
+    long CoalescedSnapshots)
 {
     public TimeSpan AverageSimulationTime => SimulationTicks == 0
         ? TimeSpan.Zero
@@ -35,9 +36,10 @@ public interface IClientPerformanceMetrics
     long MaximumSimulationTimeTicks { get; }
     long MaximumNetworkProcessingTimeTicks { get; }
     long MaximumNetworkQueueDepth { get; }
+    long CoalescedSnapshots { get; }
 
     void RecordSimulationTick(long elapsedTicks);
-    void RecordNetworkProcessing(int processedEvents, long elapsedTicks, long queueDepth);
+    void RecordNetworkProcessing(int processedEvents, long elapsedTicks, long queueDepth, long coalescedSnapshots);
     ClientPerformanceMetricsSnapshot CaptureSnapshot();
 }
 
@@ -51,6 +53,7 @@ public sealed class ClientPerformanceMetrics : IClientPerformanceMetrics
     private long _maximumSimulationTimeTicks;
     private long _maximumNetworkProcessingTimeTicks;
     private long _maximumNetworkQueueDepth;
+    private long _coalescedSnapshots;
 
     public long SimulationTicks => Interlocked.Read(ref _simulationTicks);
     public long NetworkEventsProcessed => Interlocked.Read(ref _networkEventsProcessed);
@@ -60,6 +63,7 @@ public sealed class ClientPerformanceMetrics : IClientPerformanceMetrics
     public long MaximumSimulationTimeTicks => Interlocked.Read(ref _maximumSimulationTimeTicks);
     public long MaximumNetworkProcessingTimeTicks => Interlocked.Read(ref _maximumNetworkProcessingTimeTicks);
     public long MaximumNetworkQueueDepth => Interlocked.Read(ref _maximumNetworkQueueDepth);
+    public long CoalescedSnapshots => Interlocked.Read(ref _coalescedSnapshots);
 
     public void RecordSimulationTick(long elapsedTicks)
     {
@@ -68,13 +72,14 @@ public sealed class ClientPerformanceMetrics : IClientPerformanceMetrics
         UpdateMaximum(ref _maximumSimulationTimeTicks, elapsedTicks);
     }
 
-    public void RecordNetworkProcessing(int processedEvents, long elapsedTicks, long queueDepth)
+    public void RecordNetworkProcessing(int processedEvents, long elapsedTicks, long queueDepth, long coalescedSnapshots)
     {
         Interlocked.Add(ref _networkEventsProcessed, processedEvents);
         Interlocked.Exchange(ref _networkQueueDepth, queueDepth);
         Interlocked.Add(ref _totalNetworkProcessingTimeTicks, elapsedTicks);
         UpdateMaximum(ref _maximumNetworkProcessingTimeTicks, elapsedTicks);
         UpdateMaximum(ref _maximumNetworkQueueDepth, queueDepth);
+        Interlocked.Add(ref _coalescedSnapshots, coalescedSnapshots);
     }
 
     public TimeSpan GetAverageSimulationTime()
@@ -103,7 +108,8 @@ public sealed class ClientPerformanceMetrics : IClientPerformanceMetrics
             TotalNetworkProcessingTimeTicks,
             MaximumSimulationTimeTicks,
             MaximumNetworkProcessingTimeTicks,
-            MaximumNetworkQueueDepth);
+            MaximumNetworkQueueDepth,
+            CoalescedSnapshots);
     }
 
     private static void UpdateMaximum(ref long target, long value)
