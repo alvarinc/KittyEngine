@@ -1,6 +1,7 @@
 ﻿//using KittyEngine.Core.Graphics.Assets;
 using KittyEngine.Core.GameEngine.Graphics.Assets;
 using KittyEngine.Core.Graphics.Models.Definitions;
+using KittyEngine.Game.Math;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
@@ -26,7 +27,7 @@ namespace KittyEngine.Core.Graphics.Models.Builders
         {
             var layeredModel = LayeredModel3D.Create(ModelType.Skybox);
             SetGenericMetadata(layeredModel);
-            SetSpecificMetadata(layeredModel, new SkyboxMetadata { Name = skyboxName, Size = size, Normal = normal, UseBackMaterial = UseBackMaterial });
+            SetSpecificMetadata(layeredModel, new SkyboxMetadata { Name = skyboxName, Size = size, Normal = new GameVector3(normal.X, normal.Y, normal.Z), UseBackMaterial = UseBackMaterial });
             layeredModel.Translate(new Vector3D(x, y, z));
             //layeredModel.Translation = TransformHelper.TransformByTranslation(x, y, z);
 

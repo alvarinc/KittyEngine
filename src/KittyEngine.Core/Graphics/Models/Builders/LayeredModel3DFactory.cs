@@ -1,5 +1,6 @@
 ﻿using KittyEngine.Core.GameEngine.Graphics.Assets;
 using KittyEngine.Core.Graphics.Models.Definitions;
+using KittyEngine.Game.Math;
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
 
@@ -45,14 +46,14 @@ namespace KittyEngine.Core.Graphics.Models.Builders
         private void BuildLight(LightDefinition definition, List<LayeredModel3D> level)
         {
             var builder = new LightBuilder(_imageAssetProvider, definition.Color, level);
-            builder.Create(definition.Metadata.Direction);
+            builder.Create(ToMediaVector(definition.Metadata.Direction));
         }
 
         private void BuildSkybox(SkyboxDefinition definition, List<LayeredModel3D> level, bool addTextures)
         {
             var builder = new SkyboxBuilder(_imageAssetProvider, definition.Color, level);
             builder.UseBackMaterial = definition.Metadata.UseBackMaterial;
-            var model = builder.Create((int)definition.Position.X, (int)definition.Position.Y, (int)definition.Position.Z, definition.Metadata.Size, definition.Metadata.Normal, addTextures? definition.Metadata.Name : string.Empty);
+            var model = builder.Create((int)definition.Position.X, (int)definition.Position.Y, (int)definition.Position.Z, definition.Metadata.Size, ToMediaVector(definition.Metadata.Normal), addTextures? definition.Metadata.Name : string.Empty);
             model.RotateByAxisX(definition.RotationAxisX);
             model.RotateByAxisY(definition.RotationAxisY);
             model.RotateByAxisZ(definition.RotationAxisZ);
@@ -100,6 +101,11 @@ namespace KittyEngine.Core.Graphics.Models.Builders
             model.RotateByAxisX(definition.RotationAxisX);
             model.RotateByAxisY(definition.RotationAxisY);
             model.RotateByAxisZ(definition.RotationAxisZ);
+        }
+
+        private static Vector3D ToMediaVector(GameVector3 value)
+        {
+            return new Vector3D(value.X, value.Y, value.Z);
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿using System.Windows.Media.Media3D;
+﻿using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Graphics.Models.Definitions
 {
@@ -6,7 +6,7 @@ namespace KittyEngine.Core.Graphics.Models.Definitions
     {
         public string Name { get; set; }
         public int Size { get; set; }
-        public Vector3D Normal { get; set; }
+        public GameVector3 Normal { get; set; }
         public bool UseBackMaterial { get; set; }
     }
 }

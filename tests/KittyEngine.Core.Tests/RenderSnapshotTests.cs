@@ -3,7 +3,6 @@ using KittyEngine.Core.Graphics.Models.Definitions;
 using KittyEngine.Core.Server.Model;
 using KittyEngine.Core.State;
 using System.Windows.Media;
-using System.Windows.Media.Media3D;
 using KittyEngine.Game.Math;
 using Xunit;
 
@@ -60,7 +59,7 @@ public sealed class RenderSnapshotTests
         var volume = new VolumeDefinition
         {
             Color = Colors.White,
-            Position = new Point3D(1, 2, 3),
+            Position = new GamePoint3(1, 2, 3),
             Metadata = new VolumeMetadata
             {
                 XSize = 4,
@@ -103,7 +102,7 @@ public sealed class RenderSnapshotTests
                     {
                         Index = 1,
                         Color = Colors.White,
-                        Position = new Point3D(1, 2, 3),
+                        Position = new GamePoint3(1, 2, 3),
                         Metadata = new VolumeMetadata { XSize = 4, YSize = 5, ZSize = 6 }
                     }
                 }
@@ -131,7 +130,7 @@ public sealed class RenderSnapshotTests
                     {
                         Index = 1,
                         Color = Colors.White,
-                        Position = new Point3D(0, 0, 0),
+                        Position = new GamePoint3(0, 0, 0),
                         Metadata = new VolumeMetadata { XSize = 4, YSize = 4, ZSize = 4 }
                     }
                 }

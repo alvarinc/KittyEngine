@@ -1,9 +1,9 @@
-﻿using System.Windows.Media.Media3D;
+﻿using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Graphics.Models.Definitions
 {
     public class LightMetadata
     {
-        public Vector3D Direction { get; set; }
+        public GameVector3 Direction { get; set; }
     }
 }

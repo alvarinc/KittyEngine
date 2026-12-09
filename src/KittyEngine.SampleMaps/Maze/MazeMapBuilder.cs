@@ -1,7 +1,7 @@
 ﻿using KittyEngine.Core.Graphics.Assets.Maps;
 using KittyEngine.Core.Graphics.Models.Definitions;
+using KittyEngine.Game.Math;
 using System.Windows.Media;
-using System.Windows.Media.Media3D;
 
 namespace KittyEngine.SampleMaps.Maze
 {
@@ -9,9 +9,9 @@ namespace KittyEngine.SampleMaps.Maze
     {
         public string MapName => $"Random Maze {SizeX} x {SizeZ}";
 
-        public Point3D PlayerPosition => new Point3D(20, 2, 20);
+        public GamePoint3 PlayerPosition => new GamePoint3(20, 2, 20);
 
-        public Vector3D PlayerLookDirection => new Vector3D(1, 0, 1);
+        public GameVector3 PlayerLookDirection => new GameVector3(1, 0, 1);
 
         public int SizeX { get; set; }
         public int SizeZ { get; set; }
@@ -45,7 +45,7 @@ namespace KittyEngine.SampleMaps.Maze
                 Color = Colors.Transparent,
                 Metadata = new LightMetadata
                 {
-                    Direction = new Vector3D(-3, -4, -5)
+                    Direction = new GameVector3(-3, -4, -5)
                 }
             });
 
@@ -54,7 +54,7 @@ namespace KittyEngine.SampleMaps.Maze
                 Color = Colors.Transparent,
                 Metadata = new LightMetadata
                 {
-                    Direction = new Vector3D(3, 4, 5)
+                    Direction = new GameVector3(3, 4, 5)
                 }
             });
 
@@ -63,8 +63,8 @@ namespace KittyEngine.SampleMaps.Maze
             level.Skyboxes.Add(new SkyboxDefinition
             {
                 Color = Colors.AntiqueWhite,
-                Position = new Point3D(-5000, -5000, -5000),
-                Metadata = new SkyboxMetadata { Normal = new Vector3D(-3, -4, -5), Size = 10000 }
+                Position = new GamePoint3(-5000, -5000, -5000),
+                Metadata = new SkyboxMetadata { Normal = new GameVector3(-3, -4, -5), Size = 10000 }
             });
 
             // Maze

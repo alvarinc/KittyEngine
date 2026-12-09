@@ -101,7 +101,7 @@ namespace KittyEngine.Core.Graphics.Renderer
             var definition = new VolumeDefinition
             {
                 Color = Colors.Red,
-                Position = new Point3D(0, 0, 0),
+                Position = new GamePoint3(0, 0, 0),
                 Metadata = new VolumeMetadata
                 {
                     UseBackMaterial = true,

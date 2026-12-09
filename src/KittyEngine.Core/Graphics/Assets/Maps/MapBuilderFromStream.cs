@@ -1,17 +1,26 @@
 ﻿using Newtonsoft.Json;
 using KittyEngine.Core.Graphics.Models.Definitions;
+using KittyEngine.Game.Math;
 using System.IO;
-using System.Windows.Media.Media3D;
 
 namespace KittyEngine.Core.Graphics.Assets.Maps
 {
     public class MapBuilderFromStream : IMapBuilder
     {
+        private static readonly JsonSerializerSettings MapSerializationSettings = new()
+        {
+            Converters = new List<JsonConverter>
+            {
+                new GamePoint3JsonConverter(),
+                new GameVector3JsonConverter()
+            }
+        };
+
         public string MapName => _mapBuilder.MapName;
 
-        public Point3D PlayerPosition => _mapBuilder.PlayerPosition;
+        public GamePoint3 PlayerPosition => _mapBuilder.PlayerPosition;
 
-        public Vector3D PlayerLookDirection => _mapBuilder.PlayerLookDirection;
+        public GameVector3 PlayerLookDirection => _mapBuilder.PlayerLookDirection;
 
         private MapBuilderFromDefinition _mapBuilder;
 
@@ -20,7 +29,7 @@ namespace KittyEngine.Core.Graphics.Assets.Maps
             using (StreamReader reader = new StreamReader(stream))
             {
                 var json = reader.ReadToEnd();
-                var mapDefinition = JsonConvert.DeserializeObject<MapDefinition>(json);
+                var mapDefinition = JsonConvert.DeserializeObject<MapDefinition>(json, MapSerializationSettings);
                 _mapBuilder = new MapBuilderFromDefinition(mapDefinition);
             }
         }

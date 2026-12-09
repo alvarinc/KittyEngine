@@ -1,5 +1,5 @@
 ﻿using KittyEngine.Core.Graphics.Models.Definitions;
-using System.Windows.Media.Media3D;
+using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Graphics.Assets.Maps
 {
@@ -7,9 +7,9 @@ namespace KittyEngine.Core.Graphics.Assets.Maps
     {
         public string MapName => _mapDefinition.Name;
 
-        public Point3D PlayerPosition => _mapDefinition.PlayerPosition;
+        public GamePoint3 PlayerPosition => _mapDefinition.PlayerPosition;
 
-        public Vector3D PlayerLookDirection => _mapDefinition.PlayerLookDirection;
+        public GameVector3 PlayerLookDirection => _mapDefinition.PlayerLookDirection;
 
         private MapDefinition _mapDefinition;
 

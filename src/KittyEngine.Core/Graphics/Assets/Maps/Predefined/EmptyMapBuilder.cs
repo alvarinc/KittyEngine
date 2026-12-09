@@ -1,6 +1,6 @@
 ﻿using KittyEngine.Core.Graphics.Models.Definitions;
+using KittyEngine.Game.Math;
 using System.Collections.Generic;
-using System.Windows.Media.Media3D;
 
 namespace KittyEngine.Core.Graphics.Assets.Maps.Predefined
 {
@@ -8,9 +8,9 @@ namespace KittyEngine.Core.Graphics.Assets.Maps.Predefined
     {
         public string MapName => PredefinedMapNames.Empty;
 
-        public Point3D PlayerPosition => new Point3D(10, 11, 70);
+        public GamePoint3 PlayerPosition => new GamePoint3(10, 11, 70);
 
-        public Vector3D PlayerLookDirection => new Vector3D(0, 0, -1);
+        public GameVector3 PlayerLookDirection => new GameVector3(0, 0, -1);
 
         public MapDefinition CreateMap()
         {

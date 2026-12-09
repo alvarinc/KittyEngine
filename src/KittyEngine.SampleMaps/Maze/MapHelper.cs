@@ -1,6 +1,6 @@
 ﻿using KittyEngine.Core.Graphics.Models.Definitions;
+using KittyEngine.Game.Math;
 using System.Windows.Media;
-using System.Windows.Media.Media3D;
 
 namespace KittyEngine.SampleMaps.Maze
 {
@@ -16,7 +16,7 @@ namespace KittyEngine.SampleMaps.Maze
             return new VolumeDefinition
             {
                 Color = color,
-                Position = new Point3D(x, y, z),
+                Position = new GamePoint3(x, y, z),
                 Metadata = new VolumeMetadata
                 {
                     UseBackMaterial = false,

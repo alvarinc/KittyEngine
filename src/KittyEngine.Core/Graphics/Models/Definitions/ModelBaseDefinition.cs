@@ -1,5 +1,5 @@
 ﻿using System.Windows.Media;
-using System.Windows.Media.Media3D;
+using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Graphics.Models.Definitions
 {
@@ -7,7 +7,7 @@ namespace KittyEngine.Core.Graphics.Models.Definitions
     {
         public int Index { get; set; }
         public Color Color { get; set; }
-        public Point3D Position { get; set; }
+        public GamePoint3 Position { get; set; }
         public double RotationAxisX { get; set; }
         public double RotationAxisY { get; set; }
         public double RotationAxisZ { get; set; }

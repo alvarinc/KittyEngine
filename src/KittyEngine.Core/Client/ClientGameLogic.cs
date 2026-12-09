@@ -307,7 +307,10 @@
             while (!cancellationToken.IsCancellationRequested)
             {
                 _networkAdapter.HandleServerEvents();
-                Thread.Sleep(1);
+                if (cancellationToken.WaitHandle.WaitOne(1))
+                {
+                    break;
+                }
             }
         }
 

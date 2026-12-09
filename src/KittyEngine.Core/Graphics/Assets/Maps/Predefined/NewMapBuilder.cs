@@ -1,6 +1,6 @@
 ﻿using KittyEngine.Core.Graphics.Models.Definitions;
+using KittyEngine.Game.Math;
 using System.Windows.Media;
-using System.Windows.Media.Media3D;
 
 namespace KittyEngine.Core.Graphics.Assets.Maps.Predefined
 {
@@ -8,9 +8,9 @@ namespace KittyEngine.Core.Graphics.Assets.Maps.Predefined
     {
         public string MapName => PredefinedMapNames.New;
 
-        public Point3D PlayerPosition => new Point3D(10, 1, 70);
+        public GamePoint3 PlayerPosition => new GamePoint3(10, 1, 70);
 
-        public Vector3D PlayerLookDirection => new Vector3D(0, 0, -1);
+        public GameVector3 PlayerLookDirection => new GameVector3(0, 0, -1);
 
         public MapDefinition CreateMap()
         {
@@ -26,7 +26,7 @@ namespace KittyEngine.Core.Graphics.Assets.Maps.Predefined
                 Color = Colors.Transparent,
                 Metadata = new LightMetadata
                 {
-                    Direction = new Vector3D(-3, -4, -5)
+                    Direction = new GameVector3(-3, -4, -5)
                 }
             });
 
@@ -35,7 +35,7 @@ namespace KittyEngine.Core.Graphics.Assets.Maps.Predefined
                 Color = Colors.Transparent,
                 Metadata = new LightMetadata
                 {
-                    Direction = new Vector3D(3, 4, 5)
+                    Direction = new GameVector3(3, 4, 5)
                 }
             });
 
@@ -44,8 +44,8 @@ namespace KittyEngine.Core.Graphics.Assets.Maps.Predefined
             level.Skyboxes.Add(new SkyboxDefinition
             {
                 Color = Colors.Black,
-                Position = new Point3D(-5000, -5000, -5000),
-                Metadata = new SkyboxMetadata { Normal = new Vector3D(-3, -4, -5), Size = 10000 }
+                Position = new GamePoint3(-5000, -5000, -5000),
+                Metadata = new SkyboxMetadata { Normal = new GameVector3(-3, -4, -5), Size = 10000 }
             });
 
             // Origin
@@ -89,7 +89,7 @@ namespace KittyEngine.Core.Graphics.Assets.Maps.Predefined
             return new VolumeDefinition
             {
                 Color = color,
-                Position = new Point3D(x, y, z),
+                Position = new GamePoint3(x, y, z),
                 Metadata = new VolumeMetadata
                 {
                     UseBackMaterial = true,

@@ -1,5 +1,6 @@
 ﻿using KittyEngine.Core.GameEngine.Graphics.Assets;
 using KittyEngine.Core.Graphics.Models.Definitions;
+using KittyEngine.Game.Math;
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
 
@@ -20,7 +21,7 @@ namespace KittyEngine.Core.Graphics.Models.Builders
         {
             var layeredModel = LayeredModel3D.Create(ModelType.Light);
             SetGenericMetadata(layeredModel);
-            SetSpecificMetadata(layeredModel, new LightMetadata { Direction = direction });
+            SetSpecificMetadata(layeredModel, new LightMetadata { Direction = new GameVector3(direction.X, direction.Y, direction.Z) });
 
             var light = new DirectionalLight();
             light.Color = Color;

@@ -533,6 +533,9 @@ Move on to Phase 3.1 (`RenderSnapshot`) and then 3.2 (asynchronous publication) 
 - Added a dedicated client network queue preserving FIFO ordering for commands while coalescing snapshots with a latest-wins policy.
 - Added snapshot-coalescing metrics to observe and diagnose network burst pressure.
 - Added contract tests for command/snapshot ordering, coalescing behavior, and network-drain budget enforcement.
+- Replaced active network-loop sleep with cancellation-aware waiting to reduce busy waiting while preserving responsive shutdown.
+- Isolated map/snapshot core data from WPF geometry by migrating map/model definition vectors and points to `GamePoint3`/`GameVector3`.
+- Added backward-compatible JSON converters for legacy map assets that store coordinates as strings.
 
 ### Phase Closure
 
@@ -554,3 +557,4 @@ Move on to Phase 3.1 (`RenderSnapshot`) and then 3.2 (asynchronous publication) 
 - UI rendering is still driven by `DispatcherTimer` and consumes the latest-wins channel.
 - The tick is now exposed as `SimulationLoop`, with a cancellable `RunSimulation(CancellationToken)` loop.
 - `Client.Run` no longer calls a method named `RenderLoop`; rendering is driven exclusively by the WPF host.
+- WPF remains present in rendering/builders and UI host layers; the current isolation removes WPF geometry from shared map/snapshot core models.
