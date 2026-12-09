@@ -1,6 +1,6 @@
-﻿using System.Windows.Media.Media3D;
+using System.Windows.Media.Media3D;
 
-namespace KittyEngine.Core.Graphics.Models.Builders
+namespace KittyEngine.Rendering.Wpf.Graphics.Models.Builders
 {
     public class TransformHelper
     {

@@ -1,5 +1,4 @@
 ﻿using System.Drawing;
-using System.Windows.Media.Imaging;
 using System.IO;
 using System.Reflection;
 
@@ -60,20 +59,6 @@ namespace KittyEngine.Core.GameEngine.Graphics.Assets
             foreach (var source in _sources)
             {
                 var result = source.GetStream(contentType, resourceName);
-                if (result != null)
-                {
-                    return result;
-                }
-            }
-
-            return null;
-        }
-
-        public BitmapImage Get(AssetType contentType, string resourceName)
-        {
-            foreach (var source in _sources)
-            {
-                var result = source.Get(contentType, resourceName);
                 if (result != null)
                 {
                     return result;

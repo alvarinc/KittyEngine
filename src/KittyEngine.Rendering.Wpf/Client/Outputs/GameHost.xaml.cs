@@ -1,4 +1,6 @@
-﻿using KittyEngine.Core.Client.Input;
+using KittyEngine.Rendering.Wpf.Client.Input;
+using KittyEngine.Core.Client.Input;
+using KittyEngine.Core.Client.Outputs;
 using KittyEngine.Core.Graphics;
 using KittyEngine.Core.State;
 using System.Windows;
@@ -7,7 +9,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 
-namespace KittyEngine.Core.Client.Outputs
+namespace KittyEngine.Rendering.Wpf.Client.Outputs
 {
     /// <summary>
     /// Interaction logic for GameHost.xaml

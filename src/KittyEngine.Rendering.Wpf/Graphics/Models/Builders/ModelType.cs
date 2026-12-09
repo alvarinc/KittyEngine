@@ -1,5 +1,5 @@
-﻿
-namespace KittyEngine.Core.Graphics.Models.Builders
+
+namespace KittyEngine.Rendering.Wpf.Graphics.Models.Builders
 {
     public enum ModelType
     {

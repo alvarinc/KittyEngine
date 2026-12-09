@@ -1,5 +1,5 @@
 ﻿using KittyEngine.Core.Graphics.Models.Definitions;
-using System.Windows.Media;
+using KittyEngine.Game.Math;
 
 namespace KittyEngine.SampleMaps.Maze
 {
@@ -95,7 +95,7 @@ namespace KittyEngine.SampleMaps.Maze
             var volumes = new List<VolumeDefinition>();
             int floorSize = 1;
 
-            volumes.Add(MapHelper.CreateVolume(Colors.White, 0, 0, 0, sizeX * NodeSize, floorSize, sizeZ * NodeSize));
+            volumes.Add(MapHelper.CreateVolume(GameColors.White, 0, 0, 0, sizeX * NodeSize, floorSize, sizeZ * NodeSize));
             for (int x = 0; x < sizeX; x++)
             {
                 for (int z = 0; z < sizeZ; z++)

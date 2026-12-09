@@ -1,6 +1,6 @@
-﻿using KittyEngine.Core.Client.Input.Models;
+using KittyEngine.Core.Client.Input.Models;
 
-namespace KittyEngine.Core.Client.Input.WPFKeyboard
+namespace KittyEngine.Rendering.Wpf.Client.Input.WPFKeyboard
 {
     public class KeyboadPressedKeyMap
     {

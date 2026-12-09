@@ -1,7 +1,7 @@
 ﻿using System.Runtime.InteropServices;
 using System.Windows;
 
-namespace KittyEngine.Core.Client.Input.WPFMouse
+namespace KittyEngine.Rendering.Wpf.Client.Input.WPFMouse
 {
     public class MouseControllerInterop
     {

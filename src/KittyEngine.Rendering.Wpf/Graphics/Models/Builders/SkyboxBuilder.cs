@@ -1,4 +1,4 @@
-﻿//using KittyEngine.Core.Graphics.Assets;
+//using KittyEngine.Core.Graphics.Assets;
 using KittyEngine.Core.GameEngine.Graphics.Assets;
 using KittyEngine.Core.Graphics.Models.Definitions;
 using KittyEngine.Game.Math;
@@ -6,7 +6,7 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
 
-namespace KittyEngine.Core.Graphics.Models.Builders
+namespace KittyEngine.Rendering.Wpf.Graphics.Models.Builders
 {
     public class SkyboxBuilder : ModelBuilder
     {
@@ -77,7 +77,13 @@ namespace KittyEngine.Core.Graphics.Models.Builders
             if (!string.IsNullOrEmpty(filepath))
             {
                 var imageSource = _imageAssetProvider.GetSkyboxPart(filepath, face);
-                var brush = new ImageBrush(imageSource);
+                if (imageSource == null)
+                {
+                    materiaGroup.Children.Add(new DiffuseMaterial(new SolidColorBrush(Color)));
+                    return materiaGroup;
+                }
+
+                var brush = new ImageBrush(ToBitmapSource(imageSource));
                 materiaGroup.Children.Add(new DiffuseMaterial(brush));
             }
             else

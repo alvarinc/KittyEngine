@@ -1,6 +1,7 @@
-﻿using KittyEngine.Core.Client.Outputs;
+using KittyEngine.Rendering.Wpf.Client.Outputs;
+using KittyEngine.Core.Client.Outputs;
 using KittyEngine.Core.Graphics;
-using KittyEngine.Core.Graphics.Models.Builders;
+using KittyEngine.Rendering.Wpf.Graphics.Models.Builders;
 using KittyEngine.Core.Graphics.Models.Definitions;
 using KittyEngine.Core.Graphics.Renderer;
 using KittyEngine.Game.Math;
@@ -101,7 +102,7 @@ namespace KittyEngine.Rendering.Wpf.Graphics.Renderer
         {
             var definition = new VolumeDefinition
             {
-                Color = Colors.Red,
+                Color = GameColors.Red,
                 Position = new GamePoint3(0, 0, 0),
                 Metadata = new VolumeMetadata
                 {

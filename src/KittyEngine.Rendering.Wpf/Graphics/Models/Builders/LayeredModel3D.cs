@@ -1,8 +1,9 @@
-﻿using KittyEngine.Core.Graphics.Models.Definitions;
+using KittyEngine.Core.Graphics.Models.Definitions;
+using KittyEngine.Game.Math;
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
 
-namespace KittyEngine.Core.Graphics.Models.Builders
+namespace KittyEngine.Rendering.Wpf.Graphics.Models.Builders
 {
     public class LayeredModel3D
     {
@@ -78,10 +79,15 @@ namespace KittyEngine.Core.Graphics.Models.Builders
             if (Metadata.ContainsKey(key))
             {
                 var metadata = (ModelMetadata)Metadata[key];
-                color = metadata.Color;
+                color = ToMediaColor(metadata.Color);
             }
 
             return color;
+        }
+
+        private static Color ToMediaColor(GameColor4 color)
+        {
+            return Color.FromArgb(color.A, color.R, color.G, color.B);
         }
 
         public Color GetColorFromModel3D()

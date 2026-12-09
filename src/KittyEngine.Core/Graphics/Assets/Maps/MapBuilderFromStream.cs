@@ -11,6 +11,7 @@ namespace KittyEngine.Core.Graphics.Assets.Maps
         {
             Converters = new List<JsonConverter>
             {
+                new GameColor4JsonConverter(),
                 new GamePoint3JsonConverter(),
                 new GameVector3JsonConverter()
             }

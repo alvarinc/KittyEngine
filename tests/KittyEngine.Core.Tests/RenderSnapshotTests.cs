@@ -2,7 +2,6 @@ using KittyEngine.Core.Graphics;
 using KittyEngine.Core.Graphics.Models.Definitions;
 using KittyEngine.Core.Server.Model;
 using KittyEngine.Core.State;
-using System.Windows.Media;
 using KittyEngine.Game.Math;
 using Xunit;
 
@@ -58,7 +57,7 @@ public sealed class RenderSnapshotTests
         var texture = new TextureMetadata { Name = "wall", RatioX = 1 };
         var volume = new VolumeDefinition
         {
-            Color = Colors.White,
+            Color = GameColors.White,
             Position = new GamePoint3(1, 2, 3),
             Metadata = new VolumeMetadata
             {
@@ -101,7 +100,7 @@ public sealed class RenderSnapshotTests
                     new()
                     {
                         Index = 1,
-                        Color = Colors.White,
+                        Color = GameColors.White,
                         Position = new GamePoint3(1, 2, 3),
                         Metadata = new VolumeMetadata { XSize = 4, YSize = 5, ZSize = 6 }
                     }
@@ -129,7 +128,7 @@ public sealed class RenderSnapshotTests
                     new()
                     {
                         Index = 1,
-                        Color = Colors.White,
+                        Color = GameColors.White,
                         Position = new GamePoint3(0, 0, 0),
                         Metadata = new VolumeMetadata { XSize = 4, YSize = 4, ZSize = 4 }
                     }

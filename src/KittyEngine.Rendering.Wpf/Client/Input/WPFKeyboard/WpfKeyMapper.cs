@@ -1,7 +1,7 @@
 using KittyEngine.Core.Client.Input.Models;
 using System.Windows.Input;
 
-namespace KittyEngine.Core.Client.Input.WPFKeyboard;
+namespace KittyEngine.Rendering.Wpf.Client.Input.WPFKeyboard;
 
 public static class WpfKeyMapper
 {

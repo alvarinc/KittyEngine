@@ -1,7 +1,7 @@
-﻿using KittyEngine.Core.Client.Model;
+using KittyEngine.Core.Client.Model;
 using System.Windows;
 
-namespace KittyEngine.Core.Client.Outputs
+namespace KittyEngine.Rendering.Wpf.Client.Outputs
 {
     /// <summary>
     /// Interaction logic for ServerInputDialog.xaml

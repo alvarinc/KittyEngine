@@ -1,5 +1,6 @@
 using KittyEngine.Core.Client.Model;
 using KittyEngine.Core.Client.Outputs;
+using KittyEngine.Rendering.Wpf.Client.Outputs;
 using KittyEngine.Core.Services.IoC;
 using System.Windows;
 using System.Windows.Controls;

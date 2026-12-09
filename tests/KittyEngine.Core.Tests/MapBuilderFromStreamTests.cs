@@ -48,4 +48,40 @@ public sealed class MapBuilderFromStreamTests
         Assert.Equal(new GamePoint3(-5000, -5000, -5000), map.Skyboxes[0].Position);
         Assert.Equal(new GameVector3(-3, -4, -5), map.Skyboxes[0].Metadata.Normal);
     }
+
+    [Fact]
+    public void Constructor_DeserializesHexColors()
+    {
+        const string json = """
+{
+  "Name": "HexColorMap",
+  "PlayerPosition": "0,0,0",
+  "PlayerLookDirection": "0,0,-1",
+  "Lights": [
+    {
+      "Index": 1,
+      "Color": "#00FFFFFF",
+      "Position": "0,0,0",
+      "Metadata": { "Direction": "-3,-4,-5" }
+    }
+  ],
+  "Skyboxes": [],
+  "Volumes": [
+    {
+      "Index": 2,
+      "Color": "#FF112233",
+      "Position": "0,0,0",
+      "Metadata": { "XSize": 1, "YSize": 1, "ZSize": 1, "UseBackMaterial": true }
+    }
+  ]
+}
+""";
+
+        using var stream = new MemoryStream(Encoding.UTF8.GetBytes(json));
+        var builder = new MapBuilderFromStream(stream);
+
+        var map = builder.CreateMap();
+        Assert.Equal(new GameColor4(0, 255, 255, 255), map.Lights[0].Color);
+        Assert.Equal(new GameColor4(255, 17, 34, 51), map.Volumes[0].Color);
+    }
 }

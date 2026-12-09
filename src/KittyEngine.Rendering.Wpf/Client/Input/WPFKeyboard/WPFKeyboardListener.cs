@@ -1,12 +1,12 @@
-﻿using System.Windows.Controls;
+using System.Windows.Controls;
 using System.Windows.Input;
 using KittyEngine.Core.Client.Input.Models;
 
-namespace KittyEngine.Core.Client.Input.WPFKeyboard
+namespace KittyEngine.Rendering.Wpf.Client.Input.WPFKeyboard
 {
     public class WPFKeyboardListener
     {
-        private Queue<KittyEngine.Core.Client.Input.Models.KeyboardInput> _inputs = new Queue<KittyEngine.Core.Client.Input.Models.KeyboardInput>();
+        private Queue<KeyboardInput> _inputs = new Queue<KeyboardInput>();
         private object padlock = new object();
 
         private KeyboadPressedKeyMap _keyboadPressedKeyMap = new KeyboadPressedKeyMap();
@@ -37,14 +37,14 @@ namespace KittyEngine.Core.Client.Input.WPFKeyboard
             hostControlAccessor().KeyUp += UserControl_KeyEvents;
         }
 
-        public void HandleEvents(Action<KittyEngine.Core.Client.Input.Models.KeyboardInput> handler)
+        public void HandleEvents(Action<KeyboardInput> handler)
         {
             if (!IsEnabled)
             {
                 return;
             }
 
-            var inputs = new List<KittyEngine.Core.Client.Input.Models.KeyboardInput>();
+            var inputs = new List<KeyboardInput>();
             lock (padlock)
             {
                 while (_inputs.Count > 0)
@@ -59,9 +59,9 @@ namespace KittyEngine.Core.Client.Input.WPFKeyboard
                 var keyPressed = _keyboadPressedKeyMap.GetPressedKeys();
                 if (keyPressed.Length > 0)
                 {
-                    inputs.Add(new KittyEngine.Core.Client.Input.Models.KeyboardInput
+                    inputs.Add(new KeyboardInput
                     {
-                        Type = KittyEngine.Core.Client.Input.Models.KeyboardInputType.KeyPressedMap,
+                        Type = KeyboardInputType.KeyPressedMap,
                         PressedKeys = keyPressed
                     });
                 }
@@ -94,9 +94,9 @@ namespace KittyEngine.Core.Client.Input.WPFKeyboard
                 var isNewKeyDown = !previousPressedKeys.Contains(keyDown);
                 _keyboadPressedKeyMap.RegisterKeyboardPressedKey(keyDown);
 
-                _inputs.Enqueue(new KittyEngine.Core.Client.Input.Models.KeyboardInput
+                _inputs.Enqueue(new KeyboardInput
                 {
-                    Type = KittyEngine.Core.Client.Input.Models.KeyboardInputType.KeyDown,
+                    Type = KeyboardInputType.KeyDown,
                     KeyDown = keyDown,
                     IsNewKeyDown = isNewKeyDown,
                     KeyUp = GameKey.None,
@@ -109,9 +109,9 @@ namespace KittyEngine.Core.Client.Input.WPFKeyboard
                 var keyUp = WpfKeyMapper.ToGameKey(e.Key);
                 _keyboadPressedKeyMap.RemoveKeyboardPressedKey(keyUp);
 
-                _inputs.Enqueue(new KittyEngine.Core.Client.Input.Models.KeyboardInput
+                _inputs.Enqueue(new KeyboardInput
                 {
-                    Type = KittyEngine.Core.Client.Input.Models.KeyboardInputType.KeyUp,
+                    Type = KeyboardInputType.KeyUp,
                     KeyDown = GameKey.None,
                     IsNewKeyDown = false,
                     KeyUp = keyUp,

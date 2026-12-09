@@ -3,13 +3,11 @@ using System.Linq;
 using System.IO;
 using System.Collections.Generic;
 using System.Drawing;
-using System.Windows.Media.Imaging;
 
 namespace KittyEngine.Core.GameEngine.Graphics.Assets
 {
     public class FolderContentSource : IContentSource
     {
-        private Dictionary<string, BitmapImage> _bitmapImageCache = new Dictionary<string, BitmapImage>();
         private Dictionary<string, Bitmap> _bitmapCache = new Dictionary<string, Bitmap>();
         private string _baseDirectory;
 
@@ -56,29 +54,6 @@ namespace KittyEngine.Core.GameEngine.Graphics.Assets
             }
 
             return null;
-        }
-
-        public BitmapImage Get(AssetType contentType, string resourceName)
-        {
-            BitmapImage bitmap = null;
-
-            string folder = GetResourceDirectory(contentType);
-            var fullResourceName = System.IO.Path.Combine(_baseDirectory, folder, resourceName.Replace("/", "\\"));
-            if (!_bitmapImageCache.TryGetValue(fullResourceName, out bitmap))
-            {
-                if (File.Exists(fullResourceName))
-                {
-                    bitmap = new BitmapImage();
-                    bitmap.BeginInit();
-                    bitmap.CacheOption = BitmapCacheOption.OnLoad;
-                    bitmap.UriSource = new Uri(fullResourceName, UriKind.RelativeOrAbsolute);
-                    bitmap.EndInit();
-
-                    _bitmapImageCache.Add(fullResourceName, bitmap);
-                }
-            }
-
-            return bitmap;
         }
 
         public Bitmap GetBitmap(AssetType contentType, string resourceName)

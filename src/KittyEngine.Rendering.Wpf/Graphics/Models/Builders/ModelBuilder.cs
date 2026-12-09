@@ -1,10 +1,15 @@
-﻿using KittyEngine.Core.GameEngine.Graphics.Assets;
+using KittyEngine.Core.GameEngine.Graphics.Assets;
 using KittyEngine.Core.Graphics.Models.Definitions;
+using KittyEngine.Game.Math;
+using System.Runtime.InteropServices;
+using DrawingBitmap = System.Drawing.Bitmap;
 using System.Windows;
+using System.Windows.Interop;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Media.Media3D;
 
-namespace KittyEngine.Core.Graphics.Models.Builders
+namespace KittyEngine.Rendering.Wpf.Graphics.Models.Builders
 {
     public class ModelBuilder
     {
@@ -120,7 +125,23 @@ namespace KittyEngine.Core.Graphics.Models.Builders
             MaterialGroup material;
             if (!string.IsNullOrEmpty(filename))
             {
-                material = _imageAssetProvider.CreateMaterial(filename, tileMode, stretch, ratioX, ratioY);
+                material = new MaterialGroup();
+                var bitmap = _imageAssetProvider.GetBitmap(AssetType.Texture, filename);
+                if (bitmap == null)
+                {
+                    material.Children.Add(new DiffuseMaterial(new SolidColorBrush(Color)));
+                    return material;
+                }
+
+                var brush = new ImageBrush(ToBitmapSource(bitmap))
+                {
+                    TileMode = ToWpfTileMode(tileMode),
+                    Stretch = ToWpfStretchMode(stretch),
+                    Viewport = new Rect(new System.Windows.Point(0, 0), new System.Windows.Point(ratioX, ratioY)),
+                    ViewboxUnits = BrushMappingMode.RelativeToBoundingBox
+                };
+
+                material.Children.Add(new DiffuseMaterial(brush));
             }
             else
             {
@@ -131,9 +152,63 @@ namespace KittyEngine.Core.Graphics.Models.Builders
             return material;
         }
 
+        protected static BitmapSource ToBitmapSource(DrawingBitmap bitmap)
+        {
+            var hBitmap = bitmap.GetHbitmap();
+            try
+            {
+                var bitmapSource = Imaging.CreateBitmapSourceFromHBitmap(
+                    hBitmap,
+                    IntPtr.Zero,
+                    Int32Rect.Empty,
+                    BitmapSizeOptions.FromEmptyOptions());
+
+                bitmapSource.Freeze();
+                return bitmapSource;
+            }
+            finally
+            {
+                DeleteObject(hBitmap);
+            }
+        }
+
+        private static TileMode ToWpfTileMode(TextureTileMode mode)
+        {
+            return mode switch
+            {
+                TextureTileMode.None => TileMode.None,
+                TextureTileMode.Tile => TileMode.Tile,
+                TextureTileMode.FlipX => TileMode.FlipX,
+                TextureTileMode.FlipY => TileMode.FlipY,
+                TextureTileMode.FlipXY => TileMode.FlipXY,
+                _ => TileMode.Tile,
+            };
+        }
+
+        private static Stretch ToWpfStretchMode(TextureStretchMode mode)
+        {
+            return mode switch
+            {
+                TextureStretchMode.None => Stretch.None,
+                TextureStretchMode.Fill => Stretch.Fill,
+                TextureStretchMode.Uniform => Stretch.Uniform,
+                TextureStretchMode.UniformToFill => Stretch.UniformToFill,
+                _ => Stretch.UniformToFill,
+            };
+        }
+
+        [DllImport("gdi32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool DeleteObject(IntPtr hObject);
+
+        protected static GameColor4 ToGameColor(Color color)
+        {
+            return new GameColor4(color.A, color.R, color.G, color.B);
+        }
+
         protected void SetGenericMetadata(LayeredModel3D layeredModel)
         {
-            layeredModel.Metadata.Add("Generic", new ModelMetadata { Color = Color, UseBackMaterial = UseBackMaterial });
+            layeredModel.Metadata.Add("Generic", new ModelMetadata { Color = ToGameColor(Color), UseBackMaterial = UseBackMaterial });
         }
 
         protected void SetSpecificMetadata(LayeredModel3D layeredModel, object metadata)

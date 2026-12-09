@@ -1,13 +1,16 @@
-﻿using KittyEngine.Core.Client.Behaviors;
+using KittyEngine.Core.Client.Behaviors;
+using KittyEngine.Rendering.Wpf.Client.Input;
 using KittyEngine.Core.Client.Input.Models;
-using KittyEngine.Core.Client.Input.WPFKeyboard;
-using KittyEngine.Core.Client.Input.WPFMouse;
+using KittyEngine.Core.Client.Input;
 using KittyEngine.Core.Client.Outputs;
+using KittyEngine.Rendering.Wpf.Client.Input.WPFKeyboard;
+using KittyEngine.Rendering.Wpf.Client.Input.WPFMouse;
+using KittyEngine.Rendering.Wpf.Client.Outputs;
 using KittyEngine.Core.Server;
 using KittyEngine.Core.State;
 using System.Windows.Controls;
 
-namespace KittyEngine.Core.Client.Input
+namespace KittyEngine.Rendering.Wpf.Client.Input
 {
     internal class WPFInputHanlder : IInputHandler
     {

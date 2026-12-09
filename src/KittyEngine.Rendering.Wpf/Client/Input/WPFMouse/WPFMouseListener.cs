@@ -1,8 +1,8 @@
-﻿using System.Windows.Controls;
+using System.Windows.Controls;
 using System.Windows.Input;
 using CoreMouseInput = KittyEngine.Core.Client.Input.Models.MouseInput;
 
-namespace KittyEngine.Core.Client.Input.WPFMouse
+namespace KittyEngine.Rendering.Wpf.Client.Input.WPFMouse
 {
     public class WPFMouseListener
     {

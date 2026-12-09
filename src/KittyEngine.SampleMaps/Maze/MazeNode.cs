@@ -1,5 +1,5 @@
 ﻿using KittyEngine.Core.Graphics.Models.Definitions;
-using System.Windows.Media;
+using KittyEngine.Game.Math;
 
 namespace KittyEngine.SampleMaps.Maze
 {
@@ -100,19 +100,19 @@ namespace KittyEngine.SampleMaps.Maze
             switch (side)
             {
                 case MazeNodeSide.North:
-                    return MapHelper.CreateVolume(Colors.White, X * SizeX, 0, Z * SizeZ, SizeX, SizeY, WallSize);
+                    return MapHelper.CreateVolume(GameColors.White, X * SizeX, 0, Z * SizeZ, SizeX, SizeY, WallSize);
                 //builder.Create(X * SizeX, 0, Z * SizeZ, SizeX, SizeY, WallSize);
                 //break;
                 case MazeNodeSide.South:
-                    return MapHelper.CreateVolume(Colors.White, X * SizeX, 0, (Z + 1) * SizeZ - WallSize, SizeX, SizeY, WallSize);
+                    return MapHelper.CreateVolume(GameColors.White, X * SizeX, 0, (Z + 1) * SizeZ - WallSize, SizeX, SizeY, WallSize);
                 //builder.Create(X * SizeX, 0, (Z + 1) * SizeZ - WallSize, SizeX, SizeY, WallSize);
                 //break;
                 case MazeNodeSide.East:
-                    return MapHelper.CreateVolume(Colors.White, (X + 1) * SizeX - WallSize, 0, Z * SizeZ, WallSize, SizeY, SizeZ);
+                    return MapHelper.CreateVolume(GameColors.White, (X + 1) * SizeX - WallSize, 0, Z * SizeZ, WallSize, SizeY, SizeZ);
                 //builder.Create((X + 1) * SizeX - WallSize, 0, Z * SizeZ, WallSize, SizeY, SizeZ);
                 //break;
                 case MazeNodeSide.West:
-                    return MapHelper.CreateVolume(Colors.White, X * SizeX, 0, Z * SizeZ, WallSize, SizeY, SizeZ);
+                    return MapHelper.CreateVolume(GameColors.White, X * SizeX, 0, Z * SizeZ, WallSize, SizeY, SizeZ);
                     //builder.Create(X * SizeX, 0, Z * SizeZ, WallSize, SizeY, SizeZ);
                     //break;
             }

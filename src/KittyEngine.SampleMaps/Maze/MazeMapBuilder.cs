@@ -1,7 +1,6 @@
 ﻿using KittyEngine.Core.Graphics.Assets.Maps;
 using KittyEngine.Core.Graphics.Models.Definitions;
 using KittyEngine.Game.Math;
-using System.Windows.Media;
 
 namespace KittyEngine.SampleMaps.Maze
 {
@@ -42,7 +41,7 @@ namespace KittyEngine.SampleMaps.Maze
             level.Lights = new List<LightDefinition>();
             level.Lights.Add(new LightDefinition
             {
-                Color = Colors.Transparent,
+                Color = GameColors.White,
                 Metadata = new LightMetadata
                 {
                     Direction = new GameVector3(-3, -4, -5)
@@ -51,7 +50,7 @@ namespace KittyEngine.SampleMaps.Maze
 
             level.Lights.Add(new LightDefinition
             {
-                Color = Colors.Transparent,
+                Color = GameColors.White,
                 Metadata = new LightMetadata
                 {
                     Direction = new GameVector3(3, 4, 5)
@@ -62,7 +61,7 @@ namespace KittyEngine.SampleMaps.Maze
             level.Skyboxes = new List<SkyboxDefinition>();
             level.Skyboxes.Add(new SkyboxDefinition
             {
-                Color = Colors.AntiqueWhite,
+                Color = GameColors.AntiqueWhite,
                 Position = new GamePoint3(-5000, -5000, -5000),
                 Metadata = new SkyboxMetadata { Normal = new GameVector3(-3, -4, -5), Size = 10000 }
             });

@@ -1,9 +1,9 @@
-﻿using KittyEngine.Core.GameEngine.Graphics.Assets;
+using KittyEngine.Core.GameEngine.Graphics.Assets;
 using KittyEngine.Core.Graphics.Models.Definitions;
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
 
-namespace KittyEngine.Core.Graphics.Models.Builders
+namespace KittyEngine.Rendering.Wpf.Graphics.Models.Builders
 {
     public class VolumeBuilder : ModelBuilder
     {

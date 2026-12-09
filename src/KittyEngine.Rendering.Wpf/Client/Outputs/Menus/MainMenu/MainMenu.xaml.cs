@@ -1,7 +1,7 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 
-namespace KittyEngine.Core.Client.Outputs.Menus.OutGameMenu
+namespace KittyEngine.Rendering.Wpf.Client.Outputs.Menus.OutGameMenu
 {
     /// <summary>
     /// Interaction logic for MainMenu.xaml

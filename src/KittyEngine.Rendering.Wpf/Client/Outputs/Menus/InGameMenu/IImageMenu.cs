@@ -1,6 +1,6 @@
-﻿using System.Windows.Media;
+using System.Windows.Media;
 
-namespace KittyEngine.Core.Client.Outputs.Menus.InGameMenu
+namespace KittyEngine.Rendering.Wpf.Client.Outputs.Menus.InGameMenu
 {
     public interface IImageMenu
     {

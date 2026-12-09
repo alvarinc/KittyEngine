@@ -1,7 +1,7 @@
-﻿using KittyEngine.Core.State;
+using KittyEngine.Core.State;
 using System.Windows.Controls;
 
-namespace KittyEngine.Core.Client
+namespace KittyEngine.Rendering.Wpf.Client
 {
     /// <summary>
     /// Interaction logic for ExitScreen.xaml

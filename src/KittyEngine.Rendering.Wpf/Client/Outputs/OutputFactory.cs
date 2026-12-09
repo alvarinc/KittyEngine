@@ -1,8 +1,9 @@
-﻿using KittyEngine.Core.State;
+using KittyEngine.Core.State;
+using KittyEngine.Core.Client.Outputs;
 using System.Windows.Controls;
 using System.Windows.Input;
 
-namespace KittyEngine.Core.Client.Outputs
+namespace KittyEngine.Rendering.Wpf.Client.Outputs
 {
     public class OutputFactory : IOutputFactory
     {

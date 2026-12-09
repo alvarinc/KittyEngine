@@ -1,11 +1,11 @@
-﻿using System.Windows.Media;
+﻿using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Graphics.Models.Definitions
 {
     public class ModelMetadata
     {
         public ModelKind Type;
-        public Color Color { get; set; }
+        public GameColor4 Color { get; set; }
         public bool UseBackMaterial { get; set; }
     }
 }

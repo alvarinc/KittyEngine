@@ -1,26 +1,16 @@
-﻿using KittyEngine.Core.Graphics;
-using KittyEngine.Core.Graphics.Models.Definitions;
+﻿using KittyEngine.Core.Graphics.Models.Definitions;
 using System.Drawing;
-using System.Windows;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Media.Media3D;
 
 namespace KittyEngine.Core.GameEngine.Graphics.Assets
 {
     public class ImageAssetProvider : IImageAssetProvider
     {
-        private Dictionary<string, BitmapImage> _skyboxCache = new Dictionary<string, BitmapImage>();
+        private Dictionary<string, Bitmap> _skyboxCache = new Dictionary<string, Bitmap>();
         private IContentService _contentService;
 
         public ImageAssetProvider(IContentService contentService)
         {
             _contentService = contentService;
-        }
-
-        public BitmapImage Get(AssetType contentType, string resourceName)
-        {
-            return _contentService.Get(contentType, resourceName);
         }
 
         public Bitmap GetBitmap(AssetType contentType, string resourceName)
@@ -35,9 +25,9 @@ namespace KittyEngine.Core.GameEngine.Graphics.Assets
         /// <param name="column">column in skybox image</param>
         /// <param name="row">row in skybox image</param>
         /// <returns></returns>
-        public BitmapImage GetSkyboxPart(string resourceName, SkyboxFace face)
+        public Bitmap GetSkyboxPart(string resourceName, SkyboxFace face)
         {
-            BitmapImage bitmap = null;
+            Bitmap bitmap = null;
 
             var key = $"{resourceName}|{face}";
             if (!_skyboxCache.TryGetValue(key, out bitmap))
@@ -49,7 +39,7 @@ namespace KittyEngine.Core.GameEngine.Graphics.Assets
             return bitmap;
         }
 
-        private BitmapImage BuildSkyboxPart(string resourceName, SkyboxFace face)
+        private Bitmap BuildSkyboxPart(string resourceName, SkyboxFace face)
         {
             var imageSource = GetBitmap(AssetType.Skybox, resourceName);
             if (imageSource == null)
@@ -105,51 +95,10 @@ namespace KittyEngine.Core.GameEngine.Graphics.Assets
             Rectangle cloneRect = new Rectangle(x, y, sizeX, sizeY);
             Bitmap partialImage = imageSource.Clone(cloneRect, imageSource.PixelFormat);
 
-            return partialImage.ToBitmapImage();
+            return partialImage;
         }
 
-        public MaterialGroup CreateMaterial(string filename)
-        {
-            return CreateMaterial(filename, TextureTileMode.Tile, TextureStretchMode.UniformToFill, 1);
-        }
-
-        public MaterialGroup CreateMaterial(string filename, TextureTileMode tileMode = TextureTileMode.Tile, TextureStretchMode stretch = TextureStretchMode.UniformToFill)
-        {
-            return CreateMaterial(filename, tileMode, stretch, 1);
-        }
-
-        public MaterialGroup CreateMaterial(string filename, TextureTileMode tileMode = TextureTileMode.Tile, TextureStretchMode stretch = TextureStretchMode.UniformToFill, double ratioX = 1, double ratioY = 1)
-        {
-            var materiaGroup = new MaterialGroup();
-
-            var imageSource = Get(AssetType.Texture, filename);
-
-            if (imageSource == null)
-            {
-                imageSource = CreateNotFoundImage($"Not found :'({System.Environment.NewLine}{filename}");
-            }
-
-            var brush = new ImageBrush(imageSource);
-            brush.TileMode = ToWpfTileMode(tileMode);
-            brush.Stretch = ToWpfStretchMode(stretch);
-            brush.Viewport = new Rect(new System.Windows.Point(0, 0), new System.Windows.Point(ratioX, ratioY));
-            brush.ViewboxUnits = BrushMappingMode.RelativeToBoundingBox;
-            materiaGroup.Children.Add(new DiffuseMaterial(brush));
-
-            return materiaGroup;
-        }
-
-        public System.Windows.Media.Brush CreateTextureBrush(string filename)
-        {
-            if (string.IsNullOrEmpty(filename))
-            {
-                return new SolidColorBrush(Colors.Transparent);
-            }
-
-            return new ImageBrush(Get(AssetType.Texture, filename));
-        }
-
-        private BitmapImage CreateNotFoundImage(string message)
+        private Bitmap CreateNotFoundImage(string message)
         {
             var xSize = 101;
             var ySize = 101;
@@ -165,32 +114,7 @@ namespace KittyEngine.Core.GameEngine.Graphics.Assets
                 graphics.DrawString(message, font, new SolidBrush(System.Drawing.Color.Red), new RectangleF { X = 1, Y = 1, Width = xSize - 1, Height = ySize - 1 }, sf);
             }
 
-            return bitmap.ToBitmapImage();
-        }
-
-        private static TileMode ToWpfTileMode(TextureTileMode mode)
-        {
-            return mode switch
-            {
-                TextureTileMode.None => TileMode.None,
-                TextureTileMode.Tile => TileMode.Tile,
-                TextureTileMode.FlipX => TileMode.FlipX,
-                TextureTileMode.FlipY => TileMode.FlipY,
-                TextureTileMode.FlipXY => TileMode.FlipXY,
-                _ => TileMode.Tile,
-            };
-        }
-
-        private static Stretch ToWpfStretchMode(TextureStretchMode mode)
-        {
-            return mode switch
-            {
-                TextureStretchMode.None => Stretch.None,
-                TextureStretchMode.Fill => Stretch.Fill,
-                TextureStretchMode.Uniform => Stretch.Uniform,
-                TextureStretchMode.UniformToFill => Stretch.UniformToFill,
-                _ => Stretch.UniformToFill,
-            };
+            return bitmap;
         }
     }
 }

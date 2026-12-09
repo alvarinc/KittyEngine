@@ -3,14 +3,12 @@ using System.Linq;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Reflection;
-using System.Windows.Media.Imaging;
 using System.IO;
 
 namespace KittyEngine.Core.GameEngine.Graphics.Assets
 {
     public class EmbeddedContentSource : IContentSource
     {
-        private Dictionary<string, BitmapImage> _bitmapImageCache = new Dictionary<string, BitmapImage>();
         private Dictionary<string, Bitmap> _bitmapCache = new Dictionary<string, Bitmap>();
         private Assembly _targetAssembly;
 
@@ -62,31 +60,6 @@ namespace KittyEngine.Core.GameEngine.Graphics.Assets
             var shortResourceName = $"{GetResourceDirectory(contentType)}.{resourceName.Replace('/', '.')}";
             var assemblyName = _targetAssembly.GetName().Name;
             return _targetAssembly.GetManifestResourceStream($"{assemblyName}.{shortResourceName}");
-        }
-
-        public BitmapImage Get(AssetType contentType, string resourceName)
-        {
-            BitmapImage bitmap = null;
-
-            var shortResourceName = $"{GetResourceDirectory(contentType)}.{resourceName.Replace('/', '.')}";
-            if (!_bitmapImageCache.TryGetValue(shortResourceName, out bitmap))
-            {
-                var assemblyName = _targetAssembly.GetName().Name;
-                using (var stream = _targetAssembly.GetManifestResourceStream($"{assemblyName}.{shortResourceName}"))
-                {
-                    if (stream != null)
-                    {
-                        bitmap = new BitmapImage();
-                        bitmap.BeginInit();
-                        bitmap.StreamSource = stream;
-                        bitmap.CacheOption = BitmapCacheOption.OnLoad;
-                        bitmap.EndInit();
-                        _bitmapImageCache.Add(shortResourceName, bitmap);
-                    }
-                }
-            }
-
-            return bitmap;
         }
 
         public Bitmap GetBitmap(AssetType contentType, string resourceName)

@@ -1,10 +1,10 @@
-﻿using KittyEngine.Core.GameEngine.Graphics.Assets;
+using KittyEngine.Core.GameEngine.Graphics.Assets;
 using KittyEngine.Core.Graphics.Models.Definitions;
 using KittyEngine.Game.Math;
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
 
-namespace KittyEngine.Core.Graphics.Models.Builders
+namespace KittyEngine.Rendering.Wpf.Graphics.Models.Builders
 {
     public interface ILayeredModel3DFactory
     {
@@ -45,13 +45,13 @@ namespace KittyEngine.Core.Graphics.Models.Builders
 
         private void BuildLight(LightDefinition definition, List<LayeredModel3D> level)
         {
-            var builder = new LightBuilder(_imageAssetProvider, definition.Color, level);
+            var builder = new LightBuilder(_imageAssetProvider, ToMediaColor(definition.Color), level);
             builder.Create(ToMediaVector(definition.Metadata.Direction));
         }
 
         private void BuildSkybox(SkyboxDefinition definition, List<LayeredModel3D> level, bool addTextures)
         {
-            var builder = new SkyboxBuilder(_imageAssetProvider, definition.Color, level);
+            var builder = new SkyboxBuilder(_imageAssetProvider, ToMediaColor(definition.Color), level);
             builder.UseBackMaterial = definition.Metadata.UseBackMaterial;
             var model = builder.Create((int)definition.Position.X, (int)definition.Position.Y, (int)definition.Position.Z, definition.Metadata.Size, ToMediaVector(definition.Metadata.Normal), addTextures? definition.Metadata.Name : string.Empty);
             model.RotateByAxisX(definition.RotationAxisX);
@@ -69,7 +69,7 @@ namespace KittyEngine.Core.Graphics.Models.Builders
 
         private void BuildVolume(VolumeDefinition definition, List<LayeredModel3D> level, bool addTextures, Transform3D transform = null)
         {
-            var builder = new VolumeBuilder(_imageAssetProvider, definition.Color, level);
+            var builder = new VolumeBuilder(_imageAssetProvider, ToMediaColor(definition.Color), level);
             builder.UseBackMaterial = definition.Metadata.UseBackMaterial;
             builder.CalibrationTransform = transform;
 
@@ -77,7 +77,7 @@ namespace KittyEngine.Core.Graphics.Models.Builders
             if (definition.Metadata.Opacity.HasValue)
             {
                 var materialGroup = new MaterialGroup();
-                var brush = new SolidColorBrush(definition.Color);
+                var brush = new SolidColorBrush(ToMediaColor(definition.Color));
                 brush.Opacity = definition.Metadata.Opacity.Value;
                 materialGroup.Children.Add(new DiffuseMaterial(brush));
 
@@ -106,6 +106,11 @@ namespace KittyEngine.Core.Graphics.Models.Builders
         private static Vector3D ToMediaVector(GameVector3 value)
         {
             return new Vector3D(value.X, value.Y, value.Z);
+        }
+
+        private static Color ToMediaColor(GameColor4 color)
+        {
+            return Color.FromArgb(color.A, color.R, color.G, color.B);
         }
     }
 }

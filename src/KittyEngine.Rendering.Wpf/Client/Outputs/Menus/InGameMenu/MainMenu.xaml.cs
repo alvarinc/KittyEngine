@@ -1,9 +1,9 @@
-﻿using KittyEngine.Core.State;
+using KittyEngine.Core.State;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 
-namespace KittyEngine.Core.Client.Outputs.Menus.InGameMenu
+namespace KittyEngine.Rendering.Wpf.Client.Outputs.Menus.InGameMenu
 {
     /// <summary>
     /// Interaction logic for MainMenu.xaml

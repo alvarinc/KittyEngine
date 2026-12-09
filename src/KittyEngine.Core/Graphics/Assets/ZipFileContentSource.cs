@@ -1,13 +1,11 @@
 ﻿using System.IO;
 using System.Drawing;
-using System.Windows.Media.Imaging;
 using System.IO.Compression;
 
 namespace KittyEngine.Core.GameEngine.Graphics.Assets
 {
     public class ZipFileContentSource : IContentSource
     {
-        private Dictionary<string, BitmapImage> _bitmapImageCache = new Dictionary<string, BitmapImage>();
         private Dictionary<string, Bitmap> _bitmapCache = new Dictionary<string, Bitmap>();
         private string _zipFilename;
 
@@ -65,47 +63,6 @@ namespace KittyEngine.Core.GameEngine.Graphics.Assets
 
                 return null;
             }
-        }
-
-        public BitmapImage Get(AssetType contentType, string resourceName)
-        {
-            if (!File.Exists(_zipFilename))
-            {
-                return null;
-            }
-
-            BitmapImage bitmap = null;
-
-            string folder = GetResourceDirectory(contentType);
-            var fullResourceName = $"{folder}/{resourceName}";
-            if (!_bitmapImageCache.TryGetValue(fullResourceName, out bitmap))
-            {
-                using (var archive = ZipFile.OpenRead(_zipFilename))
-                {
-                    var entry = archive.GetEntry(fullResourceName);
-                    if (entry != null)
-                    {
-                        using (var zipStream = entry.Open())
-                        {
-                            using (var memoryStream = new MemoryStream())
-                            {
-                                zipStream.CopyTo(memoryStream);
-                                memoryStream.Position = 0;
-
-                                bitmap = new BitmapImage();
-                                bitmap.BeginInit();
-                                bitmap.CacheOption = BitmapCacheOption.OnLoad;
-                                bitmap.StreamSource = memoryStream;
-                                bitmap.EndInit();
-
-                                _bitmapImageCache.Add(fullResourceName, bitmap);
-                            }
-                        }
-                    }
-                }
-            }
-
-            return bitmap;
         }
 
         public Bitmap GetBitmap(AssetType contentType, string resourceName)

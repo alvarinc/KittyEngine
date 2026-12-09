@@ -1,6 +1,5 @@
 ﻿using KittyEngine.Core.Graphics.Models.Definitions;
 using KittyEngine.Game.Math;
-using System.Windows.Media;
 
 namespace KittyEngine.Core.Graphics.Assets.Maps.Predefined
 {
@@ -23,7 +22,7 @@ namespace KittyEngine.Core.Graphics.Assets.Maps.Predefined
             level.Lights = new List<LightDefinition>();
             level.Lights.Add(new LightDefinition
             {
-                Color = Colors.Transparent,
+                Color = GameColors.White,
                 Metadata = new LightMetadata
                 {
                     Direction = new GameVector3(-3, -4, -5)
@@ -32,7 +31,7 @@ namespace KittyEngine.Core.Graphics.Assets.Maps.Predefined
 
             level.Lights.Add(new LightDefinition
             {
-                Color = Colors.Transparent,
+                Color = GameColors.White,
                 Metadata = new LightMetadata
                 {
                     Direction = new GameVector3(3, 4, 5)
@@ -43,48 +42,48 @@ namespace KittyEngine.Core.Graphics.Assets.Maps.Predefined
             level.Skyboxes = new List<SkyboxDefinition>();
             level.Skyboxes.Add(new SkyboxDefinition
             {
-                Color = Colors.Black,
+                Color = GameColors.Black,
                 Position = new GamePoint3(-5000, -5000, -5000),
                 Metadata = new SkyboxMetadata { Normal = new GameVector3(-3, -4, -5), Size = 10000 }
             });
 
             // Origin
             level.Volumes = new List<VolumeDefinition>();
-            level.Volumes.Add(CreateVolume(Colors.White, 0, 0, 0, 0.5));
-            level.Volumes.Add(CreateVolume(Colors.LightGreen, 0, 0.5, 0, 0.5, 15, 0.5));
-            level.Volumes.Add(CreateVolume(Colors.Red, 0.5, 0, 0, 15, 0.5, 0.5));
-            level.Volumes.Add(CreateVolume(Colors.Blue, 0, 0, 0.5, 0.5, 0.5, 15));
+            level.Volumes.Add(CreateVolume(GameColors.White, 0, 0, 0, 0.5));
+            level.Volumes.Add(CreateVolume(GameColors.LightGreen, 0, 0.5, 0, 0.5, 15, 0.5));
+            level.Volumes.Add(CreateVolume(GameColors.Red, 0.5, 0, 0, 15, 0.5, 0.5));
+            level.Volumes.Add(CreateVolume(GameColors.Blue, 0, 0, 0.5, 0.5, 0.5, 15));
 
             // Floor : central
             var midFloorSize = 100;
 
             // floor
-            level.Volumes.Add(CreateVolume(Colors.LightGray, -midFloorSize, -1, -midFloorSize, midFloorSize * 2, 1, midFloorSize * 2));
+            level.Volumes.Add(CreateVolume(GameColors.LightGray, -midFloorSize, -1, -midFloorSize, midFloorSize * 2, 1, midFloorSize * 2));
 
             // top
-            level.Volumes.Add(CreateVolume(Colors.LightGray, -midFloorSize, midFloorSize * 2, -midFloorSize, midFloorSize * 2, 1, midFloorSize * 2));
+            level.Volumes.Add(CreateVolume(GameColors.LightGray, -midFloorSize, midFloorSize * 2, -midFloorSize, midFloorSize * 2, 1, midFloorSize * 2));
 
             // front
-            level.Volumes.Add(CreateVolume(Colors.LightGray, -midFloorSize, 0, -midFloorSize, midFloorSize * 2, midFloorSize * 2, 1));
+            level.Volumes.Add(CreateVolume(GameColors.LightGray, -midFloorSize, 0, -midFloorSize, midFloorSize * 2, midFloorSize * 2, 1));
 
             // back
-            level.Volumes.Add(CreateVolume(Colors.LightGray, -midFloorSize, 0, midFloorSize, midFloorSize * 2, midFloorSize * 2, 1));
+            level.Volumes.Add(CreateVolume(GameColors.LightGray, -midFloorSize, 0, midFloorSize, midFloorSize * 2, midFloorSize * 2, 1));
 
             // left
-            level.Volumes.Add(CreateVolume(Colors.LightGray, -midFloorSize, 0, -midFloorSize, 1, midFloorSize * 2, midFloorSize * 2));
+            level.Volumes.Add(CreateVolume(GameColors.LightGray, -midFloorSize, 0, -midFloorSize, 1, midFloorSize * 2, midFloorSize * 2));
 
             // right
-            level.Volumes.Add(CreateVolume(Colors.LightGray, midFloorSize, 0, -midFloorSize, 1, midFloorSize * 2, midFloorSize * 2));
+            level.Volumes.Add(CreateVolume(GameColors.LightGray, midFloorSize, 0, -midFloorSize, 1, midFloorSize * 2, midFloorSize * 2));
 
             return level;
         }
 
-        private VolumeDefinition CreateVolume(Color color, double x, double y, double z, double size)
+        private VolumeDefinition CreateVolume(GameColor4 color, double x, double y, double z, double size)
         {
             return CreateVolume(color, x, y, z, size, size, size);
         }
 
-        private VolumeDefinition CreateVolume(Color color, double x, double y, double z, double xSize, double ySize, double zSize)
+        private VolumeDefinition CreateVolume(GameColor4 color, double x, double y, double z, double xSize, double ySize, double zSize)
         {
             return new VolumeDefinition
             {
