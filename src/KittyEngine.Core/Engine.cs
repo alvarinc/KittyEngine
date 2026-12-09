@@ -1,8 +1,6 @@
 ﻿using KittyEngine.Core.Client;
 using KittyEngine.Core.Client.Behaviors.Compositions;
 using KittyEngine.Core.Client.Input;
-using KittyEngine.Core.Client.Input.WPFKeyboard;
-using KittyEngine.Core.Client.Input.WPFMouse;
 using KittyEngine.Core.Client.Model;
 using KittyEngine.Core.Client.Outputs;
 using KittyEngine.Core.Graphics.Assets.Maps;
@@ -10,7 +8,6 @@ using KittyEngine.Core.Server.Behaviors.Compositions;
 using KittyEngine.Core.Services.Configuration;
 using KittyEngine.Core.Services.IoC;
 using KittyEngine.Core.State;
-using System.Windows.Controls;
 
 namespace KittyEngine.Core
 {
@@ -46,10 +43,13 @@ namespace KittyEngine.Core
         /// <returns>returns true when login succeed</returns>
         public static bool ShowLoginDialog(out LoginResult loginResult)
         {
-            var dialog = new LoginDialog();
-            if (dialog.ShowDialog() == true)
+            var bridgeType = Type.GetType("KittyEngine.Rendering.Wpf.WpfUiBridge, KittyEngine.Rendering.Wpf");
+            var showLoginDialogMethod = bridgeType?.GetMethod("ShowLoginDialog", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
+            var parameters = new object?[] { null };
+
+            if (showLoginDialogMethod != null && showLoginDialogMethod.Invoke(null, parameters) is bool result && result)
             {
-                loginResult = dialog.LoginResult;
+                loginResult = (LoginResult)parameters[0]!;
                 return true;
             }
 
@@ -73,9 +73,9 @@ namespace KittyEngine.Core
         /// </summary>
         /// <param name="player">Player informations</param>
         /// <param name="server">Server connexion infos. If not set or null, get default values</param>
-        /// <param name="placeholder">WPF grid for host game</param>
+        /// <param name="placeholder">Desktop UI placeholder for host game</param>
         /// <param name="onloadBehaviors">Custom behavior configuration</param>
-        public static void RunWPFClient(PlayerInput player, ServerInput server = null, Grid placeholder = null, Action<List<CompositionBehavior>> onloadBehaviors = null)
+        public static void RunWPFClient(PlayerInput player, ServerInput server = null, object placeholder = null, Action<List<CompositionBehavior>> onloadBehaviors = null)
         {
             StartWPFClient(player, server, placeholder, onloadBehaviors).Join();
         }
@@ -143,10 +143,10 @@ namespace KittyEngine.Core
         /// </summary>
         /// <param name="player">Player informations</param>
         /// <param name="server">Server connexion infos. If not set or null, get default values</param>
-        /// <param name="placeholder">WPF grid for host game</param>
+        /// <param name="placeholder">Desktop UI placeholder for host game</param>
         /// <param name="onloadBehaviors">Custom behavior configuration</param>
         /// <returns>Client thread</returns>
-        public static Thread StartWPFClient(PlayerInput player, ServerInput server = null, Grid placeholder = null, Action<List<CompositionBehavior>> onloadBehaviors = null, Action onTerminate = null, CancellationToken cancellationToken = default)
+        public static Thread StartWPFClient(PlayerInput player, ServerInput server = null, object placeholder = null, Action<List<CompositionBehavior>> onloadBehaviors = null, Action onTerminate = null, CancellationToken cancellationToken = default)
         {
             var container = _containerBuilder();
             var compositionBehaviors = new List<CompositionBehavior>()
@@ -171,9 +171,7 @@ namespace KittyEngine.Core
                 behavior.OnConfigureServices(container);
             }
 
-            // Attach game host to placeholder
-            placeholder.Children.Clear();
-            placeholder.Children.Add(container.Get<IGameHost>().HostControl);
+            AttachWpfHost(container, placeholder);
 
             // Start client
             var configuration = container.Get<IConfigurationService>();
@@ -190,7 +188,7 @@ namespace KittyEngine.Core
 
                 if (onTerminate != null)
                 {
-                    placeholder.Dispatcher.Invoke(() => onTerminate());
+                    InvokeOnWpfPlaceholder(placeholder, onTerminate);
                 }
             });
 
@@ -198,6 +196,30 @@ namespace KittyEngine.Core
             thread.Start();
 
             return thread;
+        }
+
+        private static void AttachWpfHost(IServiceContainer container, object placeholder)
+        {
+            var bridgeType = Type.GetType("KittyEngine.Rendering.Wpf.WpfUiBridge, KittyEngine.Rendering.Wpf");
+            var method = bridgeType?.GetMethod("AttachHost", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
+            if (method == null)
+            {
+                throw new InvalidOperationException("WPF UI bridge is not available. Ensure KittyEngine.Rendering.Wpf is referenced by the host application.");
+            }
+
+            method.Invoke(null, new object[] { container, placeholder });
+        }
+
+        private static void InvokeOnWpfPlaceholder(object placeholder, Action callback)
+        {
+            var bridgeType = Type.GetType("KittyEngine.Rendering.Wpf.WpfUiBridge, KittyEngine.Rendering.Wpf");
+            var method = bridgeType?.GetMethod("InvokeOnPlaceholder", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
+            if (method == null)
+            {
+                throw new InvalidOperationException("WPF UI bridge is not available. Ensure KittyEngine.Rendering.Wpf is referenced by the host application.");
+            }
+
+            method.Invoke(null, new object[] { placeholder, callback });
         }
 
         /// <summary>

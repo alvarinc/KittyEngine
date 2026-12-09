@@ -2,7 +2,6 @@ using KittyEngine.Core.Physics;
 using KittyEngine.Core.Physics.Collisions;
 using KittyEngine.Core.State;
 using KittyEngine.Game.Math;
-using System.Windows.Media.Media3D;
 using Xunit;
 
 namespace KittyEngine.Core.Tests;

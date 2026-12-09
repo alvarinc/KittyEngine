@@ -1,11 +1,10 @@
-﻿using KittyEngine.Core.Graphics.Models.Builders;
-using KittyEngine.Core.Graphics;
+﻿using KittyEngine.Game.Geometry;
 
 namespace KittyEngine.Core.Physics.Collisions
 {
     public class CollisionDetail
     {
-        public LayeredModel3D CollidedObject { get; set; }
-        public List<Triangle3D> CollidedTriangles { get; set; }
+        public object CollidedObject { get; set; }
+        public List<GameTriangle3> CollidedTriangles { get; set; }
     }
 }

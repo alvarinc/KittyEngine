@@ -115,7 +115,7 @@ namespace KittyEngine.Core.Graphics.Models.Builders
             });
         }
 
-        protected MaterialGroup CreateMaterial(string filename, TileMode tileMode = TileMode.Tile, Stretch stretch = Stretch.Uniform, double ratioX = 1, double ratioY = 1)
+        protected MaterialGroup CreateMaterial(string filename, TextureTileMode tileMode = TextureTileMode.Tile, TextureStretchMode stretch = TextureStretchMode.Uniform, double ratioX = 1, double ratioY = 1)
         {
             MaterialGroup material;
             if (!string.IsNullOrEmpty(filename))

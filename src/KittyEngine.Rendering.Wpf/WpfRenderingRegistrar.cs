@@ -1,0 +1,32 @@
+using KittyEngine.Core.Client.Outputs;
+using KittyEngine.Core.Client.Input;
+using KittyEngine.Core.GameEngine.Graphics.Assets;
+using KittyEngine.Core.Graphics;
+using KittyEngine.Core.Graphics.Models.Builders;
+using KittyEngine.Core.Graphics.Renderer;
+using KittyEngine.Core.Physics.Collisions;
+using KittyEngine.Core.Services.IoC;
+using KittyEngine.Rendering.Wpf.Graphics.Renderer;
+using KittyEngine.Rendering.Wpf.Collision;
+
+namespace KittyEngine.Rendering.Wpf;
+
+public static class WpfRenderingRegistrar
+{
+    public static void Register(IServiceContainer container)
+    {
+        ArgumentNullException.ThrowIfNull(container);
+
+        container.Register<IInputHandler, WPFInputHanlder>(ServiceBehavior.Scoped);
+
+        container.Register<IImageAssetProvider, ImageAssetProvider>(ServiceBehavior.Scoped);
+        container.Register<ILayeredModel3DFactory, LayeredModel3DFactory>(ServiceBehavior.Scoped);
+        container.Register<ICollisionGeometryFactory, WpfCollisionGeometryFactory>(ServiceBehavior.Scoped);
+        container.Register<IGameWorldBuilder, GameWorldBuilder>(ServiceBehavior.Scoped);
+        container.Register<IGameWorldRenderer, GameWorldRenderer>(ServiceBehavior.Scoped);
+
+        container.Register<IOutputFactory, OutputFactory>(ServiceBehavior.Scoped);
+        container.Register<IRenderer, WPFRenderer>(ServiceBehavior.Scoped);
+        container.Register<IGameHost, GameHost>(ServiceBehavior.Scoped);
+    }
+}

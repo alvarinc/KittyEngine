@@ -1,5 +1,4 @@
-﻿using System.Windows.Media.Media3D;
-using KittyEngine.Game.Math;
+﻿using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Physics
 {
@@ -7,43 +6,29 @@ namespace KittyEngine.Core.Physics
     {
         public GameVector3 GetMoveLongitudinal(IRigidBody body, double moveStep)
         {
-            Vector3D direction = new Vector3D(body.LookDirection.X, 0, body.LookDirection.Z);
-            direction.Normalize();
-
-            return ToGameVector(direction * moveStep);
+            var direction = new GameVector3(body.LookDirection.X, 0, body.LookDirection.Z).Normalize();
+            return direction * moveStep;
         }
 
         public GameVector3 GetMoveLateral(IRigidBody body, double moveStep)
         {
-            var direction = Vector3D.CrossProduct(ToMediaVector(body.UpDirection), ToMediaVector(body.LookDirection));
-            direction.Normalize();
-
-            return ToGameVector(direction * moveStep);
+            var direction = body.UpDirection.Cross(body.LookDirection).Normalize();
+            return direction * moveStep;
         }
 
         public GameVector3 GetHorizontalRotation(IRigidBody body, double angleInDegree)
         {
-            var m = new Matrix3D();
-            var upDirection = ToMediaVector(body.UpDirection);
-            var lookDirection = ToMediaVector(body.LookDirection);
-            
             // Rotate about the camera's up direction to look left/right
-            m.Rotate(new Quaternion(upDirection, angleInDegree)); 
-
-            return ToGameVector(m.Transform(lookDirection));
+            return RotateAroundAxis(body.LookDirection, body.UpDirection, angleInDegree);
         }
 
         public GameVector3 GetVerticalRotation(IRigidBody body, double angleInDegree)
         {
             // Cross Product gets a vector that is perpendicular to the passed in vectors (order does matter, reverse the order and the vector will point in the reverse direction)
-            var upDirection = ToMediaVector(body.UpDirection);
-            var lookDirection = ToMediaVector(body.LookDirection);
-            var cp = Vector3D.CrossProduct(upDirection, lookDirection);
-            cp.Normalize();
-
-            var m = new Matrix3D();
-            m.Rotate(new Quaternion(cp, angleInDegree)); // Rotate about the vector from the cross product
-            var rotatedLookDirection = m.Transform(lookDirection);
+            var upDirection = body.UpDirection;
+            var lookDirection = body.LookDirection;
+            var cp = upDirection.Cross(lookDirection).Normalize();
+            var rotatedLookDirection = RotateAroundAxis(lookDirection, cp, angleInDegree);
 
             // Avoid glitch at render (scene disapear) : don't rotate if new LookDirection is too close to UpDirection
             var glitch1 =
@@ -68,11 +53,20 @@ namespace KittyEngine.Core.Physics
                 return body.LookDirection;
             }
 
-            return ToGameVector(rotatedLookDirection);
+            return rotatedLookDirection;
         }
 
-        private static Vector3D ToMediaVector(GameVector3 vector) => new(vector.X, vector.Y, vector.Z);
+        private static GameVector3 RotateAroundAxis(GameVector3 vector, GameVector3 axis, double angleInDegree)
+        {
+            var normalizedAxis = axis.Normalize();
+            var radians = angleInDegree * Math.PI / 180d;
+            var cos = Math.Cos(radians);
+            var sin = Math.Sin(radians);
 
-        private static GameVector3 ToGameVector(Vector3D vector) => new(vector.X, vector.Y, vector.Z);
+            // Rodrigues' rotation formula
+            return vector * cos
+                + normalizedAxis.Cross(vector) * sin
+                + normalizedAxis * (normalizedAxis.Dot(vector) * (1 - cos));
+        }
     }
 }

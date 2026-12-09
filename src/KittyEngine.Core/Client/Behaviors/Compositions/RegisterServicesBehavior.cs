@@ -1,8 +1,6 @@
 ﻿using KittyEngine.Core.Client.Input;
 using KittyEngine.Core.Client.Outputs;
 using KittyEngine.Core.GameEngine.Graphics.Assets;
-using KittyEngine.Core.Graphics.Models.Builders;
-using KittyEngine.Core.Graphics.Renderer;
 using KittyEngine.Core.Graphics;
 using KittyEngine.Core.Physics;
 using KittyEngine.Core.Physics.Collisions;
@@ -85,21 +83,19 @@ namespace KittyEngine.Core.Client.Behaviors.Compositions
 
         private void OnWPFStartup(IServiceContainer container)
         {
-            // WPF Inputs
-            container.Register<IInputHandler, WPFInputHanlder>(ServiceBehavior.Scoped);
+            RegisterWpfRenderingAdapter(container);
+        }
 
-            // WPF Renderer
-            container.Register<IImageAssetProvider, ImageAssetProvider>(ServiceBehavior.Scoped);
-            container.Register<ILayeredModel3DFactory, LayeredModel3DFactory>(ServiceBehavior.Scoped);
-            container.Register<IGameWorldBuilder, GameWorldBuilder>(ServiceBehavior.Scoped);
-            container.Register<IGameWorldRenderer, GameWorldRenderer>(ServiceBehavior.Scoped);
+        private static void RegisterWpfRenderingAdapter(IServiceContainer container)
+        {
+            var registrarType = Type.GetType("KittyEngine.Rendering.Wpf.WpfRenderingRegistrar, KittyEngine.Rendering.Wpf");
+            var registerMethod = registrarType?.GetMethod("Register", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
+            if (registerMethod == null)
+            {
+                throw new InvalidOperationException("WPF rendering adapter is not available. Ensure KittyEngine.Rendering.Wpf is referenced by the host application.");
+            }
 
-            // WPF Output
-            container.Register<IOutputFactory, OutputFactory>(ServiceBehavior.Scoped);
-            container.Register<IRenderer, WPFRenderer>(ServiceBehavior.Scoped);
-
-            // WPF Host
-            container.Register<IGameHost, GameHost>(ServiceBehavior.Scoped);
+            registerMethod.Invoke(null, new object[] { container });
         }
     }
 }

@@ -1,6 +1,6 @@
 ﻿using KittyEngine.Core.Client.Behaviors;
 using KittyEngine.Core.Client.Input.ConsoleKeyboard;
-using KittyEngine.Core.Client.Input.WPFKeyboard;
+using KittyEngine.Core.Client.Input.Models;
 using KittyEngine.Core.Server;
 using KittyEngine.Core.State;
 
@@ -10,13 +10,13 @@ namespace KittyEngine.Core.Client.Input
     {
         private IClientBehaviorContainer _behaviorContainer;
         private ConsoleKeyboardListener _keyboardListener;
-        private ConsoleKeyToWindowsKeyConverter _converter;
+        private ConsoleKeyToGameKeyConverter _converter;
 
         public ConsoleInputHanlder(IClientBehaviorContainer behaviorContainer)
         {
             _behaviorContainer = behaviorContainer;
             _keyboardListener = new ConsoleKeyboardListener();
-            _converter = new ConsoleKeyToWindowsKeyConverter();
+            _converter = new ConsoleKeyToGameKeyConverter();
         }
 
         public bool IsEnabled => _keyboardListener.IsEnabled;
@@ -74,8 +74,8 @@ namespace KittyEngine.Core.Client.Input
             {
                 Type = type,
                 IsNewKeyDown = consoleInput.IsNewKeyDown,
-                KeyDown = _converter.Convert(consoleInput.KeyDown) ?? System.Windows.Input.Key.None,
-                KeyUp = _converter.Convert(consoleInput.KeyUp) ?? System.Windows.Input.Key.None,
+                KeyDown = _converter.Convert(consoleInput.KeyDown) ?? GameKey.None,
+                KeyUp = _converter.Convert(consoleInput.KeyUp) ?? GameKey.None,
                 PressedKeys = _converter.Convert(consoleInput.PressedKeys).ToArray()
             };
         }

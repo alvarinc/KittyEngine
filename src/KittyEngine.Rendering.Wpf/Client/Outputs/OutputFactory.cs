@@ -6,13 +6,6 @@ namespace KittyEngine.Core.Client.Outputs
 {
     public class OutputFactory : IOutputFactory
     {
-        private Func<Viewport3D> _viewportBuilder = () => new Viewport3D
-        { 
-            ClipToBounds = true, 
-            Focusable = true, 
-            Cursor = Cursors.None,
-        };
-
         private Dictionary<OutputTypes, Func<UserControl>> _outputBuilders;
 
         private ClientState _clientState;
@@ -31,17 +24,17 @@ namespace KittyEngine.Core.Client.Outputs
             };
         }
 
-        public Viewport3D CreateViewport3D()
+        public object CreateRenderSurface()
         {
-            return _viewportBuilder();
+            return new Viewport3D
+            {
+                ClipToBounds = true,
+                Focusable = true,
+                Cursor = Cursors.None,
+            };
         }
 
-        public void RegisterViewport(Func<Viewport3D> builder)
-        {
-            _viewportBuilder = builder;
-        }
-
-        public UserControl CreateOutput(OutputTypes type)
+        public object CreateOutput(OutputTypes type)
         {
             if (_outputBuilders.ContainsKey(type))
             {

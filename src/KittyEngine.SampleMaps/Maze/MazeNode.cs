@@ -1,5 +1,4 @@
-﻿using KittyEngine.Core.Graphics.Models.Builders;
-using KittyEngine.Core.Graphics.Models.Definitions;
+﻿using KittyEngine.Core.Graphics.Models.Definitions;
 using System.Windows.Media;
 
 namespace KittyEngine.SampleMaps.Maze

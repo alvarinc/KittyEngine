@@ -1,6 +1,5 @@
-using KittyEngine.Core.Graphics;
-using KittyEngine.Core.Graphics.Models.Builders;
 using KittyEngine.Core.Graphics.Models.Definitions;
+using KittyEngine.Core.Physics.Collisions;
 using KittyEngine.Core.Physics.Collisions.BVH;
 using KittyEngine.Core.State;
 using Xunit;
@@ -16,7 +15,7 @@ public sealed class MapCollisionBuilderTests
         {
             Map = new MapDefinition { Volumes = new List<VolumeDefinition>() }
         };
-        var builder = new MapCollisionBuilder(new ThrowingModelFactory());
+        var builder = new MapCollisionBuilder(new ThrowingCollisionGeometryFactory());
 
         var result = builder.TryBuild(state);
 
@@ -24,9 +23,31 @@ public sealed class MapCollisionBuilderTests
         Assert.Null(state.MapBvhTree);
     }
 
-    private sealed class ThrowingModelFactory : ILayeredModel3DFactory
+    [Fact]
+    public void CoreCollisionGeometryFactory_AppliesVolumeRotationToTriangles()
     {
-        public LayeredModel3D Build(ModelBaseDefinition definition, bool addTextures = true, System.Windows.Media.Media3D.Transform3D transform = null) =>
+        var factory = new CoreCollisionGeometryFactory();
+        var geometry = factory.Create(new VolumeDefinition
+        {
+            Position = new KittyEngine.Game.Math.GamePoint3(0, 0, 0),
+            RotationAxisY = 45,
+            Metadata = new VolumeMetadata
+            {
+                XSize = 10,
+                YSize = 4,
+                ZSize = 10
+            }
+        });
+
+        Assert.NotEmpty(geometry.Triangles);
+        Assert.Contains(
+            geometry.Triangles,
+            t => Math.Abs(t.FaceNormal.X) > 0.1 && Math.Abs(t.FaceNormal.Z) > 0.1);
+    }
+
+    private sealed class ThrowingCollisionGeometryFactory : ICollisionGeometryFactory
+    {
+        public CollisionGeometry Create(ModelBaseDefinition definition, bool addTextures = false) =>
             throw new InvalidOperationException("No model should be built for an empty map.");
     }
 }

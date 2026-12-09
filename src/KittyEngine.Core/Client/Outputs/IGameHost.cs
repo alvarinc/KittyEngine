@@ -1,15 +1,12 @@
-﻿using System.Windows.Controls;
-using System.Windows.Threading;
-
-namespace KittyEngine.Core.Client.Outputs
+﻿namespace KittyEngine.Core.Client.Outputs
 {
     public interface IGameHost : ISynchronizableOutput
     {
-        Dispatcher Dispatcher { get; }
+        object RenderSurface { get; }
 
-        Viewport3D Viewport3D { get; }
+        object HostControl { get; }
 
-        UserControl HostControl { get; }
+        void InvokeOnUiThread(Action callback);
 
         void SetRenderCallback(Action callback);
     }

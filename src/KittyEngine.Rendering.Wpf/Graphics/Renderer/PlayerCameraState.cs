@@ -1,6 +1,6 @@
 ﻿using System.Windows.Media.Media3D;
 
-namespace KittyEngine.Core.Graphics.Renderer
+namespace KittyEngine.Rendering.Wpf.Graphics.Renderer
 {
     public class PlayerCameraState
     {

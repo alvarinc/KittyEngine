@@ -1,5 +1,5 @@
 ﻿using KittyEngine.Core.Graphics;
-using KittyEngine.Core.Graphics.Models.Builders;
+using KittyEngine.Core.Graphics.Models.Definitions;
 using System.Drawing;
 using System.Windows;
 using System.Windows.Media;
@@ -110,15 +110,15 @@ namespace KittyEngine.Core.GameEngine.Graphics.Assets
 
         public MaterialGroup CreateMaterial(string filename)
         {
-            return CreateMaterial(filename, TileMode.Tile, Stretch.UniformToFill, 1);
+            return CreateMaterial(filename, TextureTileMode.Tile, TextureStretchMode.UniformToFill, 1);
         }
 
-        public MaterialGroup CreateMaterial(string filename, TileMode tileMode = TileMode.Tile, Stretch stretch = Stretch.UniformToFill)
+        public MaterialGroup CreateMaterial(string filename, TextureTileMode tileMode = TextureTileMode.Tile, TextureStretchMode stretch = TextureStretchMode.UniformToFill)
         {
             return CreateMaterial(filename, tileMode, stretch, 1);
         }
 
-        public MaterialGroup CreateMaterial(string filename, TileMode tileMode = TileMode.Tile, Stretch stretch = Stretch.UniformToFill, double ratioX = 1, double ratioY = 1)
+        public MaterialGroup CreateMaterial(string filename, TextureTileMode tileMode = TextureTileMode.Tile, TextureStretchMode stretch = TextureStretchMode.UniformToFill, double ratioX = 1, double ratioY = 1)
         {
             var materiaGroup = new MaterialGroup();
 
@@ -130,8 +130,8 @@ namespace KittyEngine.Core.GameEngine.Graphics.Assets
             }
 
             var brush = new ImageBrush(imageSource);
-            brush.TileMode = tileMode;
-            brush.Stretch = stretch;
+            brush.TileMode = ToWpfTileMode(tileMode);
+            brush.Stretch = ToWpfStretchMode(stretch);
             brush.Viewport = new Rect(new System.Windows.Point(0, 0), new System.Windows.Point(ratioX, ratioY));
             brush.ViewboxUnits = BrushMappingMode.RelativeToBoundingBox;
             materiaGroup.Children.Add(new DiffuseMaterial(brush));
@@ -166,6 +166,31 @@ namespace KittyEngine.Core.GameEngine.Graphics.Assets
             }
 
             return bitmap.ToBitmapImage();
+        }
+
+        private static TileMode ToWpfTileMode(TextureTileMode mode)
+        {
+            return mode switch
+            {
+                TextureTileMode.None => TileMode.None,
+                TextureTileMode.Tile => TileMode.Tile,
+                TextureTileMode.FlipX => TileMode.FlipX,
+                TextureTileMode.FlipY => TileMode.FlipY,
+                TextureTileMode.FlipXY => TileMode.FlipXY,
+                _ => TileMode.Tile,
+            };
+        }
+
+        private static Stretch ToWpfStretchMode(TextureStretchMode mode)
+        {
+            return mode switch
+            {
+                TextureStretchMode.None => Stretch.None,
+                TextureStretchMode.Fill => Stretch.Fill,
+                TextureStretchMode.Uniform => Stretch.Uniform,
+                TextureStretchMode.UniformToFill => Stretch.UniformToFill,
+                _ => Stretch.UniformToFill,
+            };
         }
     }
 }

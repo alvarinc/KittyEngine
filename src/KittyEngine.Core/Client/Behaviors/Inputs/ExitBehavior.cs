@@ -1,4 +1,4 @@
-﻿using KittyEngine.Core.Client.Input.WPFKeyboard;
+﻿using KittyEngine.Core.Client.Input.Models;
 using KittyEngine.Core.Server;
 using KittyEngine.Core.State;
 
@@ -15,7 +15,7 @@ namespace KittyEngine.Core.Client.Behaviors.Inputs
 
         public override GameCommandInput OnKeyboardEvent(GameState gameState, string playerId, KeyboardInput input)
         {
-            if (input.PressedKeys.Contains(System.Windows.Input.Key.Escape))
+            if (input.PressedKeys.Contains(GameKey.Escape))
             {
                 _clientState.Mode = ClientMode.InGameMenu;
                 //return new GameCommandInput("exit");

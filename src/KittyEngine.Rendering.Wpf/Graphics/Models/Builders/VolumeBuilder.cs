@@ -86,7 +86,7 @@ namespace KittyEngine.Core.Graphics.Models.Builders
             return layeredModel;
         }
 
-        public void ApplyTexture(LayeredModel3D layeredModel, VolumeFace face, string filename, TileMode tileMode = TileMode.Tile, Stretch stretch = Stretch.Uniform, double ratioX = 1, double ratioY = 1)
+        public void ApplyTexture(LayeredModel3D layeredModel, VolumeFace face, string filename, TextureTileMode tileMode = TextureTileMode.Tile, TextureStretchMode stretch = TextureStretchMode.Uniform, double ratioX = 1, double ratioY = 1)
         {
             var metadata = (VolumeMetadata)layeredModel.Metadata[ModelType.Volume.ToString()];
             var textureMetadata = new TextureMetadata { Name = filename, TileMode = tileMode, Stretch = stretch, RatioX = ratioX, RatioY = ratioY };

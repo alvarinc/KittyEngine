@@ -1,6 +1,6 @@
 ﻿
-using KittyEngine.Core.Graphics.Models.Builders;
 using KittyEngine.Core.Graphics.Models.Definitions;
+using KittyEngine.Core.Physics.Collisions;
 using KittyEngine.Core.Physics.Collisions.BVH;
 using Newtonsoft.Json;
 
@@ -24,7 +24,7 @@ namespace KittyEngine.Core.State
         public MapDefinition Map { get; set; }
 
         [JsonIgnore]
-        public BVHTreeNode<LayeredModel3D> MapBvhTree { get; set; }
+        public BVHTreeNode<CollisionGeometry> MapBvhTree { get; set; }
 
         public PlayerState GetPlayer(string guid) 
         {

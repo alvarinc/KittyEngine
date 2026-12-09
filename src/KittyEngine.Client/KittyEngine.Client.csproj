@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\KittyEngine.Core\KittyEngine.Core.csproj" />
+    <ProjectReference Include="..\KittyEngine.Rendering.Wpf\KittyEngine.Rendering.Wpf.csproj" />
   </ItemGroup>
 
 </Project>

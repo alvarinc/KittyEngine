@@ -536,6 +536,12 @@ Move on to Phase 3.1 (`RenderSnapshot`) and then 3.2 (asynchronous publication) 
 - Replaced active network-loop sleep with cancellation-aware waiting to reduce busy waiting while preserving responsive shutdown.
 - Isolated map/snapshot core data from WPF geometry by migrating map/model definition vectors and points to `GamePoint3`/`GameVector3`.
 - Added backward-compatible JSON converters for legacy map assets that store coordinates as strings.
+- Created a dedicated WPF adapter project: `KittyEngine.Rendering.Wpf`.
+- Moved concrete WPF rendering/UI implementations out of `KittyEngine.Core` (host/output screens/menus and WPF renderer classes).
+- Centralized WPF dependency-injection registrations inside the adapter (`WpfRenderingRegistrar`) and loaded them from Core through a boundary indirection.
+- Routed login dialog and WPF host attachment through adapter bridge methods to reduce direct concrete UI coupling in Core startup paths.
+- Finalized contract-level boundary cleanup: Core contracts `IGameHost` and `IOutputFactory` no longer expose WPF types (`Dispatcher`, `Viewport3D`, `UserControl`) and now use neutral abstractions.
+- Updated Core desktop entry signatures (`RunWPFClient`/`StartWPFClient`) to accept a neutral placeholder object; WPF type checks/casts are now localized in the adapter bridge.
 
 ### Phase Closure
 
@@ -557,4 +563,5 @@ Move on to Phase 3.1 (`RenderSnapshot`) and then 3.2 (asynchronous publication) 
 - UI rendering is still driven by `DispatcherTimer` and consumes the latest-wins channel.
 - The tick is now exposed as `SimulationLoop`, with a cancellable `RunSimulation(CancellationToken)` loop.
 - `Client.Run` no longer calls a method named `RenderLoop`; rendering is driven exclusively by the WPF host.
-- WPF remains present in rendering/builders and UI host layers; the current isolation removes WPF geometry from shared map/snapshot core models.
+- Core no longer exposes WPF types in shared host/output contracts and desktop startup signatures; concrete WPF coupling for these boundaries now lives in adapter-local bridge and casts.
+- WPF remains present in non-contract internals (geometry/builders/input utility types and rendering infrastructure), but contract-level and startup-boundary coupling has been reduced to adapter-local casting.

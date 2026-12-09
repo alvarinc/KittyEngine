@@ -14,6 +14,7 @@
   <Project Path="KittyEngine.Contracts/KittyEngine.Contracts.csproj" />
   <Project Path="KittyEngine.Game/KittyEngine.Game.csproj" />
   <Project Path="KittyEngine.Core/KittyEngine.Core.csproj" />
+  <Project Path="KittyEngine.Rendering.Wpf/KittyEngine.Rendering.Wpf.csproj" />
 </Solution>
 
 

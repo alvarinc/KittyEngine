@@ -1,6 +1,5 @@
 ﻿using KittyEngine.Core.GameEngine.Graphics.Assets;
 using KittyEngine.Core.Graphics.Assets.Maps;
-using KittyEngine.Core.Graphics.Models.Builders;
 using KittyEngine.Core.Physics;
 using KittyEngine.Core.Physics.Collisions;
 using KittyEngine.Core.Physics.Collisions.BVH;
@@ -44,8 +43,7 @@ namespace KittyEngine.Core.Server.Behaviors.Compositions
 
             // Game logic
             container.Register<IServerGameLogic, ServerGameLogic>(ServiceBehavior.Scoped);
-            container.Register<IImageAssetProvider, ImageAssetProvider>(ServiceBehavior.Scoped);
-            container.Register<ILayeredModel3DFactory, LayeredModel3DFactory>(ServiceBehavior.Scoped);
+            container.Register<ICollisionGeometryFactory, CoreCollisionGeometryFactory>(ServiceBehavior.Scoped);
             container.Register<ICollisionManager, CollisionManager>(ServiceBehavior.Scoped);
             container.Register<IMovementSimulationService, MovementSimulationService>(ServiceBehavior.Scoped);
             container.Register<IMapCollisionBuilder, MapCollisionBuilder>(ServiceBehavior.Scoped);

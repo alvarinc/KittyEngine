@@ -4,7 +4,7 @@ using KittyEngine.Core.Graphics;
 
 namespace KittyEngine.Core.Graphics.Renderer
 {
-    internal interface IGameWorldRenderer
+    public interface IGameWorldRenderer
     {
         void RegisterOutput(IGameHost host);
         void LoadGameWorld(MapDefinition mapDefinition);

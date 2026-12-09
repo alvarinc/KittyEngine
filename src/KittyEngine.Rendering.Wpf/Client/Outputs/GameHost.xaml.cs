@@ -28,20 +28,20 @@ namespace KittyEngine.Core.Client.Outputs
         private DispatcherTimer _renderTimer;
         private Action _renderCallback;
 
-        public Viewport3D Viewport3D 
+        public object RenderSurface 
         { 
             get 
             { 
                 if (gameViewportHost.Children.Count > 0)
                 {
-                    return gameViewportHost.Children[0] as Viewport3D;
+                    return gameViewportHost.Children[0];
                 }
 
                 return null;
             } 
         }
 
-        public UserControl HostControl => this;
+        public object HostControl => this;
 
         public GameHost(IOutputFactory outputFactory, IInputHandler inputHandler, IRenderer renderer, ClientState clientState)
         {
@@ -49,7 +49,7 @@ namespace KittyEngine.Core.Client.Outputs
 
             _outputFactory = outputFactory;
             gameViewportHost.Children.Clear();
-            gameViewportHost.Children.Add(_outputFactory.CreateViewport3D());
+            gameViewportHost.Children.Add((UIElement)_outputFactory.CreateRenderSurface());
 
             _inputHandler = inputHandler;
             _inputHandler.RegisterEvents(this);
@@ -78,6 +78,11 @@ namespace KittyEngine.Core.Client.Outputs
         public void SetRenderCallback(Action callback)
         {
             _renderCallback = callback ?? throw new ArgumentNullException(nameof(callback));
+        }
+
+        public void InvokeOnUiThread(Action callback)
+        {
+            Dispatcher.Invoke(callback);
         }
 
         private void StartRenderLoop()
@@ -121,7 +126,7 @@ namespace KittyEngine.Core.Client.Outputs
                 case ClientMode.Startup:
                     _hud = null;
                     menuHost.Children.Clear();
-                    menuHost.Children.Add(_outputFactory.CreateOutput(OutputTypes.StartupScreen));
+                    menuHost.Children.Add((UIElement)_outputFactory.CreateOutput(OutputTypes.StartupScreen));
                     menuHost.Visibility = Visibility.Visible;
                     break;
                 //    case GameMode.OutGameMenu:
@@ -167,7 +172,7 @@ namespace KittyEngine.Core.Client.Outputs
                     break;
                 case ClientMode.InGameMenu:
                     menuHost.Children.Clear();
-                    var inGameMenu = _outputFactory.CreateOutput(OutputTypes.InGameMenu);
+                    var inGameMenu = (UIElement)_outputFactory.CreateOutput(OutputTypes.InGameMenu);
                     var imageMenu = inGameMenu as Menus.InGameMenu.IImageMenu;
                     if (imageMenu != null)
                     {
@@ -180,7 +185,7 @@ namespace KittyEngine.Core.Client.Outputs
                 case ClientMode.Exit:
                     _hud = null;
                     menuHost.Children.Clear();
-                    menuHost.Children.Add(_outputFactory.CreateOutput(OutputTypes.ExitScreen));
+                    menuHost.Children.Add((UIElement)_outputFactory.CreateOutput(OutputTypes.ExitScreen));
                     break;
             }
 
@@ -223,15 +228,15 @@ namespace KittyEngine.Core.Client.Outputs
                 var parentWindow = Window.GetWindow(this);
                 if (_clientState.ClientWindow.IsInFullScreenMode)
                 {
-                    parentWindow.WindowStyle = _clientState.ClientWindow.NormalWindowsStyle;
+                    parentWindow.WindowStyle = ToWpfWindowStyle(_clientState.ClientWindow.NormalWindowsStyle);
                     parentWindow.Topmost = _clientState.ClientWindow.NormalTopmost;
-                    parentWindow.WindowState = _clientState.ClientWindow.NormalWindowsState;
+                    parentWindow.WindowState = ToWpfWindowState(_clientState.ClientWindow.NormalWindowsState);
                     _clientState.ClientWindow.IsInFullScreenMode = false;
                 }
                 else
                 {
-                    _clientState.ClientWindow.NormalWindowsStyle = parentWindow.WindowStyle;
-                    _clientState.ClientWindow.NormalWindowsState = parentWindow.WindowState;
+                    _clientState.ClientWindow.NormalWindowsStyle = ToCoreWindowStyle(parentWindow.WindowStyle);
+                    _clientState.ClientWindow.NormalWindowsState = ToCoreWindowState(parentWindow.WindowState);
                     _clientState.ClientWindow.NormalTopmost = parentWindow.Topmost;
                     parentWindow.WindowStyle = WindowStyle.None;
                     parentWindow.Topmost = true;
@@ -271,5 +276,43 @@ namespace KittyEngine.Core.Client.Outputs
             //    control.Height = ActualHeight / 2 - 10;
             //}
         }
+
+        private static WindowStyleState ToCoreWindowStyle(WindowStyle style) =>
+            style switch
+            {
+                WindowStyle.None => WindowStyleState.None,
+                WindowStyle.SingleBorderWindow => WindowStyleState.SingleBorderWindow,
+                WindowStyle.ThreeDBorderWindow => WindowStyleState.ThreeDBorderWindow,
+                WindowStyle.ToolWindow => WindowStyleState.ToolWindow,
+                _ => WindowStyleState.SingleBorderWindow
+            };
+
+        private static WindowStyle ToWpfWindowStyle(WindowStyleState style) =>
+            style switch
+            {
+                WindowStyleState.None => WindowStyle.None,
+                WindowStyleState.SingleBorderWindow => WindowStyle.SingleBorderWindow,
+                WindowStyleState.ThreeDBorderWindow => WindowStyle.ThreeDBorderWindow,
+                WindowStyleState.ToolWindow => WindowStyle.ToolWindow,
+                _ => WindowStyle.SingleBorderWindow
+            };
+
+        private static WindowDisplayState ToCoreWindowState(WindowState state) =>
+            state switch
+            {
+                WindowState.Normal => WindowDisplayState.Normal,
+                WindowState.Minimized => WindowDisplayState.Minimized,
+                WindowState.Maximized => WindowDisplayState.Maximized,
+                _ => WindowDisplayState.Normal
+            };
+
+        private static WindowState ToWpfWindowState(WindowDisplayState state) =>
+            state switch
+            {
+                WindowDisplayState.Normal => WindowState.Normal,
+                WindowDisplayState.Minimized => WindowState.Minimized,
+                WindowDisplayState.Maximized => WindowState.Maximized,
+                _ => WindowState.Normal
+            };
     }
 }

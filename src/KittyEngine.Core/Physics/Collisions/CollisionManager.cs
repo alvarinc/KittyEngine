@@ -1,8 +1,6 @@
 ﻿using KittyEngine.Core.Physics.Collisions.SAT;
-using KittyEngine.Core.Graphics;
-using System.Windows.Media.Media3D;
-using KittyEngine.Core.Graphics.Models.Builders;
 using KittyEngine.Core.Services.Logging;
+using KittyEngine.Game.Geometry;
 using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Physics.Collisions
@@ -31,16 +29,13 @@ namespace KittyEngine.Core.Physics.Collisions
 
             // Near Phase : Separate Axis Theorem
             var manager = new SATCollisionManager();
-            var movedBodyTriangles = Triangle3DHelper.CreateTriangles(movedBodyRect3D);
-
-            var moveDirection = ToMediaVector(parameters.MoveDirection);
-            moveDirection.Normalize();
+            var movedBodyTriangles = CreateTriangles(movedBodyRect3D);
 
             var objectCounter = 0;
             foreach (var obj in collidedObjects)
             {
                 objectCounter++;
-                var collidedObjectTriangles = CreateTrianglesAndTransform(obj.Model3D);
+                var collidedObjectTriangles = obj.Model3D.Triangles.ToList();
                 var collisionResults = manager.DetectCollisionsWithInfos(movedBodyTriangles, collidedObjectTriangles);
 
                 if (collisionResults.HasIntersect)
@@ -48,7 +43,7 @@ namespace KittyEngine.Core.Physics.Collisions
                     result.Collisions.Add(new CollisionDetail
                     {
                         CollidedTriangles = collisionResults.Intersections,
-                        CollidedObject = obj.Model3D
+                        CollidedObject = obj.Model3D.Source
                     });
                 }
             }
@@ -61,12 +56,10 @@ namespace KittyEngine.Core.Physics.Collisions
             var collidedTriangles = collisionResult.Collisions.SelectMany(x => x.CollidedTriangles).ToList();
             var movedBodyRect3D = parameters.RigidBody.GetBounds(parameters.RigidBody.Position + parameters.MoveDirection);
 
-            var mediaBounds = ToMediaBounds(movedBodyRect3D);
-            var intersectionPoints = Intersections.GetIntersectionPoints(mediaBounds, collidedTriangles);
-            var insideVertices = Intersections.GetVerticesInsideRect3D(mediaBounds, collidedTriangles);
+            var intersectionPoints = GameIntersections.GetIntersectionPoints(movedBodyRect3D, collidedTriangles);
+            var insideVertices = GameIntersections.GetVerticesInside(movedBodyRect3D, collidedTriangles);
             var points = intersectionPoints.Union(insideVertices)
                 .Distinct()
-                .Select(point => new GamePoint3(point.X, point.Y, point.Z))
                 .ToList();
 
             return points;
@@ -116,7 +109,7 @@ namespace KittyEngine.Core.Physics.Collisions
             var alternateSlidingDirection2 = parameters.MoveDirection;
             foreach (var triangle in slidableTriangles)
             {
-                var normal = new GameVector3(triangle.FaceNormal.X, triangle.FaceNormal.Y, triangle.FaceNormal.Z);
+                var normal = triangle.FaceNormal;
                 alternateSlidingDirection1 = alternateSlidingDirection1 - alternateSlidingDirection1.Dot(normal) * normal;
 
                 if (alternateSlidingDirection2 == parameters.MoveDirection)
@@ -159,29 +152,39 @@ namespace KittyEngine.Core.Physics.Collisions
             return result;
         }
 
-        private bool IsSlidableTriangle(Triangle3D triangle, GameVector3 moveDirection)
+        private bool IsSlidableTriangle(GameTriangle3 triangle, GameVector3 moveDirection)
         {
-            var normal = new GameVector3(triangle.FaceNormal.X, triangle.FaceNormal.Y, triangle.FaceNormal.Z);
-            var collisionAngle = Math.Round(GameVector3.AngleBetween(normal, moveDirection));
+            var collisionAngle = Math.Round(GameVector3.AngleBetween(triangle.FaceNormal, moveDirection));
             return collisionAngle < 90;
         }
 
-        private static Vector3D ToMediaVector(GameVector3 vector) =>
-            new(vector.X, vector.Y, vector.Z);
-
-        private static Rect3D ToMediaBounds(GameBounds3 bounds) =>
-            new(bounds.X, bounds.Y, bounds.Z, bounds.Width, bounds.Height, bounds.Depth);
-
-        private List<Triangle3D> CreateTrianglesAndTransform(LayeredModel3D model)
+        private static List<GameTriangle3> CreateTriangles(GameBounds3 rect)
         {
-            var objectTriangles = Triangle3DHelper.CreateTriangles(model.Children);
-            foreach (var triangle in objectTriangles)
-            {
-                model.Transform(triangle.Positions);
-                triangle.ComputeNormalAndEdges();
-            }
+            var p0 = new GamePoint3(rect.X, rect.Y, rect.Z);
+            var p1 = new GamePoint3(rect.X + rect.Width, rect.Y, rect.Z);
+            var p2 = new GamePoint3(rect.X + rect.Width, rect.Y, rect.Z + rect.Depth);
+            var p3 = new GamePoint3(rect.X, rect.Y, rect.Z + rect.Depth);
+            var p4 = new GamePoint3(rect.X, rect.Y + rect.Height, rect.Z);
+            var p5 = new GamePoint3(rect.X + rect.Width, rect.Y + rect.Height, rect.Z);
+            var p6 = new GamePoint3(rect.X + rect.Width, rect.Y + rect.Height, rect.Z + rect.Depth);
+            var p7 = new GamePoint3(rect.X, rect.Y + rect.Height, rect.Z + rect.Depth);
 
-            return objectTriangles;
+            return
+            [
+                new GameTriangle3(p3, p2, p6),
+                new GameTriangle3(p3, p6, p7),
+                new GameTriangle3(p2, p1, p5),
+                new GameTriangle3(p2, p5, p6),
+                new GameTriangle3(p1, p0, p4),
+                new GameTriangle3(p1, p4, p5),
+                new GameTriangle3(p0, p3, p7),
+                new GameTriangle3(p0, p7, p4),
+                new GameTriangle3(p7, p6, p5),
+                new GameTriangle3(p7, p5, p4),
+                new GameTriangle3(p2, p3, p0),
+                new GameTriangle3(p2, p0, p1)
+            ];
         }
+
     }
 }

@@ -1,5 +1,4 @@
-﻿using KittyEngine.Core.Client.Input.WPFKeyboard;
-using KittyEngine.Core.Client.Input.WPFMouse;
+﻿using KittyEngine.Core.Client.Input.Models;
 using KittyEngine.Core.Server;
 using KittyEngine.Core.State;
 

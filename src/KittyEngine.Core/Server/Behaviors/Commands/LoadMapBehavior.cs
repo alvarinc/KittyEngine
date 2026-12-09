@@ -1,8 +1,6 @@
 ﻿using KittyEngine.Core.Graphics.Assets.Maps;
-using KittyEngine.Core.Graphics.Models.Builders;
 using KittyEngine.Core.Physics.Collisions.BVH;
 using KittyEngine.Core.Services.Logging;
-using System.Windows.Media.Media3D;
 
 namespace KittyEngine.Core.Server.Behaviors.Commands
 {

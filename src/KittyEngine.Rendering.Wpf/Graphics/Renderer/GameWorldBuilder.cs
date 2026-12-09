@@ -1,7 +1,8 @@
-﻿using KittyEngine.Core.Graphics.Models.Definitions;
-using KittyEngine.Core.Graphics.Models.Builders;
+﻿using KittyEngine.Core.Graphics.Models.Builders;
+using KittyEngine.Core.Graphics.Models.Definitions;
+using KittyEngine.Core.Graphics.Renderer;
 
-namespace KittyEngine.Core.Graphics.Renderer
+namespace KittyEngine.Rendering.Wpf.Graphics.Renderer
 {
     public class GameWorldBuilder : IGameWorldBuilder
     {
@@ -12,9 +13,9 @@ namespace KittyEngine.Core.Graphics.Renderer
             _layeredModel3DFactory = layeredModel3DFactory;
         }
 
-        public List<LayeredModel3D> Create(MapDefinition mapDefinition)
+        public List<object> Create(MapDefinition mapDefinition)
         {
-            var level = new List<LayeredModel3D>();
+            var level = new List<object>();
 
             var definitions = new List<ModelBaseDefinition>();
             definitions.AddRange(mapDefinition.Lights);

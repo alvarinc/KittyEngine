@@ -1,14 +1,9 @@
-﻿using System;
-using System.Windows.Controls;
-
-namespace KittyEngine.Core.Client.Outputs
+﻿namespace KittyEngine.Core.Client.Outputs
 {
     public interface IOutputFactory
     {
-        Viewport3D CreateViewport3D();
+        object CreateRenderSurface();
 
-        void RegisterViewport(Func<Viewport3D> builder);
-
-        UserControl CreateOutput(OutputTypes type);
+        object CreateOutput(OutputTypes type);
     }
 }

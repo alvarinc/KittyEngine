@@ -1,11 +1,9 @@
-﻿using KittyEngine.Core.Graphics.Models.Builders;
-
-namespace KittyEngine.Core.State
+﻿namespace KittyEngine.Core.State
 {
     public class GraphicState
     {
-        public List<LayeredModel3D> Map { get; set; } = new();
+        public List<object> Map { get; set; } = new();
 
-        public Dictionary<int, LayeredModel3D> Players { get; set; } = new();
+        public Dictionary<int, object> Players { get; set; } = new();
     }
 }

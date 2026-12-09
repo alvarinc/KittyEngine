@@ -1,24 +1,28 @@
-﻿using KittyEngine.Core.Graphics;
-using System.Windows.Media.Media3D;
+﻿using KittyEngine.Game.Geometry;
+using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Physics.Collisions.SAT
 {
     public class SATNearestPointManager
     {
-        public SATNearestPointResult CalculateNearestDistance(List<Triangle3D> a, List<Triangle3D> b, Vector3D axis)
+        public SATNearestPointResult CalculateNearestDistance(List<GameTriangle3> a, List<GameTriangle3> b, GameVector3 axis)
         {
             var result = new SATNearestPointResult();
 
             // Ensure the axis is normalized
-            axis.Normalize();
+            axis = axis.Normalize();
 
             // Get all vertices of A and B
-            var verticesA = a.SelectMany(triangle => triangle.PositionsAsVectors).ToArray();
-            var verticesB = b.SelectMany(triangle => triangle.PositionsAsVectors).ToArray();
+            var verticesA = a.SelectMany(triangle => triangle.Positions)
+                .Select(point => new GameVector3(point.X, point.Y, point.Z))
+                .ToArray();
+            var verticesB = b.SelectMany(triangle => triangle.Positions)
+                .Select(point => new GameVector3(point.X, point.Y, point.Z))
+                .ToArray();
 
             // Project vertices onto the axis
-            var projectionsA = verticesA.Select(vertex => Vector3D.DotProduct(vertex, axis)).ToArray();
-            var projectionsB = verticesB.Select(vertex => Vector3D.DotProduct(vertex, axis)).ToArray();
+            var projectionsA = verticesA.Select(vertex => vertex.Dot(axis)).ToArray();
+            var projectionsB = verticesB.Select(vertex => vertex.Dot(axis)).ToArray();
 
             // Find min and max projections for both sets
             var aMin = projectionsA.Min();

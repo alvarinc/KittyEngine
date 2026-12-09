@@ -1,11 +1,10 @@
-﻿
-using System.Windows.Media.Media3D;
+﻿using KittyEngine.Game.Math;
 
 namespace KittyEngine.Core.Physics.Collisions.SAT
 {
     public class SATNearestPointResult
     {
         public double NearestDistance { get; set; } = double.PositiveInfinity;
-        public Vector3D NearestMove { get; set; }
+        public GameVector3 NearestMove { get; set; } = GameVector3.Zero;
     }
 }

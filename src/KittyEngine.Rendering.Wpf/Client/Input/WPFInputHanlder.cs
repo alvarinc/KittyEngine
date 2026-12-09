@@ -1,9 +1,11 @@
 ﻿using KittyEngine.Core.Client.Behaviors;
+using KittyEngine.Core.Client.Input.Models;
 using KittyEngine.Core.Client.Input.WPFKeyboard;
 using KittyEngine.Core.Client.Input.WPFMouse;
 using KittyEngine.Core.Client.Outputs;
 using KittyEngine.Core.Server;
 using KittyEngine.Core.State;
+using System.Windows.Controls;
 
 namespace KittyEngine.Core.Client.Input
 {
@@ -50,8 +52,8 @@ namespace KittyEngine.Core.Client.Input
                 throw new ArgumentException("gameHost must be of type IGameHost");
             }
 
-            _keyboardListener.RegisterKeyboardEvents(() => gameHostInterface.HostControl);
-            _mouseListener.RegisterMouseEvents(() => gameHostInterface.HostControl, () => gameHostInterface.Viewport3D);
+            _keyboardListener.RegisterKeyboardEvents(() => (UserControl)gameHostInterface.HostControl);
+            _mouseListener.RegisterMouseEvents(() => (UserControl)gameHostInterface.HostControl, () => (Viewport3D)gameHostInterface.RenderSurface);
         }
 
         public List<GameCommandInput> HandleEvents(GameState gameState, string playerId)

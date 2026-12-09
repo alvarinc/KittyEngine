@@ -1,14 +1,14 @@
-﻿using System.Windows.Input;
+﻿using KittyEngine.Core.Client.Input.Models;
 
 namespace KittyEngine.Core.Client.Input.WPFKeyboard
 {
     public class KeyboadPressedKeyMap
     {
-        protected HashSet<Key> _keyboardPressedKeys = new HashSet<Key>();
+        protected HashSet<GameKey> _keyboardPressedKeys = new HashSet<GameKey>();
 
-        public Key[] GetPressedKeys() => _keyboardPressedKeys.ToArray();
+        public GameKey[] GetPressedKeys() => _keyboardPressedKeys.ToArray();
 
-        public void RegisterKeyboardPressedKey(Key key)
+        public void RegisterKeyboardPressedKey(GameKey key)
         {
             if (!_keyboardPressedKeys.Contains(key))
             {
@@ -16,7 +16,7 @@ namespace KittyEngine.Core.Client.Input.WPFKeyboard
             }
         }
 
-        public void RemoveKeyboardPressedKey(Key key)
+        public void RemoveKeyboardPressedKey(GameKey key)
         {
             if (_keyboardPressedKeys.Contains(key))
             {

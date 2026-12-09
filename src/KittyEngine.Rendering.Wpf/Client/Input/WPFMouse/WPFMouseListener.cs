@@ -1,11 +1,12 @@
 ﻿using System.Windows.Controls;
 using System.Windows.Input;
+using CoreMouseInput = KittyEngine.Core.Client.Input.Models.MouseInput;
 
 namespace KittyEngine.Core.Client.Input.WPFMouse
 {
     public class WPFMouseListener
     {
-        private List<MouseInput> _inputs = new List<MouseInput>();
+        private List<CoreMouseInput> _inputs = new List<CoreMouseInput>();
         private object padlock = new object();
 
         private MouseInputFactory _mouseInputFactory = new MouseInputFactory();
@@ -43,14 +44,14 @@ namespace KittyEngine.Core.Client.Input.WPFMouse
             _hostControlAccessor().MouseWheel += UserControl_MouseWheel;
         }
 
-        public void HandleEvents(Action<MouseInput> handler)
+        public void HandleEvents(Action<CoreMouseInput> handler)
         {
             if (!IsEnabled)
             {
                 return;
             }
 
-            var inputs = new List<MouseInput>();
+            var inputs = new List<CoreMouseInput>();
             lock (padlock)
             {
                 inputs.AddRange(_inputs.ToArray());

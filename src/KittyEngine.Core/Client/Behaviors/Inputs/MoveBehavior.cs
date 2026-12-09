@@ -1,9 +1,8 @@
-﻿using KittyEngine.Core.Client.Input.WPFKeyboard;
+﻿using KittyEngine.Core.Client.Input.Models;
 using KittyEngine.Core.Physics;
 using KittyEngine.Core.Server;
 using KittyEngine.Core.State;
 using KittyEngine.Game.Math;
-using System.Windows.Input;
 
 namespace KittyEngine.Core.Client.Behaviors.Inputs
 {
@@ -28,10 +27,10 @@ namespace KittyEngine.Core.Client.Behaviors.Inputs
             }
 
             var pressedKeys = input.PressedKeys.AsEnumerable();
-            var moveForward = pressedKeys.Contains(Key.Z);
-            var moveBackward = pressedKeys.Contains(Key.S);
-            var moveLeft = pressedKeys.Contains(Key.Q);
-            var moveRight = pressedKeys.Contains(Key.D);
+            var moveForward = pressedKeys.Contains(GameKey.Z);
+            var moveBackward = pressedKeys.Contains(GameKey.S);
+            var moveLeft = pressedKeys.Contains(GameKey.Q);
+            var moveRight = pressedKeys.Contains(GameKey.D);
 
             //var moveAscend = pressedKeys.Contains(Key.Space);
             //var moveDescend = pressedKeys.Contains(Key.LeftShift);
