@@ -10,12 +10,15 @@
   <ItemGroup>
     <Compile Remove="Client\Input\ConsoleKeyboard\**" />
     <Compile Remove="Client\Input\Models\**" />
+    <Compile Remove="Server\Model\**" />
     <Compile Remove="State\**" />
     <EmbeddedResource Remove="Client\Input\ConsoleKeyboard\**" />
     <EmbeddedResource Remove="Client\Input\Models\**" />
+    <EmbeddedResource Remove="Server\Model\**" />
     <EmbeddedResource Remove="State\**" />
     <None Remove="Client\Input\ConsoleKeyboard\**" />
     <None Remove="Client\Input\Models\**" />
+    <None Remove="Server\Model\**" />
     <None Remove="State\**" />
   </ItemGroup>
 
@@ -42,10 +45,6 @@
     <PackageReference Include="Serilog" Version="$(SerilogVersion)" />
     <PackageReference Include="Serilog.Sinks.File" Version="$(SerilogSinksFileVersion)" />
     <PackageReference Include="System.Drawing.Common" Version="$(SystemDrawingCommonVersion)" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Server\Model\" />
   </ItemGroup>
 
 </Project>
