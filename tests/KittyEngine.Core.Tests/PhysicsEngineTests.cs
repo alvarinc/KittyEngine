@@ -1,5 +1,5 @@
-using KittyEngine.Core.Physics;
-using KittyEngine.Core.Physics.Collisions;
+using KittyEngine.Application.Physics;
+using KittyEngine.Application.Physics.Collisions;
 using KittyEngine.Domain.State;
 using KittyEngine.Domain.Math;
 using Xunit;
@@ -23,7 +23,7 @@ public class PhysicsEngineTests
 
         engine.UpdatePhysics(
             state.Players.Values,
-            new KittyEngine.Core.Physics.Collisions.BVH.MapCollisionIndexAdapter(state.MapBvhTree),
+            new KittyEngine.Application.Physics.Collisions.BVH.MapCollisionIndexAdapter(state.MapBvhTree),
             0);
 
         Assert.Equal(PhysicsConstants.JumpSpeed, player.VerticalVelocity);
@@ -45,7 +45,7 @@ public class PhysicsEngineTests
 
         engine.UpdatePhysics(
             state.Players.Values,
-            new KittyEngine.Core.Physics.Collisions.BVH.MapCollisionIndexAdapter(state.MapBvhTree),
+            new KittyEngine.Application.Physics.Collisions.BVH.MapCollisionIndexAdapter(state.MapBvhTree),
             10_000);
 
         Assert.Equal(PhysicsConstants.MaxFallSpeed, player.VerticalVelocity);
@@ -66,7 +66,7 @@ public class PhysicsEngineTests
 
         engine.UpdatePhysics(
             state.Players.Values,
-            new KittyEngine.Core.Physics.Collisions.BVH.MapCollisionIndexAdapter(state.MapBvhTree),
+            new KittyEngine.Application.Physics.Collisions.BVH.MapCollisionIndexAdapter(state.MapBvhTree),
             100);
 
         Assert.Equal(PhysicsConstants.Gravity * 0.1, player.VerticalVelocity, 6);
@@ -88,7 +88,7 @@ public class PhysicsEngineTests
 
         engine.UpdatePhysics(
             state.Players.Values,
-            new KittyEngine.Core.Physics.Collisions.BVH.MapCollisionIndexAdapter(state.MapBvhTree),
+            new KittyEngine.Application.Physics.Collisions.BVH.MapCollisionIndexAdapter(state.MapBvhTree),
             -100);
 
         Assert.Equal(0, player.VerticalVelocity);

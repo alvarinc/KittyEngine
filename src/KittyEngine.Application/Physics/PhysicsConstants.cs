@@ -1,6 +1,6 @@
 using KittyEngine.Domain.Physics;
 
-namespace KittyEngine.Core.Physics;
+namespace KittyEngine.Application.Physics;
 
 public static class PhysicsConstants
 {

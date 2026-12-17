@@ -3,7 +3,7 @@ using KittyEngine.Core.Client;
 using KittyEngine.Core.Client.Behaviors;
 using KittyEngine.Core.Client.Behaviors.Commands;
 using KittyEngine.Application.Server;
-using KittyEngine.Core.Physics.Collisions.BVH;
+using KittyEngine.Application.Physics.Collisions.BVH;
 using KittyEngine.Core.Services.Logging;
 using Player = KittyEngine.Domain.State.Player;
 using DomainGameState = KittyEngine.Domain.State.GameState;

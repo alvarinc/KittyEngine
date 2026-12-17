@@ -1,11 +1,11 @@
 
-using KittyEngine.Core.Physics.Collisions;
-using KittyEngine.Core.Physics.Collisions.BVH;
+using KittyEngine.Application.Physics.Collisions;
+using KittyEngine.Application.Physics.Collisions.BVH;
 using KittyEngine.Domain.Physics;
 using KittyEngine.Domain.State;
 using KittyEngine.Domain.Math;
 
-namespace KittyEngine.Core.Physics
+namespace KittyEngine.Application.Physics
 {
     public class PhysicsEngine : KittyEngine.Domain.Physics.IPhysicsEngine
     {
@@ -23,7 +23,7 @@ namespace KittyEngine.Core.Physics
             var updated = false;
             double deltaTime = Math.Max(0, deltaTimeInMilliseconds) / 1000.0; // Convert milliseconds to seconds
             var zeroVector = GameVector3.Zero;
-            var mapBvhTree = (mapCollisionIndex as KittyEngine.Core.Physics.Collisions.BVH.MapCollisionIndexAdapter)?.RootNode;
+            var mapBvhTree = (mapCollisionIndex as KittyEngine.Application.Physics.Collisions.BVH.MapCollisionIndexAdapter)?.RootNode;
 
             // Update physics here
             foreach (var player in players)

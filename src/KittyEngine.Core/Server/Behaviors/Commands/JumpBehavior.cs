@@ -1,7 +1,7 @@
 ﻿using KittyEngine.Application.Server;
 using KittyEngine.Application.Services.Logging;
 using KittyEngine.Domain.Math;
-using KittyEngine.Core.Physics;
+using KittyEngine.Application.Physics;
 
 namespace KittyEngine.Core.Server.Behaviors.Commands
 {

@@ -1,6 +1,6 @@
 using KittyEngine.Domain.Physics;
 
-namespace KittyEngine.Core.Physics.Collisions.BVH;
+namespace KittyEngine.Application.Physics.Collisions.BVH;
 
 public sealed class MapCollisionIndexAdapter : IMapCollisionIndex
 {

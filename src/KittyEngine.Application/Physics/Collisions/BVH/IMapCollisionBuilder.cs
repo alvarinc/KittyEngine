@@ -1,4 +1,4 @@
-namespace KittyEngine.Core.Physics.Collisions.BVH;
+namespace KittyEngine.Application.Physics.Collisions.BVH;
 
 public interface IMapCollisionBuilder
 {

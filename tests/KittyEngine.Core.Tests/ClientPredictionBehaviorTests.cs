@@ -1,8 +1,8 @@
 using KittyEngine.Core.Client.Behaviors.Inputs;
 using KittyEngine.Application.Server;
 using KittyEngine.Contracts.Client.Model;
-using KittyEngine.Core.Physics;
-using KittyEngine.Core.Physics.Collisions;
+using KittyEngine.Application.Physics;
+using KittyEngine.Application.Physics.Collisions;
 using KittyEngine.Core.Services.Configuration;
 using KittyEngine.Domain.Physics;
 using KittyEngine.Domain.State;

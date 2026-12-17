@@ -1,4 +1,4 @@
-using KittyEngine.Core.Physics;
+using KittyEngine.Application.Physics;
 using KittyEngine.Domain.Physics;
 using KittyEngine.Domain.State;
 using KittyEngine.Domain.Math;

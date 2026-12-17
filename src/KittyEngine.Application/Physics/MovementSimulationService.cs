@@ -1,10 +1,10 @@
-using KittyEngine.Core.Physics.Collisions;
-using KittyEngine.Core.Physics.Collisions.BVH;
+using KittyEngine.Application.Physics.Collisions;
+using KittyEngine.Application.Physics.Collisions.BVH;
 using KittyEngine.Domain.Physics;
 using KittyEngine.Domain.State;
 using KittyEngine.Domain.Math;
 
-namespace KittyEngine.Core.Physics;
+namespace KittyEngine.Application.Physics;
 
 public sealed class MovementSimulationService : KittyEngine.Domain.Physics.IMovementSimulationService
 {
@@ -19,7 +19,7 @@ public sealed class MovementSimulationService : KittyEngine.Domain.Physics.IMove
     {
         ArgumentNullException.ThrowIfNull(player);
 
-        var mapBvhTree = (mapCollisionIndex as KittyEngine.Core.Physics.Collisions.BVH.MapCollisionIndexAdapter)?.RootNode;
+        var mapBvhTree = (mapCollisionIndex as KittyEngine.Application.Physics.Collisions.BVH.MapCollisionIndexAdapter)?.RootNode;
 
         if (direction == GameVector3.Zero || !player.IsGrounded || mapBvhTree == null)
         {

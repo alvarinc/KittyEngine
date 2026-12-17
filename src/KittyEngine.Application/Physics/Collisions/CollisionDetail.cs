@@ -1,6 +1,6 @@
 ﻿using KittyEngine.Domain.Geometry;
 
-namespace KittyEngine.Core.Physics.Collisions
+namespace KittyEngine.Application.Physics.Collisions
 {
     public class CollisionDetail
     {

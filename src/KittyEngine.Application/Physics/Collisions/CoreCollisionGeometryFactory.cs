@@ -3,7 +3,7 @@ using DomainCollisionGeometry = KittyEngine.Domain.Physics.CollisionGeometry;
 using KittyEngine.Domain.Geometry;
 using KittyEngine.Domain.Math;
 
-namespace KittyEngine.Core.Physics.Collisions;
+namespace KittyEngine.Application.Physics.Collisions;
 
 public sealed class CoreCollisionGeometryFactory : ICollisionGeometryFactory
 {

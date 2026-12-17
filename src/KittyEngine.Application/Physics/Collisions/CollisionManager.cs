@@ -1,9 +1,9 @@
-﻿using KittyEngine.Core.Physics.Collisions.SAT;
+﻿using KittyEngine.Application.Physics.Collisions.SAT;
 using KittyEngine.Application.Services.Logging;
 using KittyEngine.Domain.Geometry;
 using KittyEngine.Domain.Math;
 
-namespace KittyEngine.Core.Physics.Collisions
+namespace KittyEngine.Application.Physics.Collisions
 {
     public class CollisionManager : ICollisionManager
     {

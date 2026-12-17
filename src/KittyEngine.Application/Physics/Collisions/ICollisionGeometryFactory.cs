@@ -1,6 +1,6 @@
 using KittyEngine.Domain.Graphics.Models.Definitions;
 using DomainCollisionGeometry = KittyEngine.Domain.Physics.CollisionGeometry;
-namespace KittyEngine.Core.Physics.Collisions;
+namespace KittyEngine.Application.Physics.Collisions;
 
 public interface ICollisionGeometryFactory
 {

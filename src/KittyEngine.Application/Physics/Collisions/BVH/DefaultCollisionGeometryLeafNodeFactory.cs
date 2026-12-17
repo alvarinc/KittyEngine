@@ -3,7 +3,7 @@ using KittyEngine.Domain.Physics;
 using KittyEngine.Domain.Math;
 using DomainCollisionGeometry = KittyEngine.Domain.Physics.CollisionGeometry;
 
-namespace KittyEngine.Core.Physics.Collisions.BVH;
+namespace KittyEngine.Application.Physics.Collisions.BVH;
 
 public sealed class DefaultCollisionGeometryLeafNodeFactory : IBVHLeafNodeFactory<DomainCollisionGeometry>
 {

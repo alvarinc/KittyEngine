@@ -1,7 +1,7 @@
 ﻿using KittyEngine.Domain.Geometry;
 using KittyEngine.Domain.Math;
 
-namespace KittyEngine.Core.Physics.Collisions.SAT
+namespace KittyEngine.Application.Physics.Collisions.SAT
 {
     public class SATNearestPointManager
     {

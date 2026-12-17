@@ -1,6 +1,6 @@
 ﻿using KittyEngine.Domain.Geometry;
 
-namespace KittyEngine.Core.Physics.Collisions.SAT
+namespace KittyEngine.Application.Physics.Collisions.SAT
 {
     public class SATCollisionResult
     {

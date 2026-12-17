@@ -2,7 +2,7 @@ using KittyEngine.Domain.Physics;
 using KittyEngine.Domain.State;
 using KittyEngine.Domain.Math;
 
-namespace KittyEngine.Core.Physics.Collisions
+namespace KittyEngine.Application.Physics.Collisions
 {
     public class CollisionDetectionParameters
     {

@@ -1,7 +1,7 @@
 using KittyEngine.Domain.Math;
 using KittyEngine.Domain.Physics;
 using KittyEngine.Domain.State;
-namespace KittyEngine.Core.Physics
+namespace KittyEngine.Application.Physics
 {
     public class PrimitiveMoveService : IPrimitiveMoveService
     {

@@ -1,6 +1,6 @@
 using KittyEngine.Rendering.Wpf.Graphics.Models.Builders;
 using KittyEngine.Domain.Graphics.Models.Definitions;
-using KittyEngine.Core.Physics.Collisions;
+using KittyEngine.Application.Physics.Collisions;
 using KittyEngine.Domain.Geometry;
 using KittyEngine.Domain.Math;
 using System.Windows.Media.Media3D;

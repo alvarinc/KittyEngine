@@ -7,7 +7,7 @@ namespace KittyEngine.Core.Client
     using KittyEngine.Application.Client.Input;
     using KittyEngine.Contracts.Client.Outputs;
     using KittyEngine.Application.Graphics;
-    using KittyEngine.Core.Physics.Collisions.BVH;
+    using KittyEngine.Application.Physics.Collisions.BVH;
     using KittyEngine.Domain.State;
     using KittyEngine.Domain.Graphics;
     using KittyEngine.Application.Services.Logging;

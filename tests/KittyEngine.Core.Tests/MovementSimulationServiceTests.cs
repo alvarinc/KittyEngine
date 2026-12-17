@@ -1,5 +1,5 @@
-using KittyEngine.Core.Physics;
-using KittyEngine.Core.Physics.Collisions;
+using KittyEngine.Application.Physics;
+using KittyEngine.Application.Physics.Collisions;
 using KittyEngine.Domain.State;
 using KittyEngine.Domain.Math;
 using Xunit;
@@ -18,7 +18,7 @@ public sealed class MovementSimulationServiceTests
         var result = service.ApplyMovement(
             player,
             new GameVector3(1, 0, 0),
-            new KittyEngine.Core.Physics.Collisions.BVH.MapCollisionIndexAdapter(state.MapBvhTree));
+            new KittyEngine.Application.Physics.Collisions.BVH.MapCollisionIndexAdapter(state.MapBvhTree));
 
         Assert.Equal(new GameVector3(1, 0, 0), result);
         Assert.Equal(1, player.Position.X);
@@ -38,7 +38,7 @@ public sealed class MovementSimulationServiceTests
         var result = service.ApplyMovement(
             player,
             new GameVector3(1, 0, 0),
-            new KittyEngine.Core.Physics.Collisions.BVH.MapCollisionIndexAdapter(state.MapBvhTree));
+            new KittyEngine.Application.Physics.Collisions.BVH.MapCollisionIndexAdapter(state.MapBvhTree));
 
         Assert.Equal(new GameVector3(1, 1, 0), result);
         Assert.Equal(1, player.Position.X);

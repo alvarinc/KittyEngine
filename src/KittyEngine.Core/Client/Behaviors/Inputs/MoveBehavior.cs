@@ -80,7 +80,7 @@ namespace KittyEngine.Core.Client.Behaviors.Inputs
             _movementSimulationService.ApplyMovement(
                 player,
                 direction,
-                new KittyEngine.Core.Physics.Collisions.BVH.MapCollisionIndexAdapter(gameState.MapBvhTree));
+                new KittyEngine.Application.Physics.Collisions.BVH.MapCollisionIndexAdapter(gameState.MapBvhTree));
         }
     }
 }

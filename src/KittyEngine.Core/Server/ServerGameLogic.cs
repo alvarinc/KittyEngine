@@ -162,7 +162,7 @@ namespace KittyEngine.Core.Server
             // Update physics
             _lastPhysicsUpdated = _physicsEngine.UpdatePhysics(
                 _serverGameState.Players.Values,
-                new KittyEngine.Core.Physics.Collisions.BVH.MapCollisionIndexAdapter(_serverGameState.MapBvhTree),
+                new KittyEngine.Application.Physics.Collisions.BVH.MapCollisionIndexAdapter(_serverGameState.MapBvhTree),
                 gameTime.DeltaTime.TotalMilliseconds);
             if (_lastPhysicsUpdated)
             {

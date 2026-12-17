@@ -1,7 +1,7 @@
 ﻿using KittyEngine.Domain.Physics;
 using KittyEngine.Domain.Math;
 
-namespace KittyEngine.Core.Physics.Collisions.BVH
+namespace KittyEngine.Application.Physics.Collisions.BVH
 {
     /// <summary>
     /// BVH Tree builder

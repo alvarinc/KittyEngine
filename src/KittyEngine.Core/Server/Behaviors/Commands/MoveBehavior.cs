@@ -43,7 +43,7 @@ namespace KittyEngine.Core.Server.Behaviors.Commands
             var appliedDirection = _movementSimulationService.ApplyMovement(
                 playerState,
                 gameDirection,
-                new KittyEngine.Core.Physics.Collisions.BVH.MapCollisionIndexAdapter(coreContext.GameState.MapBvhTree));
+                new KittyEngine.Application.Physics.Collisions.BVH.MapCollisionIndexAdapter(coreContext.GameState.MapBvhTree));
             var playerMoved = appliedDirection != null;
 
             if (playerMoved)
