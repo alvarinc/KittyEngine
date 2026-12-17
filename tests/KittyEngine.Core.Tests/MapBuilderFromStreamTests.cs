@@ -1,4 +1,4 @@
-using KittyEngine.Core.Graphics.Assets.Maps;
+using KittyEngine.Application.Graphics.Assets.Maps;
 using KittyEngine.Domain.Math;
 using System.IO;
 using System.Text;

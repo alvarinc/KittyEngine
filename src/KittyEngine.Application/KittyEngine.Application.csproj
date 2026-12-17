@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
 	<TargetFramework>$(DotNetTargetFramework)</TargetFramework>
@@ -7,12 +7,22 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="Assets\Models\Base\Volume\Volume.obj" />
+    <EmbeddedResource Include="Assets\Skyboxes\sky1-full.png" />
+    <EmbeddedResource Include="Assets\Textures\default.png" />
+  </ItemGroup>
+
+  <ItemGroup>
 	<ProjectReference Include="..\KittyEngine.Domain\KittyEngine.Domain.csproj" />
 	<ProjectReference Include="..\KittyEngine.Contracts\KittyEngine.Contracts.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <Folder Include="Physics\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Drawing.Common" Version="11.0.1" />
   </ItemGroup>
 
 </Project>

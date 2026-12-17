@@ -1,8 +1,7 @@
-﻿using System.IO;
-using System.Drawing;
+﻿using System.Drawing;
 using System.IO.Compression;
 
-namespace KittyEngine.Core.GameEngine.Graphics.Assets
+namespace KittyEngine.Application.Graphics.Assets
 {
     public class ZipFileContentSource : IContentSource
     {

@@ -1,5 +1,4 @@
-//using KittyEngine.Core.Graphics.Assets;
-using KittyEngine.Core.GameEngine.Graphics.Assets;
+using KittyEngine.Application.Graphics.Assets;
 using KittyEngine.Domain.Graphics.Models.Definitions;
 using KittyEngine.Domain.Math;
 using System.Windows;

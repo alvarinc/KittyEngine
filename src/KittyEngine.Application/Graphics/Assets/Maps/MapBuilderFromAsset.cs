@@ -1,7 +1,5 @@
-﻿using KittyEngine.Core.Services.IoC;
-using KittyEngine.Core.GameEngine.Graphics.Assets;
-
-namespace KittyEngine.Core.Graphics.Assets.Maps
+﻿
+namespace KittyEngine.Application.Graphics.Assets.Maps
 {
     public class MapBuilderFromAsset : MapBuilderFromStream
     {

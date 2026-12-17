@@ -1,11 +1,7 @@
 ﻿
-using System.Linq;
-using System.Collections.Generic;
-using KittyEngine.Core.Graphics.Assets.Maps.Predefined;
-using KittyEngine.Core.GameEngine.Graphics.Assets;
-using KittyEngine.Core.Services.IoC;
+using KittyEngine.Application.Graphics.Assets.Maps.Predefined;
 
-namespace KittyEngine.Core.Graphics.Assets.Maps
+namespace KittyEngine.Application.Graphics.Assets.Maps
 {
     public class MapBuilderFactory : IMapBuilderFactory
     {

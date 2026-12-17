@@ -1,11 +1,7 @@
-﻿using System;
-using System.Linq;
-using System.Collections.Generic;
-using System.Drawing;
+﻿using System.Drawing;
 using System.Reflection;
-using System.IO;
 
-namespace KittyEngine.Core.GameEngine.Graphics.Assets
+namespace KittyEngine.Application.Graphics.Assets
 {
     public class EmbeddedContentSource : IContentSource
     {

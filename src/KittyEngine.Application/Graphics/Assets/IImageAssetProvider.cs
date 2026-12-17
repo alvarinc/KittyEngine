@@ -1,7 +1,7 @@
 using KittyEngine.Domain.Graphics.Models.Definitions;
 using System.Drawing;
 
-namespace KittyEngine.Core.GameEngine.Graphics.Assets
+namespace KittyEngine.Application.Graphics.Assets
 {
     public interface IImageAssetProvider
     {

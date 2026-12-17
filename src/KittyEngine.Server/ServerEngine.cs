@@ -1,5 +1,5 @@
 using KittyEngine.Core;
-using KittyEngine.Core.Graphics.Assets.Maps;
+using KittyEngine.Application.Graphics.Assets.Maps;
 using KittyEngine.Core.Server.Behaviors.Compositions;
 
 namespace KittyEngine.Server;

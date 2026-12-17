@@ -23,18 +23,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Remove="Assets\Models\Base\Volume\Volume.obj" />
-    <None Remove="Assets\Skyboxes\sky1-full.png" />
-    <None Remove="Assets\Textures\default.png" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <EmbeddedResource Include="Assets\Models\Base\Volume\Volume.obj" />
-    <EmbeddedResource Include="Assets\Skyboxes\sky1-full.png" />
-    <EmbeddedResource Include="Assets\Textures\default.png" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\KittyEngine.Domain\KittyEngine.Domain.csproj" />
     <ProjectReference Include="..\KittyEngine.Application\KittyEngine.Application.csproj" />
     <ProjectReference Include="..\KittyEngine.Contracts\KittyEngine.Contracts.csproj" />
@@ -44,6 +32,10 @@
     <PackageReference Include="Serilog" Version="$(SerilogVersion)" />
     <PackageReference Include="Serilog.Sinks.File" Version="$(SerilogSinksFileVersion)" />
     <PackageReference Include="System.Drawing.Common" Version="$(SystemDrawingCommonVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Graphics\" />
   </ItemGroup>
 
 </Project>

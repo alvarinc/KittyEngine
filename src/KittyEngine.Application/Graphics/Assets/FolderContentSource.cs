@@ -1,10 +1,6 @@
-﻿using System;
-using System.Linq;
-using System.IO;
-using System.Collections.Generic;
-using System.Drawing;
+﻿using System.Drawing;
 
-namespace KittyEngine.Core.GameEngine.Graphics.Assets
+namespace KittyEngine.Application.Graphics.Assets
 {
     public class FolderContentSource : IContentSource
     {

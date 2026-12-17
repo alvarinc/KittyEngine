@@ -1,7 +1,6 @@
 ﻿using System.Drawing;
-using System.IO;
 
-namespace KittyEngine.Core.GameEngine.Graphics.Assets
+namespace KittyEngine.Application.Graphics.Assets
 {
     public interface IContentSource
     {

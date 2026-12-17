@@ -1,7 +1,7 @@
 using KittyEngine.Domain.Graphics.Models.Definitions;
 using KittyEngine.Domain.Math;
 
-namespace KittyEngine.Core.Graphics.Assets.Maps.Predefined
+namespace KittyEngine.Application.Graphics.Assets.Maps.Predefined
 {
     public class NewMapBuilder : IMapBuilder
     {

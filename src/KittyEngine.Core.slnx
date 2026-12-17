@@ -17,6 +17,7 @@
   <Project Path="KittyEngine.Contracts/KittyEngine.Contracts.csproj" />
   <Project Path="KittyEngine.Core/KittyEngine.Core.csproj" />
   <Project Path="KittyEngine.Domain/KittyEngine.Domain.csproj" />
+  <Project Path="KittyEngine.Infrastructure/KittyEngine.Infrastructure.csproj" Id="b173fc57-e6b9-4997-b386-7bef44dc17cb" />
   <Project Path="KittyEngine.Rendering.Console/KittyEngine.Rendering.Console.csproj" />
   <Project Path="KittyEngine.Rendering.Wpf/KittyEngine.Rendering.Wpf.csproj" />
   <Project Path="KittyEngine.Server/KittyEngine.Server.csproj" />

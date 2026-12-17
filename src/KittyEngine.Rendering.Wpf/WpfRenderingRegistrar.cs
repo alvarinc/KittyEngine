@@ -2,7 +2,7 @@ using KittyEngine.Core.Client.Input;
 using KittyEngine.Contracts.Client.Outputs;
 using KittyEngine.Rendering.Wpf.Client.Outputs;
 using KittyEngine.Rendering.Wpf.Client.Input;
-using KittyEngine.Core.GameEngine.Graphics.Assets;
+using KittyEngine.Application.Graphics.Assets;
 using KittyEngine.Application.Graphics;
 using KittyEngine.Rendering.Wpf.Graphics.Models.Builders;
 using KittyEngine.Application.Graphics.Renderer;

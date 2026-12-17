@@ -1,8 +1,7 @@
 ﻿using System.Drawing;
-using System.IO;
 using System.Reflection;
 
-namespace KittyEngine.Core.GameEngine.Graphics.Assets
+namespace KittyEngine.Application.Graphics.Assets
 {
     public class ContentService : IContentService
     {

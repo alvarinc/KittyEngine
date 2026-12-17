@@ -3,7 +3,7 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using DrawingColor = System.Drawing.Color;
 
-namespace KittyEngine.Core.Graphics.Assets.Maps;
+namespace KittyEngine.Application.Graphics.Assets.Maps;
 
 internal sealed class GameColor4JsonConverter : JsonConverter<GameColor4>
 {

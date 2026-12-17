@@ -1,7 +1,7 @@
-using KittyEngine.Core.GameEngine.Graphics.Assets;
+using KittyEngine.Application.Graphics.Assets;
 using KittyEngine.Application.Server;
 using KittyEngine.Domain.Physics;
-using KittyEngine.Core.Graphics.Assets.Maps;
+using KittyEngine.Application.Graphics.Assets.Maps;
 using KittyEngine.Core.Physics;
 using KittyEngine.Core.Physics.Collisions;
 using KittyEngine.Core.Physics.Collisions.BVH;

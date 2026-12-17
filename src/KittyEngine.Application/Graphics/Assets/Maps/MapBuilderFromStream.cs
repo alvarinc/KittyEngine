@@ -1,9 +1,8 @@
 using Newtonsoft.Json;
 using KittyEngine.Domain.Graphics.Models.Definitions;
 using KittyEngine.Domain.Math;
-using System.IO;
 
-namespace KittyEngine.Core.Graphics.Assets.Maps
+namespace KittyEngine.Application.Graphics.Assets.Maps
 {
     public class MapBuilderFromStream : IMapBuilder
     {

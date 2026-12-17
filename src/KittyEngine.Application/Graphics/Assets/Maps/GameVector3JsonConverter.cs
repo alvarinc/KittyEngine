@@ -2,7 +2,7 @@ using KittyEngine.Domain.Math;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
-namespace KittyEngine.Core.Graphics.Assets.Maps;
+namespace KittyEngine.Application.Graphics.Assets.Maps;
 
 internal sealed class GameVector3JsonConverter : JsonConverter<GameVector3>
 {

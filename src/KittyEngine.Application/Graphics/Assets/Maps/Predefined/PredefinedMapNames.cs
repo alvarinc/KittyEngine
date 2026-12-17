@@ -1,5 +1,5 @@
 ﻿
-namespace KittyEngine.Core.Graphics.Assets.Maps.Predefined
+namespace KittyEngine.Application.Graphics.Assets.Maps.Predefined
 {
     public static class PredefinedMapNames
     {

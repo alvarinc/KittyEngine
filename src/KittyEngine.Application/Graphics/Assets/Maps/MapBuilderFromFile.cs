@@ -1,5 +1,5 @@
 ﻿
-namespace KittyEngine.Core.Graphics.Assets.Maps
+namespace KittyEngine.Application.Graphics.Assets.Maps
 {
     public class MapBuilderFromFile : MapBuilderFromStream
     {

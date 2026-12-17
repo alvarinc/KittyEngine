@@ -1,4 +1,4 @@
-using KittyEngine.Core.GameEngine.Graphics.Assets;
+using KittyEngine.Application.Graphics.Assets;
 using KittyEngine.Domain.Graphics.Models.Definitions;
 using System.Windows.Media;
 using System.Windows.Media.Media3D;

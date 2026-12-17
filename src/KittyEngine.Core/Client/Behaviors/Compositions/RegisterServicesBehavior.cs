@@ -1,5 +1,5 @@
 using KittyEngine.Contracts.Client.Outputs;
-using KittyEngine.Core.GameEngine.Graphics.Assets;
+using KittyEngine.Application.Graphics.Assets;
 using KittyEngine.Domain.Physics;
 using KittyEngine.Domain.Graphics;
 using KittyEngine.Core.Physics;

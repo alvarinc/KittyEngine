@@ -1,5 +1,5 @@
 ﻿
-namespace KittyEngine.Core.GameEngine.Graphics.Assets
+namespace KittyEngine.Application.Graphics.Assets
 {
     public class ContentSourceDescription
     {
