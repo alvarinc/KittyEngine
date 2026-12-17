@@ -2,7 +2,7 @@ using KittyEngine.Contracts.Client.Outputs;
 using KittyEngine.Domain.Graphics.Models.Definitions;
 using KittyEngine.Domain.Graphics;
 
-namespace KittyEngine.Core.Graphics.Renderer
+namespace KittyEngine.Application.Graphics.Renderer
 {
     public interface IGameWorldRenderer
     {

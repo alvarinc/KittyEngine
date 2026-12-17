@@ -1,6 +1,6 @@
 ﻿using KittyEngine.Domain.Math;
 
-namespace KittyEngine.Core.Graphics
+namespace KittyEngine.Domain.Graphics
 {
     public class Rect3DHelper
     {

@@ -3,7 +3,7 @@ using KittyEngine.Core.Client.Input;
 using KittyEngine.Application.Client;
 using KittyEngine.Application.State;
 using KittyEngine.Contracts.Client.Outputs;
-using KittyEngine.Core.Graphics;
+using KittyEngine.Application.Graphics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;

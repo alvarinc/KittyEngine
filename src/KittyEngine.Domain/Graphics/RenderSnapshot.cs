@@ -5,7 +5,7 @@ using Newtonsoft.Json;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace KittyEngine.Core.Graphics;
+namespace KittyEngine.Domain.Graphics;
 
 public sealed record RenderPlayerSnapshot(
     int PeerId,

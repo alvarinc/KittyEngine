@@ -6,9 +6,10 @@ namespace KittyEngine.Core.Client
     using KittyEngine.Core.Client.Behaviors;
     using KittyEngine.Core.Client.Input;
     using KittyEngine.Contracts.Client.Outputs;
-    using KittyEngine.Core.Graphics;
+    using KittyEngine.Application.Graphics;
     using KittyEngine.Core.Physics.Collisions.BVH;
     using KittyEngine.Domain.State;
+    using KittyEngine.Domain.Graphics;
     using KittyEngine.Core.Services.Logging;
     using Newtonsoft.Json;
     using System.Diagnostics;

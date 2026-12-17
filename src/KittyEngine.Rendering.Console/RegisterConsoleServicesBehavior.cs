@@ -1,6 +1,6 @@
 using KittyEngine.Core;
 using KittyEngine.Core.Client.Input;
-using KittyEngine.Core.Graphics;
+using KittyEngine.Application.Graphics;
 using KittyEngine.Core.Services.IoC;
 using KittyEngine.Contracts.Client.Outputs;
 using KittyEngine.Rendering.Console.Input;

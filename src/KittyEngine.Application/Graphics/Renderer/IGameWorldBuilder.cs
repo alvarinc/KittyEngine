@@ -1,5 +1,5 @@
 using KittyEngine.Domain.Graphics.Models.Definitions;
-namespace KittyEngine.Core.Graphics.Renderer
+namespace KittyEngine.Application.Graphics.Renderer
 {
     public interface IGameWorldBuilder
     {

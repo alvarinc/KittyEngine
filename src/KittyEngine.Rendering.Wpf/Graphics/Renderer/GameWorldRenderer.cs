@@ -1,9 +1,9 @@
 using KittyEngine.Rendering.Wpf.Client.Outputs;
 using KittyEngine.Contracts.Client.Outputs;
-using KittyEngine.Core.Graphics;
+using KittyEngine.Domain.Graphics;
 using KittyEngine.Rendering.Wpf.Graphics.Models.Builders;
 using KittyEngine.Domain.Graphics.Models.Definitions;
-using KittyEngine.Core.Graphics.Renderer;
+using KittyEngine.Application.Graphics.Renderer;
 using KittyEngine.Domain.Math;
 using System.Windows.Controls;
 using System.Windows.Media;

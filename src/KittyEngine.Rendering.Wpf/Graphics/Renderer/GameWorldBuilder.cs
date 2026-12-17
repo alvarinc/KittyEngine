@@ -1,6 +1,6 @@
 using KittyEngine.Rendering.Wpf.Graphics.Models.Builders;
 using KittyEngine.Domain.Graphics.Models.Definitions;
-using KittyEngine.Core.Graphics.Renderer;
+using KittyEngine.Application.Graphics.Renderer;
 
 namespace KittyEngine.Rendering.Wpf.Graphics.Renderer
 {

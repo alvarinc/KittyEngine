@@ -1,4 +1,4 @@
-namespace KittyEngine.Core.Graphics;
+namespace KittyEngine.Domain.Graphics;
 
 public sealed class LatestRenderSnapshotChannel : IRenderSnapshotChannel
 {

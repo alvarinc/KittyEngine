@@ -1,7 +1,8 @@
 using KittyEngine.Rendering.Wpf.Client.Outputs;
 using KittyEngine.Contracts.Client.Outputs;
-using KittyEngine.Core.Graphics;
-using KittyEngine.Core.Graphics.Renderer;
+using KittyEngine.Domain.Graphics;
+using KittyEngine.Application.Graphics;
+using KittyEngine.Application.Graphics.Renderer;
 
 namespace KittyEngine.Rendering.Wpf.Graphics.Renderer
 {

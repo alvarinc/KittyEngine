@@ -1,4 +1,4 @@
-using KittyEngine.Core.Graphics;
+using KittyEngine.Domain.Graphics;
 using Xunit;
 
 namespace KittyEngine.Core.Tests;

@@ -1,4 +1,4 @@
-using KittyEngine.Core.Graphics;
+using KittyEngine.Domain.Graphics;
 using KittyEngine.Domain.Graphics.Models.Definitions;
 using KittyEngine.Domain.State;
 using KittyEngine.Domain.Math;

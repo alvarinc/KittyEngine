@@ -1,6 +1,7 @@
 using KittyEngine.Contracts.Client.Outputs;
+using KittyEngine.Domain.Graphics;
 
-namespace KittyEngine.Core.Graphics
+namespace KittyEngine.Application.Graphics
 {
     public interface IRenderer
     {

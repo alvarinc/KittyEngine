@@ -1,5 +1,6 @@
 using KittyEngine.Contracts.Client.Outputs;
-using KittyEngine.Core.Graphics;
+using KittyEngine.Domain.Graphics;
+using KittyEngine.Application.Graphics;
 using KittyEngine.Domain.Graphics.Models.Definitions;
 using KittyEngine.Domain.Math;
 using System.Text;
