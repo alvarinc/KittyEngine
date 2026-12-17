@@ -1,5 +1,5 @@
 using KittyEngine.Core.GameEngine.Graphics.Assets;
-using KittyEngine.Core.Graphics.Models.Definitions;
+using KittyEngine.Domain.Graphics.Models.Definitions;
 using KittyEngine.Domain.Math;
 using System.Windows.Media;
 using System.Windows.Media.Media3D;

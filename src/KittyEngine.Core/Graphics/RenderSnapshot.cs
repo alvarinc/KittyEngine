@@ -1,4 +1,4 @@
-using KittyEngine.Core.Graphics.Models.Definitions;
+using KittyEngine.Domain.Graphics.Models.Definitions;
 using KittyEngine.Domain.State;
 using KittyEngine.Domain.Math;
 using Newtonsoft.Json;
@@ -40,7 +40,7 @@ public sealed record RenderSnapshot(
                 player.SizeZ))
             .ToArray();
 
-        var map = CloneMap(MapDefinitionMapper.ToCoreMapDefinition(gameState.Map));
+        var map = CloneMap(gameState.Map);
         return new RenderSnapshot(map, players, localPlayerId)
         {
             MapFingerprint = ComputeMapFingerprint(map)

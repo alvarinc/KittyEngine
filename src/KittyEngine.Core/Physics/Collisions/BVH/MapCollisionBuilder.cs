@@ -1,5 +1,5 @@
 using KittyEngine.Domain.Physics;
-using KittyEngine.Core.Graphics.Models.Definitions;
+using KittyEngine.Domain.Graphics.Models.Definitions;
 namespace KittyEngine.Core.Physics.Collisions.BVH;
 
 public sealed class MapCollisionBuilder : IMapCollisionBuilder
@@ -15,7 +15,7 @@ public sealed class MapCollisionBuilder : IMapCollisionBuilder
     {
         ArgumentNullException.ThrowIfNull(gameState);
 
-        var coreMap = MapDefinitionMapper.ToCoreMapDefinition(gameState.Map);
+        var coreMap = gameState.Map;
 
         var volumes = coreMap?.Volumes;
         if (volumes == null || volumes.Count == 0)

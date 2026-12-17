@@ -1,6 +1,6 @@
 using KittyEngine.Contracts.Client.Outputs;
-using KittyEngine.Core.Graphics.Models.Definitions;
-using KittyEngine.Core.Graphics;
+using KittyEngine.Domain.Graphics.Models.Definitions;
+using KittyEngine.Domain.Graphics;
 
 namespace KittyEngine.Core.Graphics.Renderer
 {

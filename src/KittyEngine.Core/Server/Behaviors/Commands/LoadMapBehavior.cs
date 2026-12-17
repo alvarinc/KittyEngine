@@ -1,6 +1,6 @@
 using KittyEngine.Application.Server;
 using KittyEngine.Core.Graphics.Assets.Maps;
-using KittyEngine.Core.Graphics.Models.Definitions;
+using KittyEngine.Domain.Graphics.Models.Definitions;
 using KittyEngine.Core.Physics.Collisions.BVH;
 using KittyEngine.Core.Services.Logging;
 using KittyEngine.Domain.State;
@@ -41,7 +41,7 @@ namespace KittyEngine.Core.Server.Behaviors.Commands
 
             var factory = _mapBuilderFactory.Get(_mapName);
             var maps = _mapBuilderFactory.GetMaps();
-            coreContext.GameState.Map = MapDefinitionMapper.ToDomainMapDefinition(factory.CreateMap());
+            coreContext.GameState.Map = factory.CreateMap();
 
             _mapCollisionBuilder.TryBuild(coreContext.GameState);
 

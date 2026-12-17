@@ -1,4 +1,4 @@
-using KittyEngine.Core.Graphics.Models.Definitions;
+using KittyEngine.Domain.Graphics.Models.Definitions;
 namespace KittyEngine.Core.Graphics.Renderer
 {
     public interface IGameWorldBuilder

@@ -1,4 +1,4 @@
-using KittyEngine.Core.Graphics.Models.Definitions;
+using KittyEngine.Domain.Graphics.Models.Definitions;
 using DomainCollisionGeometry = KittyEngine.Domain.Physics.CollisionGeometry;
 using KittyEngine.Domain.Geometry;
 using KittyEngine.Domain.Math;

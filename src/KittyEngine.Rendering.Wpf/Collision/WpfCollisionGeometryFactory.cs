@@ -1,5 +1,5 @@
 using KittyEngine.Rendering.Wpf.Graphics.Models.Builders;
-using KittyEngine.Core.Graphics.Models.Definitions;
+using KittyEngine.Domain.Graphics.Models.Definitions;
 using KittyEngine.Core.Physics.Collisions;
 using KittyEngine.Domain.Geometry;
 using KittyEngine.Domain.Math;

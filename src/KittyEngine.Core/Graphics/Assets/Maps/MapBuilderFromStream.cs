@@ -1,5 +1,5 @@
 using Newtonsoft.Json;
-using KittyEngine.Core.Graphics.Models.Definitions;
+using KittyEngine.Domain.Graphics.Models.Definitions;
 using KittyEngine.Domain.Math;
 using System.IO;
 

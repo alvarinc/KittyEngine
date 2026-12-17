@@ -1,5 +1,5 @@
 using KittyEngine.Core.Graphics.Assets.Maps;
-using KittyEngine.Core.Graphics.Models.Definitions;
+using KittyEngine.Domain.Graphics.Models.Definitions;
 using KittyEngine.Domain.Math;
 
 namespace KittyEngine.SampleMaps.Maze

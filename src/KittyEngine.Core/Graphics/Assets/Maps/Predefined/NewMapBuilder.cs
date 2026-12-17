@@ -1,4 +1,4 @@
-using KittyEngine.Core.Graphics.Models.Definitions;
+using KittyEngine.Domain.Graphics.Models.Definitions;
 using KittyEngine.Domain.Math;
 
 namespace KittyEngine.Core.Graphics.Assets.Maps.Predefined
