@@ -31,10 +31,6 @@
     <PackageReference Include="System.Drawing.Common" Version="$(SystemDrawingCommonVersion)" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Physics\" />
-  </ItemGroup>
-
 </Project>
 
 
