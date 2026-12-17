@@ -6,18 +6,20 @@
   </Configurations>
   <Folder Name="/Samples/">
     <Project Path="KittyEngine.SampleConsoleClient/KittyEngine.SampleConsoleClient.csproj" />
-    <Project Path="KittyEngine.SampleWPFClient/KittyEngine.SampleWPFClient.csproj" />
     <Project Path="KittyEngine.SampleMaps/KittyEngine.SampleMaps.csproj" />
     <Project Path="KittyEngine.SampleServer/KittyEngine.SampleServer.csproj" />
+    <Project Path="KittyEngine.SampleWPFClient/KittyEngine.SampleWPFClient.csproj" />
   </Folder>
-  <Project Path="../tests/KittyEngine.Core.Tests/KittyEngine.Core.Tests.csproj" />
+  <Folder Name="/Tests/">
+    <Project Path="../tests/KittyEngine.Core.Tests/KittyEngine.Core.Tests.csproj" />
+  </Folder>
   <Project Path="KittyEngine.Application/KittyEngine.Application.csproj" />
   <Project Path="KittyEngine.Contracts/KittyEngine.Contracts.csproj" />
-  <Project Path="KittyEngine.Domain/KittyEngine.Domain.csproj" />
   <Project Path="KittyEngine.Core/KittyEngine.Core.csproj" />
-  <Project Path="KittyEngine.Server/KittyEngine.Server.csproj" />
+  <Project Path="KittyEngine.Domain/KittyEngine.Domain.csproj" />
   <Project Path="KittyEngine.Rendering.Console/KittyEngine.Rendering.Console.csproj" />
   <Project Path="KittyEngine.Rendering.Wpf/KittyEngine.Rendering.Wpf.csproj" />
+  <Project Path="KittyEngine.Server/KittyEngine.Server.csproj" />
 </Solution>
 
 
