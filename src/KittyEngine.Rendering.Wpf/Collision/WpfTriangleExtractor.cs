@@ -1,5 +1,5 @@
-using KittyEngine.Game.Geometry;
-using KittyEngine.Game.Math;
+using KittyEngine.Domain.Geometry;
+using KittyEngine.Domain.Math;
 using System.Windows.Media.Media3D;
 
 namespace KittyEngine.Rendering.Wpf.Collision;

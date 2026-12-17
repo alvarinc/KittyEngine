@@ -1,6 +1,6 @@
 using KittyEngine.Core.GameEngine.Graphics.Assets;
 using KittyEngine.Core.Graphics.Models.Definitions;
-using KittyEngine.Game.Math;
+using KittyEngine.Domain.Math;
 using System.Runtime.InteropServices;
 using DrawingBitmap = System.Drawing.Bitmap;
 using System.Windows;

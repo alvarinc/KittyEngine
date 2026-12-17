@@ -1,6 +1,6 @@
 using KittyEngine.Core.Graphics.Models.Definitions;
 using KittyEngine.Domain.State;
-using KittyEngine.Game.Math;
+using KittyEngine.Domain.Math;
 using Newtonsoft.Json;
 using System.Security.Cryptography;
 using System.Text;

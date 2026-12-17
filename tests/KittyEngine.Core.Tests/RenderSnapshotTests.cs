@@ -1,7 +1,7 @@
 using KittyEngine.Core.Graphics;
 using KittyEngine.Core.Graphics.Models.Definitions;
 using KittyEngine.Domain.State;
-using KittyEngine.Game.Math;
+using KittyEngine.Domain.Math;
 using Xunit;
 
 namespace KittyEngine.Core.Tests;

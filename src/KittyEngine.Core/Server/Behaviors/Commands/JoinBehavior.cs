@@ -1,7 +1,7 @@
 using KittyEngine.Application.Server;
 using KittyEngine.Core.Services.Logging;
 using KittyEngine.Domain.State;
-using KittyEngine.Game.Math;
+using KittyEngine.Domain.Math;
 
 namespace KittyEngine.Core.Server.Behaviors.Commands
 {

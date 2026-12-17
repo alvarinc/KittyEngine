@@ -374,8 +374,8 @@ namespace KittyEngine.Core.Server
 
             var segments = path.Split('/', StringSplitOptions.RemoveEmptyEntries);
             return segments.Any(segment =>
-                segment.Equals(nameof(KittyEngine.Game.Math.GameVector3.Length), StringComparison.Ordinal)
-                || segment.Equals(nameof(KittyEngine.Game.Math.GameVector3.LengthSquared), StringComparison.Ordinal));
+                segment.Equals(nameof(KittyEngine.Domain.Math.GameVector3.Length), StringComparison.Ordinal)
+                || segment.Equals(nameof(KittyEngine.Domain.Math.GameVector3.LengthSquared), StringComparison.Ordinal));
         }
 
         private void LogServerDiagnostics(Dictionary<int, GameCommandResult> commandResultByPeers)

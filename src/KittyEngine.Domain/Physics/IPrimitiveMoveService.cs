@@ -1,5 +1,5 @@
 using KittyEngine.Domain.State;
-using KittyEngine.Game.Math;
+using KittyEngine.Domain.Math;
 
 namespace KittyEngine.Domain.Physics;
 

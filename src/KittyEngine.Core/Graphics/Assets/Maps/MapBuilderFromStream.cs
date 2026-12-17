@@ -1,6 +1,6 @@
 using Newtonsoft.Json;
 using KittyEngine.Core.Graphics.Models.Definitions;
-using KittyEngine.Game.Math;
+using KittyEngine.Domain.Math;
 using System.IO;
 
 namespace KittyEngine.Core.Graphics.Assets.Maps

@@ -1,5 +1,5 @@
-using KittyEngine.Game.Geometry;
-using KittyEngine.Game.Math;
+using KittyEngine.Domain.Geometry;
+using KittyEngine.Domain.Math;
 using Xunit;
 
 namespace KittyEngine.Core.Tests;

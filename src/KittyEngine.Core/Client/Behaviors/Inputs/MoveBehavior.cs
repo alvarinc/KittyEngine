@@ -2,7 +2,7 @@ using KittyEngine.Contracts.Client.Input.Models;
 using KittyEngine.Application.Server;
 using KittyEngine.Domain.Physics;
 using KittyEngine.Domain.State;
-using KittyEngine.Game.Math;
+using KittyEngine.Domain.Math;
 
 namespace KittyEngine.Core.Client.Behaviors.Inputs
 {

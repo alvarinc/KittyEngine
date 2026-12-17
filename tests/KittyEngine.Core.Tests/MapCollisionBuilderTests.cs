@@ -33,7 +33,7 @@ public sealed class MapCollisionBuilderTests
         var factory = new CoreCollisionGeometryFactory();
         var geometry = factory.Create(new VolumeDefinition
         {
-            Position = new KittyEngine.Game.Math.GamePoint3(0, 0, 0),
+            Position = new KittyEngine.Domain.Math.GamePoint3(0, 0, 0),
             RotationAxisY = 45,
             Metadata = new VolumeMetadata
             {

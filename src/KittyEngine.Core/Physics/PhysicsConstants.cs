@@ -1,4 +1,4 @@
-using KittyEngine.Game.Physics;
+using KittyEngine.Domain.Physics;
 
 namespace KittyEngine.Core.Physics;
 

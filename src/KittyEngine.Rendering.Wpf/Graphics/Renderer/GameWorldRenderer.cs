@@ -4,7 +4,7 @@ using KittyEngine.Core.Graphics;
 using KittyEngine.Rendering.Wpf.Graphics.Models.Builders;
 using KittyEngine.Core.Graphics.Models.Definitions;
 using KittyEngine.Core.Graphics.Renderer;
-using KittyEngine.Game.Math;
+using KittyEngine.Domain.Math;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Media3D;

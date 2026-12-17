@@ -6,7 +6,7 @@ using KittyEngine.Core.Physics.Collisions;
 using KittyEngine.Core.Services.Configuration;
 using KittyEngine.Domain.Physics;
 using KittyEngine.Domain.State;
-using KittyEngine.Game.Math;
+using KittyEngine.Domain.Math;
 using Xunit;
 
 namespace KittyEngine.Core.Tests;

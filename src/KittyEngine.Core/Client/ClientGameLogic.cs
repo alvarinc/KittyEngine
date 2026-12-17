@@ -225,7 +225,7 @@ namespace KittyEngine.Core.Client
             try
             {
                 var localPlayerId = _applicationClientState.ConnectedUser?.Guid;
-                var previousLookDirection = default(KittyEngine.Game.Math.GameVector3);
+                var previousLookDirection = default(KittyEngine.Domain.Math.GameVector3);
                 var hasPreviousLookDirection = false;
 
                 if (preserveLocalLookDirection && !string.IsNullOrWhiteSpace(localPlayerId))

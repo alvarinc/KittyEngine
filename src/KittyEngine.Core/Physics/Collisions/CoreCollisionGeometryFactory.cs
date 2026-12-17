@@ -1,7 +1,7 @@
 using KittyEngine.Core.Graphics.Models.Definitions;
 using DomainCollisionGeometry = KittyEngine.Domain.Physics.CollisionGeometry;
-using KittyEngine.Game.Geometry;
-using KittyEngine.Game.Math;
+using KittyEngine.Domain.Geometry;
+using KittyEngine.Domain.Math;
 
 namespace KittyEngine.Core.Physics.Collisions;
 

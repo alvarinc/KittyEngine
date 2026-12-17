@@ -1,4 +1,4 @@
-using KittyEngine.Game.Math;
+using KittyEngine.Domain.Math;
 using Xunit;
 
 namespace KittyEngine.Core.Tests;

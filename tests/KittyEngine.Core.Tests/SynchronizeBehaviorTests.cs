@@ -28,7 +28,7 @@ public sealed class SynchronizeBehaviorTests
         fullState.Players[1] = new DomainPlayerState(1)
         {
             Guid = "player",
-            Position = new KittyEngine.Game.Math.GamePoint3(12, 0, 0)
+            Position = new KittyEngine.Domain.Math.GamePoint3(12, 0, 0)
         };
 
         var input = new GameCommandInput(GameCommandInput.Synchronize)
@@ -77,7 +77,7 @@ public sealed class SynchronizeBehaviorTests
         fullState.Players[1] = new DomainPlayerState(1)
         {
             Guid = "player",
-            Position = new KittyEngine.Game.Math.GamePoint3(12, 0, 0)
+            Position = new KittyEngine.Domain.Math.GamePoint3(12, 0, 0)
         };
 
         var input = new GameCommandInput(GameCommandInput.Synchronize)
@@ -106,14 +106,14 @@ public sealed class SynchronizeBehaviorTests
         state.GameState.Players[1] = new DomainPlayerState(1)
         {
             Guid = "player",
-            Position = new KittyEngine.Game.Math.GamePoint3(1, 0, 0)
+            Position = new KittyEngine.Domain.Math.GamePoint3(1, 0, 0)
         };
 
         state.AuthoritativeGameState = new DomainGameState();
         state.AuthoritativeGameState.Players[1] = new DomainPlayerState(1)
         {
             Guid = "player",
-            Position = new KittyEngine.Game.Math.GamePoint3(5, 0, 0)
+            Position = new KittyEngine.Domain.Math.GamePoint3(5, 0, 0)
         };
 
         return state;

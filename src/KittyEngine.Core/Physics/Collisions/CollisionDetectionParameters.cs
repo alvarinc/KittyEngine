@@ -1,6 +1,6 @@
 using KittyEngine.Domain.Physics;
 using KittyEngine.Domain.State;
-using KittyEngine.Game.Math;
+using KittyEngine.Domain.Math;
 
 namespace KittyEngine.Core.Physics.Collisions
 {

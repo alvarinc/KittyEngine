@@ -1,5 +1,5 @@
 using KittyEngine.Core.Graphics.Assets.Maps;
-using KittyEngine.Game.Math;
+using KittyEngine.Domain.Math;
 using System.IO;
 using System.Text;
 using Xunit;

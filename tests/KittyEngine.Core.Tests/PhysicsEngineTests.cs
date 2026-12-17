@@ -1,7 +1,7 @@
 using KittyEngine.Core.Physics;
 using KittyEngine.Core.Physics.Collisions;
 using KittyEngine.Domain.State;
-using KittyEngine.Game.Math;
+using KittyEngine.Domain.Math;
 using Xunit;
 
 namespace KittyEngine.Core.Tests;
@@ -103,6 +103,6 @@ public class PhysicsEngineTests
 
         public WallSlidingResult ComputeWallSliding(CollisionDetectionParameters parameters, CollisionResult collisionResult) => new();
 
-        public List<KittyEngine.Game.Math.GamePoint3> GetCollidedPoints(CollisionDetectionParameters parameters, CollisionResult collisionResult) => new();
+        public List<KittyEngine.Domain.Math.GamePoint3> GetCollidedPoints(CollisionDetectionParameters parameters, CollisionResult collisionResult) => new();
     }
 }

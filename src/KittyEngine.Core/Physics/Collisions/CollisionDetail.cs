@@ -1,4 +1,4 @@
-﻿using KittyEngine.Game.Geometry;
+﻿using KittyEngine.Domain.Geometry;
 
 namespace KittyEngine.Core.Physics.Collisions
 {

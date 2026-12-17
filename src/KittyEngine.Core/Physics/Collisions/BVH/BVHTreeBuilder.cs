@@ -1,5 +1,5 @@
 ﻿using KittyEngine.Domain.Physics;
-using KittyEngine.Game.Math;
+using KittyEngine.Domain.Math;
 using System.Collections.Generic;
 using System.Linq;
 

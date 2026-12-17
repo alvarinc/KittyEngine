@@ -1,8 +1,8 @@
 using KittyEngine.Rendering.Wpf.Graphics.Models.Builders;
 using KittyEngine.Core.Graphics.Models.Definitions;
 using KittyEngine.Core.Physics.Collisions;
-using KittyEngine.Game.Geometry;
-using KittyEngine.Game.Math;
+using KittyEngine.Domain.Geometry;
+using KittyEngine.Domain.Math;
 using System.Windows.Media.Media3D;
 using DomainCollisionGeometry = KittyEngine.Domain.Physics.CollisionGeometry;
 

@@ -1,4 +1,4 @@
-using KittyEngine.Game.Math;
+using KittyEngine.Domain.Math;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using DrawingColor = System.Drawing.Color;

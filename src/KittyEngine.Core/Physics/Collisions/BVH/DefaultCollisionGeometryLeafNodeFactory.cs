@@ -1,6 +1,6 @@
 using KittyEngine.Core.Graphics.Models.Definitions;
 using KittyEngine.Domain.Physics;
-using KittyEngine.Game.Math;
+using KittyEngine.Domain.Math;
 using DomainCollisionGeometry = KittyEngine.Domain.Physics.CollisionGeometry;
 
 namespace KittyEngine.Core.Physics.Collisions.BVH;
