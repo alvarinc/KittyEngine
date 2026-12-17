@@ -1,5 +1,4 @@
 using KittyEngine.Domain.Physics;
-using KittyEngine.Domain.Graphics.Models.Definitions;
 namespace KittyEngine.Core.Physics.Collisions.BVH;
 
 public sealed class MapCollisionBuilder : IMapCollisionBuilder

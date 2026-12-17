@@ -10,6 +10,7 @@ using KittyEngine.Core.Services.IoC;
 using KittyEngine.Core.Services.Logging.Conenctors;
 using KittyEngine.Core.Services.Logging;
 using System.ComponentModel;
+using KittyEngine.Application.Services.Logging;
 
 namespace KittyEngine.Core.Client.Behaviors.Compositions
 {

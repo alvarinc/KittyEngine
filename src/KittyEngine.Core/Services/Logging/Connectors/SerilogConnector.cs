@@ -1,4 +1,5 @@
 ﻿
+using KittyEngine.Application.Services.Logging;
 using Serilog;
 
 namespace KittyEngine.Core.Services.Logging.Conenctors

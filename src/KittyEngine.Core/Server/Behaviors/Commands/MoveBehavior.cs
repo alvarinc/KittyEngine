@@ -1,6 +1,6 @@
 ﻿using KittyEngine.Application.Server;
 using KittyEngine.Domain.Physics;
-using KittyEngine.Core.Services.Logging;
+using KittyEngine.Application.Services.Logging;
 using KittyEngine.Domain.Math;
 
 namespace KittyEngine.Core.Server.Behaviors.Commands

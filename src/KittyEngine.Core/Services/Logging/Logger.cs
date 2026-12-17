@@ -1,4 +1,6 @@
 ﻿
+using KittyEngine.Application.Services.Logging;
+
 namespace KittyEngine.Core.Services.Logging
 {
     public class Logger : ILogger

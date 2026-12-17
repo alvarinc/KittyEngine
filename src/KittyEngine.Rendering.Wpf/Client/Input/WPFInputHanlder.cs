@@ -2,7 +2,7 @@ using KittyEngine.Core.Client.Behaviors;
 using KittyEngine.Application.Server;
 using KittyEngine.Rendering.Wpf.Client.Input;
 using KittyEngine.Contracts.Client.Input.Models;
-using KittyEngine.Core.Client.Input;
+using KittyEngine.Application.Client.Input;
 using KittyEngine.Contracts.Client.Outputs;
 using KittyEngine.Rendering.Wpf.Client.Input.WPFKeyboard;
 using KittyEngine.Rendering.Wpf.Client.Input.WPFMouse;

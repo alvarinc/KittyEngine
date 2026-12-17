@@ -5,7 +5,7 @@ namespace KittyEngine.Core.Server
     using KittyEngine.Domain.Physics;
     using KittyEngine.Core.Server.Behaviors;
     using KittyEngine.Core.Services;
-    using KittyEngine.Core.Services.Logging;
+    using KittyEngine.Application.Services.Logging;
     using KittyEngine.Core.Synchronization;
     using KittyEngine.Domain.State;
     using Player = KittyEngine.Domain.State.Player;

@@ -1,7 +1,5 @@
 ﻿using KittyEngine.Domain.Physics;
 using KittyEngine.Domain.Math;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace KittyEngine.Core.Physics.Collisions.BVH
 {

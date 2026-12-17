@@ -1,5 +1,5 @@
 using KittyEngine.Application.Server;
-namespace KittyEngine.Core.Client.Input
+namespace KittyEngine.Application.Client.Input
 {
     public interface IInputHandler
     {

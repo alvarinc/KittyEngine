@@ -9,6 +9,7 @@ using KittyEngine.Core.Services.Configuration;
 using KittyEngine.Core.Services.IoC;
 using KittyEngine.Core.Services.Logging;
 using KittyEngine.Core.Services.Logging.Conenctors;
+using KittyEngine.Application.Services.Logging;
 namespace KittyEngine.Core.Server.Behaviors.Compositions
 {
     public class RegisterServicesBehavior : CompositionBehavior

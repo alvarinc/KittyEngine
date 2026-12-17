@@ -1,5 +1,5 @@
 ﻿
-namespace KittyEngine.Core.Services.Logging
+namespace KittyEngine.Application.Services.Logging
 {
     public enum LogLevel
     {

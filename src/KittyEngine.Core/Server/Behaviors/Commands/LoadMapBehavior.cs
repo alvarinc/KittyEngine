@@ -2,7 +2,7 @@ using KittyEngine.Application.Server;
 using KittyEngine.Application.Graphics.Assets.Maps;
 using KittyEngine.Domain.Graphics.Models.Definitions;
 using KittyEngine.Core.Physics.Collisions.BVH;
-using KittyEngine.Core.Services.Logging;
+using KittyEngine.Application.Services.Logging;
 using KittyEngine.Domain.State;
 namespace KittyEngine.Core.Server.Behaviors.Commands
 {

@@ -1,3 +1,5 @@
+using KittyEngine.Application.Services.Logging;
+
 namespace KittyEngine.Core.Services.Logging;
 
 public sealed class NullLogger : ILogger

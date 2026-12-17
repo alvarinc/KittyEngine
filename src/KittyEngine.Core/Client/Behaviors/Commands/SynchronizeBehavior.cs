@@ -1,7 +1,7 @@
 using KittyEngine.Application.Client;
 using KittyEngine.Application.Server;
 using KittyEngine.Core.Physics.Collisions.BVH;
-using KittyEngine.Core.Services.Logging;
+using KittyEngine.Application.Services.Logging;
 using KittyEngine.Domain.State;
 using Microsoft.AspNetCore.JsonPatch;
 using Newtonsoft.Json;

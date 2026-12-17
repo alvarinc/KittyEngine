@@ -4,13 +4,13 @@ namespace KittyEngine.Core.Client
     using KittyEngine.Application.Client;
     using KittyEngine.Contracts;
     using KittyEngine.Core.Client.Behaviors;
-    using KittyEngine.Core.Client.Input;
+    using KittyEngine.Application.Client.Input;
     using KittyEngine.Contracts.Client.Outputs;
     using KittyEngine.Application.Graphics;
     using KittyEngine.Core.Physics.Collisions.BVH;
     using KittyEngine.Domain.State;
     using KittyEngine.Domain.Graphics;
-    using KittyEngine.Core.Services.Logging;
+    using KittyEngine.Application.Services.Logging;
     using Newtonsoft.Json;
     using System.Diagnostics;
 

@@ -1,4 +1,4 @@
-using KittyEngine.Core.Client.Input;
+using KittyEngine.Application.Client.Input;
 using KittyEngine.Contracts.Client.Outputs;
 using KittyEngine.Rendering.Wpf.Client.Outputs;
 using KittyEngine.Rendering.Wpf.Client.Input;

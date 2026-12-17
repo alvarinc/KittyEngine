@@ -1,5 +1,5 @@
 using KittyEngine.Rendering.Wpf.Client.Input;
-using KittyEngine.Core.Client.Input;
+using KittyEngine.Application.Client.Input;
 using KittyEngine.Application.Client;
 using KittyEngine.Application.State;
 using KittyEngine.Contracts.Client.Outputs;

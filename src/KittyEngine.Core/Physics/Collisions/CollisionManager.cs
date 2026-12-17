@@ -1,5 +1,5 @@
 ﻿using KittyEngine.Core.Physics.Collisions.SAT;
-using KittyEngine.Core.Services.Logging;
+using KittyEngine.Application.Services.Logging;
 using KittyEngine.Domain.Geometry;
 using KittyEngine.Domain.Math;
 

@@ -1,4 +1,6 @@
 ﻿
+using KittyEngine.Application.Services.Logging;
+
 namespace KittyEngine.Core.Services.Logging.Conenctors
 {
     public class ConsoleConnector : ILogConnector

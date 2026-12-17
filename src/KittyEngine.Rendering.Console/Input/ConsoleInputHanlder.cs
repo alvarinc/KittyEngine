@@ -4,7 +4,7 @@ using KittyEngine.Rendering.Console.Input.ConsoleKeyboard;
 using KittyEngine.Rendering.Console.Input.ConsoleMouse;
 using KittyEngine.Contracts.Client.Input.Models;
 using KittyEngine.Contracts.Client.Outputs;
-using KittyEngine.Core.Client.Input;
+using KittyEngine.Application.Client.Input;
 namespace KittyEngine.Rendering.Console.Input;
 
 internal class ConsoleInputHanlder : IInputHandler

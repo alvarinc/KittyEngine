@@ -1,5 +1,5 @@
 using KittyEngine.Core;
-using KittyEngine.Core.Client.Input;
+using KittyEngine.Application.Client.Input;
 using KittyEngine.Application.Graphics;
 using KittyEngine.Core.Services.IoC;
 using KittyEngine.Contracts.Client.Outputs;

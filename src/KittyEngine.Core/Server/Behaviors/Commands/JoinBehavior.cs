@@ -1,5 +1,5 @@
 using KittyEngine.Application.Server;
-using KittyEngine.Core.Services.Logging;
+using KittyEngine.Application.Services.Logging;
 using KittyEngine.Domain.State;
 using KittyEngine.Domain.Math;
 

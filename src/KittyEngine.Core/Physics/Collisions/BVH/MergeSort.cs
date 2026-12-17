@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
+﻿
 namespace KittyEngine.Core.Physics.Collisions.BVH
 {
     public class MergeSort
