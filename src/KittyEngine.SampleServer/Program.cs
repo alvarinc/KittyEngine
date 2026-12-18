@@ -1,8 +1,8 @@
 ﻿
 using KittyEngine.Application.Server.Behaviors.Compositions;
-using KittyEngine.Server;
 using KittyEngine.SampleMaps;
 using KittyEngine.Contracts.Composition;
+using KittyEngine.Infrastructure.Server;
 
 namespace KittyEngine.SampleServer
 {

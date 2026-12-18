@@ -4,7 +4,7 @@ using KittyEngine.Contracts.Composition;
 using KittyEngine.Infrastructure.Server.Behaviors.Compositions;
 using KittyEngine.Infrastructure.Services.IoC;
 
-namespace KittyEngine.Server;
+namespace KittyEngine.Infrastructure.Server;
 
 public static class ServerEngine
 {
