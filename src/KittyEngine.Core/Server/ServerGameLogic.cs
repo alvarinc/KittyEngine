@@ -309,7 +309,7 @@ namespace KittyEngine.Core.Server
             {
                 var mode = PeerSynchronizationMode.Patch;
 
-                if (commandResultByPeers.TryGetValue(connectedPeer.Id, out GameCommandResult commandResult))
+                if (commandResultByPeers.TryGetValue(connectedPeer.PeerId, out GameCommandResult commandResult))
                 {
                     if (commandResult.PeerInitializated)
                     {
@@ -320,7 +320,7 @@ namespace KittyEngine.Core.Server
                 var stateSynchronizeCmd = fullStateSynchronizeCmd;
                 if (mode == PeerSynchronizationMode.Patch)
                 {
-                    var localLookDirectionPath = $"/Players/{connectedPeer.Id}/{nameof(KittyEngine.Domain.State.PlayerState.LookDirection)}";
+                    var localLookDirectionPath = $"/Players/{connectedPeer.PeerId}/{nameof(KittyEngine.Domain.State.PlayerState.LookDirection)}";
                     var patchOperations = patchState.Operations
                         .Where(p => !p.path.Equals(localLookDirectionPath, StringComparison.Ordinal)
                             && !p.path.StartsWith(localLookDirectionPath + "/", StringComparison.Ordinal)
@@ -332,13 +332,13 @@ namespace KittyEngine.Core.Server
                     var patchCmd = new GameCommandInput("sync")
                         .WithArgument("entity", "gamestate")
                         .WithArgument("mode", "patch")
-                        .WithArgument("ack", _lastProcessedCommandSequenceByPeer.GetValueOrDefault(connectedPeer.Id).ToString())
+                        .WithArgument("ack", _lastProcessedCommandSequenceByPeer.GetValueOrDefault(connectedPeer.PeerId).ToString())
                         .WithArgument("value", JsonConvert.SerializeObject(patchStateForPeer));
 
                     stateSynchronizeCmd = patchCmd;
                 }
 
-                _logger.Log(LogLevel.Info, $"[Server] Player {connectedPeer.Id} : {mode} synchronize");
+                _logger.Log(LogLevel.Info, $"[Server] Player {connectedPeer.PeerId} : {mode} synchronize");
                 
                 if (mode == PeerSynchronizationMode.Full)
                 {
@@ -347,7 +347,7 @@ namespace KittyEngine.Core.Server
                     {
                         SnapshotSequence = ++_nextSnapshotSequence,
                         ServerTick = serverTick,
-                        LastProcessedCommandSequence = _lastProcessedCommandSequenceByPeer.GetValueOrDefault(connectedPeer.Id),
+                        LastProcessedCommandSequence = _lastProcessedCommandSequenceByPeer.GetValueOrDefault(connectedPeer.PeerId),
                         IsFull = true,
                         StateJson = synchronizer.GetJsonSerializedState()
                     };
@@ -360,11 +360,11 @@ namespace KittyEngine.Core.Server
                     _networkAdapter.SendMessage(connectedPeer, stateSynchronizeCmd);
                 }
 
-                if (!_serverGameState.Players.ContainsKey(connectedPeer.Id))
+                if (!_serverGameState.Players.ContainsKey(connectedPeer.PeerId))
                 {
-                    _logger.Log(LogLevel.Info, $"[Server] Player {connectedPeer.Id} : Disconnect");
-                    connectedPeer.Disconnect();
-                    _applicationServerState.ConnectedUsers.Remove(connectedPeer.Id);
+                    _logger.Log(LogLevel.Info, $"[Server] Player {connectedPeer.PeerId} : Disconnect");
+                    _networkAdapter.Disconnect(connectedPeer);
+                    _applicationServerState.ConnectedUsers.Remove(connectedPeer.PeerId);
                 }
             }
         }

@@ -18,8 +18,7 @@ namespace KittyEngine.Core.Server.Behaviors
 
         public void SendMessage(int peerId, GameCommandInput cmd)
         {
-            var peer = _adapter.GetConnectedPeers().FirstOrDefault(x => x.Id == peerId);
-            _adapter.SendMessage(peer, cmd);
+            _adapter.SendMessage(new ConnectedClient(peerId), cmd);
         }
     }
 }

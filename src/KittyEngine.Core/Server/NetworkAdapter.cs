@@ -19,19 +19,21 @@ namespace KittyEngine.Core.Server
             _serializer = serializer ?? new JsonMessageSerializer();
         }
 
-        public IEnumerable<NetPeer> GetConnectedPeers()
+        public IEnumerable<ConnectedClient> GetConnectedPeers()
         {
             var peers = new List<NetPeer>();
             _server.GetConnectedPeers(peers);
-            return peers;
+            return peers.Select(p => new ConnectedClient(p.Id));
         }
 
-        public void SendMessage(NetPeer peer, GameCommandInput cmd)
+        public void SendMessage(ConnectedClient client, GameCommandInput cmd)
         {
-            if (peer == null)
+            if (client == null)
             {
                 return;
             }
+
+            var peer = GetPeerById(client.PeerId);
 
             var message = GameCommandMessageMapper.ToContract(cmd);
             message.CommandSequence = cmd.CommandSequence > 0
@@ -41,12 +43,13 @@ namespace KittyEngine.Core.Server
             _largeMessageSender.SendLargeMessage(peer, data);
         }
 
-        public void SendSnapshot(NetPeer peer, GameStateSnapshotMessage snapshot)
+        public void SendSnapshot(ConnectedClient client, GameStateSnapshotMessage snapshot)
         {
-            if (peer == null)
+            if (client == null)
             {
                 return;
             }
+            var peer = GetPeerById(client.PeerId);
 
             var data = _serializer.Serialize(snapshot, "game-state-snapshot", snapshot.SnapshotSequence, snapshot.ServerTick);
             _largeMessageSender.SendLargeMessage(peer, data);
@@ -55,6 +58,23 @@ namespace KittyEngine.Core.Server
         public void HandlePeersEvents()
         {
             _server.PollEvents();
+        }
+
+        public void Disconnect(ConnectedClient client)
+        {
+            if (client == null)
+            {
+                return;
+            }
+            var peer = GetPeerById(client.PeerId);
+            peer?.Disconnect();
+        }
+
+        private NetPeer GetPeerById(int peerId)
+        {
+            var peers = new List<NetPeer>();
+            _server.GetConnectedPeers(peers);
+            return peers.FirstOrDefault(p => p.Id == peerId);
         }
     }
 }

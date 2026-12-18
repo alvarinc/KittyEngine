@@ -1,14 +1,15 @@
 ﻿using KittyEngine.Application.Server;
 using KittyEngine.Contracts;
-using LiteNetLib;
 
 namespace KittyEngine.Core.Server
 {
     public interface INetworkAdapter
     {
-        IEnumerable<NetPeer> GetConnectedPeers();
-        void SendMessage(NetPeer peer, GameCommandInput cmd);
-        void SendSnapshot(NetPeer peer, GameStateSnapshotMessage snapshot);
+        IEnumerable<ConnectedClient> GetConnectedPeers();
+        void SendMessage(ConnectedClient client, GameCommandInput cmd);
+        void SendSnapshot(ConnectedClient client, GameStateSnapshotMessage snapshot);
         void HandlePeersEvents();
+
+        void Disconnect(ConnectedClient client);
     }
 }
