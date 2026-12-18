@@ -1,4 +1,4 @@
-using KittyEngine.Core.Client;
+using KittyEngine.Application.Client;
 using KittyEngine.Application.Server;
 using KittyEngine.Contracts;
 using Xunit;

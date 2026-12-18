@@ -1,4 +1,3 @@
-using KittyEngine.Application.Client;
 using KittyEngine.Application.Server;
 using KittyEngine.Application.Physics.Collisions.BVH;
 using KittyEngine.Contracts.Services.Logging;
@@ -6,9 +5,9 @@ using KittyEngine.Domain.State;
 using Microsoft.AspNetCore.JsonPatch;
 using Newtonsoft.Json;
 
-namespace KittyEngine.Core.Client.Behaviors.Commands
+namespace KittyEngine.Application.Client.Behaviors.Commands
 {
-    internal class SynchronizeBehavior : ClientBehavior
+    public class SynchronizeBehavior : ClientBehavior
     {
         private ILogger _logger;
         private IMapCollisionBuilder _mapCollisionBuilder;

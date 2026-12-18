@@ -1,9 +1,10 @@
+using KittyEngine.Application.Client;
+using KittyEngine.Application.Client.Behaviors.Compositions;
 using KittyEngine.Contracts.Client.Model;
-using KittyEngine.Core.Client;
-using KittyEngine.Core.Client.Behaviors.Compositions;
-using KittyEngine.Contracts.Services.Configuration;
 using KittyEngine.Contracts.Composition;
+using KittyEngine.Contracts.Services.Configuration;
 using KittyEngine.Infrastructure.Services.IoC;
+using KittyEngine.Infrastructure.Client.Behaviors.Compositions;
 
 namespace KittyEngine.Rendering.Wpf;
 

@@ -1,4 +1,4 @@
-namespace KittyEngine.Core.Client
+namespace KittyEngine.Application.Client
 {
     using KittyEngine.Application.Server;
     using KittyEngine.Application.Client;
@@ -10,11 +10,11 @@ namespace KittyEngine.Core.Client
     using KittyEngine.Contracts.Services.Logging;
     using KittyEngine.Domain.State;
     using KittyEngine.Domain.Graphics;
-    using KittyEngine.Core.Client.Behaviors;
+    using KittyEngine.Application.Client.Behaviors;
     using Newtonsoft.Json;
     using System.Diagnostics;
 
-    internal class ClientGameLogic : IClientGameLogic
+    public class ClientGameLogic : IClientGameLogic
     {
         private static double _millisecondsPerUpdate = 5;
         private const int MaxNetworkEventsPerTick = 2;

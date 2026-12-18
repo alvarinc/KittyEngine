@@ -1,4 +1,5 @@
-using KittyEngine.Core.Client;
+using KittyEngine.Application.Client;
+using KittyEngine.Infrastructure.Client;
 using Xunit;
 
 namespace KittyEngine.Core.Tests;

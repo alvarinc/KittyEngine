@@ -1,10 +1,10 @@
-using KittyEngine.Core.Client.Behaviors;
 using KittyEngine.Application.Server;
+using KittyEngine.Application.Client.Input;
+using KittyEngine.Application.Client.Behaviors;
+using KittyEngine.Contracts.Client.Input.Models;
 using KittyEngine.Rendering.Console.Input.ConsoleKeyboard;
 using KittyEngine.Rendering.Console.Input.ConsoleMouse;
-using KittyEngine.Contracts.Client.Input.Models;
-using KittyEngine.Contracts.Client.Outputs;
-using KittyEngine.Application.Client.Input;
+
 namespace KittyEngine.Rendering.Console.Input;
 
 internal class ConsoleInputHanlder : IInputHandler

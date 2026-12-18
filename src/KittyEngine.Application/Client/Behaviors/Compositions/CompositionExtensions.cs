@@ -1,7 +1,6 @@
-﻿
-using KittyEngine.Contracts.Composition;
+﻿using KittyEngine.Contracts.Composition;
 
-namespace KittyEngine.Core.Client.Behaviors.Compositions
+namespace KittyEngine.Application.Client.Behaviors.Compositions
 {
     public static class CompositionExtensions
     {
@@ -21,13 +20,13 @@ namespace KittyEngine.Core.Client.Behaviors.Compositions
         public static List<CompositionBehavior> AddFpsClientBehaviors(this List<CompositionBehavior> compositionBehaviors)
         {
             return compositionBehaviors
-                .AddClientBehavior<Inputs.ExitBehavior>()
-                .AddClientBehavior<Inputs.JumpBehavior>()
-                .AddClientBehavior<Inputs.MoveBehavior>()
-                .AddClientBehavior<Inputs.RotateBehavior>()
+                .AddClientBehavior<Application.Client.Behaviors.Inputs.ExitBehavior>()
+                .AddClientBehavior<Application.Client.Behaviors.Inputs.JumpBehavior>()
+                .AddClientBehavior<Application.Client.Behaviors.Inputs.MoveBehavior>()
+                .AddClientBehavior<Application.Client.Behaviors.Inputs.RotateBehavior>()
 
-                .AddClientBehavior<Commands.JoinedBehavior>()
-                .AddClientBehavior<Commands.SynchronizeBehavior>();
+                .AddClientBehavior<Application.Client.Behaviors.Commands.JoinedBehavior>()
+                .AddClientBehavior<Application.Client.Behaviors.Commands.SynchronizeBehavior>();
         }
     }
 }

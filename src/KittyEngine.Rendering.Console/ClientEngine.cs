@@ -1,8 +1,9 @@
+using KittyEngine.Application.Client;
+using KittyEngine.Application.Client.Behaviors.Compositions;
 using KittyEngine.Contracts.Services.Configuration;
 using KittyEngine.Contracts.Client.Model;
-using KittyEngine.Core.Client;
-using KittyEngine.Core.Client.Behaviors.Compositions;
 using KittyEngine.Contracts.Composition;
+using KittyEngine.Infrastructure.Client.Behaviors.Compositions;
 using KittyEngine.Infrastructure.Services.IoC;
 
 namespace KittyEngine.Rendering.Console;
@@ -38,7 +39,7 @@ public static class ClientEngine
         }
 
         var configuration = container.Get<IConfigurationService>();
-        var client = container.Get<KittyEngine.Core.Client.IClientThread>();
+        var client = container.Get<KittyEngine.Application.Client.IClientThread>();
 
         server ??= configuration.GetDefaultServer();
 

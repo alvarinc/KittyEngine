@@ -1,4 +1,3 @@
-using KittyEngine.Core.Client.Behaviors.Inputs;
 using KittyEngine.Application.Server;
 using KittyEngine.Contracts.Client.Model;
 using KittyEngine.Application.Physics;
@@ -8,6 +7,7 @@ using KittyEngine.Domain.Physics;
 using KittyEngine.Domain.State;
 using KittyEngine.Domain.Math;
 using Xunit;
+using KittyEngine.Application.Client.Behaviors.Inputs;
 
 namespace KittyEngine.Core.Tests;
 

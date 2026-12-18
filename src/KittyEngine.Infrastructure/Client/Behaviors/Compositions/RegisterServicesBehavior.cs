@@ -11,8 +11,10 @@ using KittyEngine.Contracts.Composition;
 using KittyEngine.Infrastructure.Services.Configuration;
 using KittyEngine.Infrastructure.Services.Logging.Conenctors;
 using KittyEngine.Infrastructure.Services.Logging;
+using KittyEngine.Application.Client;
+using KittyEngine.Application.Client.Behaviors;
 
-namespace KittyEngine.Core.Client.Behaviors.Compositions
+namespace KittyEngine.Infrastructure.Client.Behaviors.Compositions
 {
     public class RegisterServicesBehavior : CompositionBehavior
     {

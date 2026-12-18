@@ -2,15 +2,15 @@ using System.Collections.Concurrent;
 using KittyEngine.Application.Server;
 using KittyEngine.Contracts;
 
-namespace KittyEngine.Core.Client;
+namespace KittyEngine.Application.Client;
 
-internal enum ClientNetworkEventType
+public enum ClientNetworkEventType
 {
     Command,
     Snapshot
 }
 
-internal sealed record ClientNetworkEvent(
+public sealed record ClientNetworkEvent(
     ClientNetworkEventType Type,
     GameCommandInput? Command,
     GameStateSnapshotMessage? Snapshot)
@@ -26,7 +26,7 @@ internal sealed record ClientNetworkEvent(
     }
 }
 
-internal sealed class ClientNetworkEventQueue
+public sealed class ClientNetworkEventQueue
 {
     private readonly ConcurrentQueue<ClientNetworkEventType> _orderedEventKinds = new();
     private readonly ConcurrentQueue<GameCommandInput> _commands = new();

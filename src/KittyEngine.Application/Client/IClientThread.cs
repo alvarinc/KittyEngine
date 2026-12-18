@@ -1,6 +1,6 @@
 ﻿using KittyEngine.Contracts.Client.Model;
 
-namespace KittyEngine.Core.Client
+namespace KittyEngine.Application.Client
 {
     public interface IClientThread
     {

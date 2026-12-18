@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace KittyEngine.Core.Client;
+namespace KittyEngine.Application.Client;
 
 public sealed record ClientPerformanceMetricsSnapshot(
     long SimulationTicks,

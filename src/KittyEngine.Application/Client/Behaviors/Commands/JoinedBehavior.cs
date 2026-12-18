@@ -1,10 +1,11 @@
 using KittyEngine.Application.Client;
+using KittyEngine.Application.Client.Behaviors;
 using KittyEngine.Application.Server;
 using KittyEngine.Domain.State;
 
-namespace KittyEngine.Core.Client.Behaviors.Commands
+namespace KittyEngine.Application.Client.Behaviors.Commands
 {
-    internal class JoinedBehavior : ClientBehavior
+    public class JoinedBehavior : ClientBehavior
     {
         public override void OnCommandReceived(IClientCommandContext context, GameCommandInput input)
         {

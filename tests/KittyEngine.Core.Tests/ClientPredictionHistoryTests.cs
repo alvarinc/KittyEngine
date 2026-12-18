@@ -1,6 +1,7 @@
-using KittyEngine.Core.Client;
+using KittyEngine.Infrastructure.Client;
 using KittyEngine.Application.Server;
 using Xunit;
+using KittyEngine.Application.Client;
 
 namespace KittyEngine.Core.Tests;
 

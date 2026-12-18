@@ -1,4 +1,4 @@
-﻿namespace KittyEngine.Core.Client
+﻿namespace KittyEngine.Application.Client
 {
     public enum ClientType
     {

@@ -1,13 +1,13 @@
 using KittyEngine.Contracts.Client.Input.Models;
-using KittyEngine.Application.Server;
-using KittyEngine.Domain.Physics;
 using KittyEngine.Contracts.Services.Configuration;
 using KittyEngine.Domain.State;
 using KittyEngine.Domain.Math;
+using KittyEngine.Domain.Physics;
+using KittyEngine.Application.Server;
 
-namespace KittyEngine.Core.Client.Behaviors.Inputs
+namespace KittyEngine.Application.Client.Behaviors.Inputs
 {
-    internal class RotateBehavior : ClientBehavior
+    public class RotateBehavior : ClientBehavior
     {
         private IConfigurationService _configurationService;
         private IPrimitiveMoveService _primitiveMoveService;

@@ -1,7 +1,7 @@
 ﻿using KittyEngine.Application.Server;
 using KittyEngine.Contracts;
 
-namespace KittyEngine.Core.Client
+namespace KittyEngine.Application.Client
 {
     public interface IClientGameLogic
     {

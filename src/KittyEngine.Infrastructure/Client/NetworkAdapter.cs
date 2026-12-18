@@ -1,8 +1,9 @@
 ﻿using LiteNetLib;
 using KittyEngine.Application.Server;
 using KittyEngine.Infrastructure.Services.Network;
+using KittyEngine.Application.Client;
 
-namespace KittyEngine.Core.Client
+namespace KittyEngine.Infrastructure.Client
 {
     public class NetworkAdapter : INetworkAdapter
     {

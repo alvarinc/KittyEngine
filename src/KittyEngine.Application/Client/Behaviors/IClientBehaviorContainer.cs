@@ -2,7 +2,7 @@
 using KittyEngine.Application.Server;
 using KittyEngine.Domain.State;
 
-namespace KittyEngine.Core.Client.Behaviors
+namespace KittyEngine.Application.Client.Behaviors
 {
     public interface IClientBehaviorContainer
     {

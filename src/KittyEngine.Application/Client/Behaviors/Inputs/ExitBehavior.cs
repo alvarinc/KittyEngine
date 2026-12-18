@@ -1,9 +1,8 @@
-using KittyEngine.Contracts.Client.Input.Models;
-using KittyEngine.Application.Client;
 using KittyEngine.Application.State;
 using KittyEngine.Application.Server;
+using KittyEngine.Contracts.Client.Input.Models;
 
-namespace KittyEngine.Core.Client.Behaviors.Inputs
+namespace KittyEngine.Application.Client.Behaviors.Inputs
 {
     public class ExitBehavior : ClientBehavior
     {

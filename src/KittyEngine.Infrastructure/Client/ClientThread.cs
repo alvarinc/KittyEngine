@@ -1,5 +1,6 @@
-namespace KittyEngine.Core.Client
+namespace KittyEngine.Infrastructure.Client
 {
+    using KittyEngine.Application.Client;
     using KittyEngine.Application.Server;
     using KittyEngine.Contracts;
     using KittyEngine.Contracts.Client.Model;

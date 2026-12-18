@@ -1,5 +1,3 @@
-using KittyEngine.Core.Client.Behaviors;
-using KittyEngine.Core.Client.Behaviors.Commands;
 using KittyEngine.Application.Server;
 using KittyEngine.Application.Physics.Collisions.BVH;
 using KittyEngine.Infrastructure.Services.Logging;
@@ -11,6 +9,8 @@ using LiteNetLib;
 using Microsoft.AspNetCore.JsonPatch;
 using Newtonsoft.Json;
 using Xunit;
+using KittyEngine.Application.Client.Behaviors;
+using KittyEngine.Application.Client.Behaviors.Commands;
 
 namespace KittyEngine.Core.Tests;
 
@@ -119,7 +119,7 @@ public sealed class SynchronizeBehaviorTests
 
     private static GameCommandContext CreateContext(AppClientState state)
     {
-        var adapter = new KittyEngine.Core.Client.NetworkAdapter(new NetManager(new EventBasedNetListener()));
+        var adapter = new KittyEngine.Infrastructure.Client.NetworkAdapter(new NetManager(new EventBasedNetListener()));
         var context = new GameCommandContext(adapter, state, state.AuthoritativeGameState);
         return context;
     }

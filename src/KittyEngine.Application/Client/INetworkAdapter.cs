@@ -1,6 +1,6 @@
 ﻿using KittyEngine.Application.Server;
 
-namespace KittyEngine.Core.Client
+namespace KittyEngine.Application.Client
 {
     public interface INetworkAdapter
     {

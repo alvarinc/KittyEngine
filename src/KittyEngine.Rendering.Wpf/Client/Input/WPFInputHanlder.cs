@@ -1,13 +1,10 @@
-using KittyEngine.Core.Client.Behaviors;
 using KittyEngine.Application.Server;
-using KittyEngine.Rendering.Wpf.Client.Input;
-using KittyEngine.Contracts.Client.Input.Models;
 using KittyEngine.Application.Client.Input;
 using KittyEngine.Contracts.Client.Outputs;
 using KittyEngine.Rendering.Wpf.Client.Input.WPFKeyboard;
 using KittyEngine.Rendering.Wpf.Client.Input.WPFMouse;
-using KittyEngine.Rendering.Wpf.Client.Outputs;
 using System.Windows.Controls;
+using KittyEngine.Application.Client.Behaviors;
 
 namespace KittyEngine.Rendering.Wpf.Client.Input
 {
