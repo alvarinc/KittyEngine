@@ -4,7 +4,7 @@ using KittyEngine.Domain.Math;
 
 namespace KittyEngine.Application.Server.Behaviors.Commands
 {
-    internal class RotateBehavior : ServerBehavior
+    public class RotateBehavior : ServerBehavior
     {
         private ILogger _logger;
 

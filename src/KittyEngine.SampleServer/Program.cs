@@ -10,15 +10,29 @@ namespace KittyEngine.SampleServer
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Starting server...");
+            Console.WriteLine("Configure server...");
 
-            ServerEngine.RunServer(onloadBehaviors: behaviors =>
+            var builder = ServerApplication.CreateBuilder();
+
+            // Configure default behaviors
+            builder.AddKittyServerEngine();
+            builder.AddFpsServerBehaviors();
+
+            // Configure custom behaviors
+            builder.ConfigureBehaviors(behaviors =>
             {
                 behaviors
                     .AddComposer(new RegisterSampleAssetsBehavior())
                     .AddComposer(new RegisterSampleMapsBehavior())
                     .AddServerBehavior<StartupBehavior>();
             });
+
+            // Build app
+            var app = builder.Build();
+
+            // Run app
+            Console.WriteLine("Start server...");
+            app.Run();
         }
     }
 }

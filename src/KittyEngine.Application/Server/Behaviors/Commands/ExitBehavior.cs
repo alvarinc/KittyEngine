@@ -3,7 +3,7 @@ using KittyEngine.Contracts.Services.Logging;
 
 namespace KittyEngine.Application.Server.Behaviors.Commands
 {
-    internal class ExitBehavior : ServerBehavior
+    public class ExitBehavior : ServerBehavior
     {
         private ILogger _logger;
 
