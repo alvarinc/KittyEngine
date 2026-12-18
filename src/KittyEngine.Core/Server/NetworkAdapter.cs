@@ -1,7 +1,7 @@
 ﻿using KittyEngine.Application.Server;
 using KittyEngine.Contracts;
 using LiteNetLib;
-using KittyEngine.Core.Services.Network;
+using KittyEngine.Infrastructure.Services.Network;
 
 namespace KittyEngine.Core.Server
 {

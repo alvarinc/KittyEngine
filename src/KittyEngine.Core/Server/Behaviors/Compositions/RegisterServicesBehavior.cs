@@ -5,10 +5,10 @@ using KittyEngine.Application.Graphics.Assets.Maps;
 using KittyEngine.Application.Physics;
 using KittyEngine.Application.Physics.Collisions;
 using KittyEngine.Application.Physics.Collisions.BVH;
-using KittyEngine.Core.Services.Configuration;
-using KittyEngine.Core.Services.IoC;
-using KittyEngine.Core.Services.Logging;
-using KittyEngine.Core.Services.Logging.Conenctors;
+using KittyEngine.Infrastructure.Services.Configuration;
+using KittyEngine.Infrastructure.Services.IoC;
+using KittyEngine.Infrastructure.Services.Logging;
+using KittyEngine.Infrastructure.Services.Logging.Conenctors;
 using KittyEngine.Application.Services.Logging;
 namespace KittyEngine.Core.Server.Behaviors.Compositions
 {

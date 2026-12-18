@@ -1,6 +1,6 @@
 using KittyEngine.Application.Server;
 using KittyEngine.Contracts;
-using KittyEngine.Core.Services.Network;
+using KittyEngine.Infrastructure.Services.Network;
 using Xunit;
 
 namespace KittyEngine.Core.Tests;

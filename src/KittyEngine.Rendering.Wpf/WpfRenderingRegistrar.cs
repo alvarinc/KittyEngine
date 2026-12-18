@@ -7,7 +7,7 @@ using KittyEngine.Application.Graphics;
 using KittyEngine.Rendering.Wpf.Graphics.Models.Builders;
 using KittyEngine.Application.Graphics.Renderer;
 using KittyEngine.Application.Physics.Collisions;
-using KittyEngine.Core.Services.IoC;
+using KittyEngine.Infrastructure.Services.IoC;
 using KittyEngine.Rendering.Wpf.Graphics.Renderer;
 using KittyEngine.Rendering.Wpf.Collision;
 

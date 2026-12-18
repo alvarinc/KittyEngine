@@ -23,6 +23,7 @@
     <ProjectReference Include="..\KittyEngine.Domain\KittyEngine.Domain.csproj" />
     <ProjectReference Include="..\KittyEngine.Application\KittyEngine.Application.csproj" />
     <ProjectReference Include="..\KittyEngine.Contracts\KittyEngine.Contracts.csproj" />
+    <ProjectReference Include="..\KittyEngine.Infrastructure\KittyEngine.Infrastructure.csproj" />
     <PackageReference Include="LiteNetLib" Version="$(LiteNetLibVersion)" />
     <PackageReference Include="Microsoft.AspNetCore.JsonPatch" Version="$(MicrosoftAspNetCoreJsonPatchVersion)" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="$(MicrosoftExtensionsDependencyInjectionVersion)" />

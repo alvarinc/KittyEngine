@@ -1,4 +1,4 @@
-using KittyEngine.Core.Synchronization;
+using KittyEngine.Infrastructure.Synchronization;
 using DomainGameState = KittyEngine.Domain.State.GameState;
 using DomainPlayerState = KittyEngine.Domain.State.PlayerState;
 using Microsoft.AspNetCore.JsonPatch;

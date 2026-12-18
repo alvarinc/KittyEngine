@@ -1,5 +1,5 @@
 using KittyEngine.Application.Server;
-using KittyEngine.Core.Services.Network;
+using KittyEngine.Infrastructure.Services.Network;
 using Newtonsoft.Json;
 using Xunit;
 

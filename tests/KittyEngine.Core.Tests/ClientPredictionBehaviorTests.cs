@@ -3,7 +3,7 @@ using KittyEngine.Application.Server;
 using KittyEngine.Contracts.Client.Model;
 using KittyEngine.Application.Physics;
 using KittyEngine.Application.Physics.Collisions;
-using KittyEngine.Core.Services.Configuration;
+using KittyEngine.Infrastructure.Services.Configuration;
 using KittyEngine.Domain.Physics;
 using KittyEngine.Domain.State;
 using KittyEngine.Domain.Math;

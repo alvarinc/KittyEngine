@@ -3,9 +3,9 @@
     using KittyEngine.Application.Server;
 
     using KittyEngine.Contracts;
-    using KittyEngine.Core.Services.Configuration;
+    using KittyEngine.Infrastructure.Services.Configuration;
     using KittyEngine.Application.Services.Logging;
-    using KittyEngine.Core.Services.Network;
+    using KittyEngine.Infrastructure.Services.Network;
     using LiteNetLib;
     using System;
 
@@ -50,7 +50,7 @@
                 return;
             }
 
-            var gameTime = new Services.GameTime
+            var gameTime = new Infrastructure.Services.GameTime
             {
                 FixedDeltaTime = TimeSpan.FromSeconds(1.0 / 60.0)
             };

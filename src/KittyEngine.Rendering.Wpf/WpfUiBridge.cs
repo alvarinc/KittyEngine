@@ -1,7 +1,7 @@
 using KittyEngine.Contracts.Client.Model;
 using KittyEngine.Contracts.Client.Outputs;
 using KittyEngine.Rendering.Wpf.Client.Outputs;
-using KittyEngine.Core.Services.IoC;
+using KittyEngine.Infrastructure.Services.IoC;
 using System.Windows;
 using System.Windows.Controls;
 

@@ -4,7 +4,7 @@ namespace KittyEngine.Core.Client
     using KittyEngine.Contracts;
     using KittyEngine.Contracts.Client.Model;
     using KittyEngine.Application.Services.Logging;
-    using KittyEngine.Core.Services.Network;
+    using KittyEngine.Infrastructure.Services.Network;
     using LiteNetLib;
     using Newtonsoft.Json;
     using System;
