@@ -10,9 +10,7 @@ namespace KittyEngine.Infrastructure.Server
 
         private Thread _serverThread;
 
-        internal ServerApplication(
-            IServiceContainer services,
-            ServerApplicationOptions options)
+        internal ServerApplication(IServiceContainer services, ServerApplicationOptions options)
         {
             _services = services;
             _options = options;

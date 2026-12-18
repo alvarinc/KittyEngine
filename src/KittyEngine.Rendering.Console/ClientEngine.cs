@@ -19,7 +19,7 @@ public static class ClientEngine
     {
         var container = ContainerBuilder.CreateContainer();
         var compositionBehaviors = new List<CompositionBehavior>()
-            .AddClientBehavior(new RegisterServicesBehavior(ClientType.Console))
+            .AddClientBehavior(new RegisterServicesBehavior())
             .AddFpsClientBehaviors()
             .AddComposer(new RegisterConsoleServicesBehavior());
 

@@ -6,7 +6,7 @@ using KittyEngine.Domain.Math;
 using System.Windows.Media.Media3D;
 using DomainCollisionGeometry = KittyEngine.Domain.Physics.CollisionGeometry;
 
-namespace KittyEngine.Rendering.Wpf.Collision;
+namespace KittyEngine.Rendering.Wpf.Physics.Collision;
 
 public sealed class WpfCollisionGeometryFactory : ICollisionGeometryFactory
 {

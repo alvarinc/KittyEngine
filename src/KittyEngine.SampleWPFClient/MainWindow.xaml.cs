@@ -1,6 +1,7 @@
-﻿using KittyEngine.Rendering.Wpf;
+﻿using KittyEngine.Contracts.Composition;
+using KittyEngine.Infrastructure.Client;
+using KittyEngine.Rendering.Wpf;
 using KittyEngine.SampleMaps;
-using KittyEngine.Contracts.Composition;
 using System.Windows;
 
 namespace KittyEngine.SampleWPFClient
@@ -18,14 +19,31 @@ namespace KittyEngine.SampleWPFClient
 
         private void StartGame()
         {
-            if (WpfEngine.ShowLoginDialog(out var loginResult) == true)
+            if (WpfUiBridge.ShowLoginDialog(out var loginResult))
             {
-                WpfEngine.StartClient(
-                    player: loginResult.PlayerInput, 
-                    server: loginResult.ServerInput, 
-                    placeholder: gameView, 
-                    onloadBehaviors: behaviors => behaviors.AddComposer(new RegisterSampleAssetsBehavior()),
-                    onTerminate: () => Close());
+                var builder = ClientApplication.CreateBuilder();
+
+                // Client configuration
+                builder.Options.Player = loginResult!.PlayerInput;
+                builder.Options.Server = loginResult.ServerInput;
+
+                // Configure default behaviors
+                builder.AddKittyClientEngine();
+                builder.AddFpsClientBehaviors();
+
+                builder.UseWpf(placeholder: gameView, onTerminate: Close);
+
+                // Configure custom behaviors
+                builder.ConfigureBehaviors(behaviors =>
+                {
+                    behaviors.AddComposer(new RegisterSampleAssetsBehavior());
+                });
+
+                // Build app
+                var app = builder.Build();
+
+                // Run app
+                app.Run();
             }
             else
             {

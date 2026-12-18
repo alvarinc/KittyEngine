@@ -18,13 +18,6 @@ namespace KittyEngine.Infrastructure.Client.Behaviors.Compositions
 {
     public class RegisterServicesBehavior : CompositionBehavior
     {
-        private ClientType _clientType;
-
-        public RegisterServicesBehavior(ClientType clientType)
-        {
-            _clientType = clientType;
-        }
-
         public override void OnStartup(IServiceContainer container)
         {
             // IoC
@@ -48,15 +41,6 @@ namespace KittyEngine.Infrastructure.Client.Behaviors.Compositions
             // Behaviors
             container.Register<IClientBehaviorContainer, ClientBehaviorContainer>(ServiceBehavior.Scoped);
 
-            if (_clientType == ClientType.Desktop)
-            {
-                OnWPFStartup(container);
-            }
-            else
-            {
-                OnConsoleStartup(container);
-            }
-
             // Physics
             container.Register<ICollisionGeometryFactory, CoreCollisionGeometryFactory>(ServiceBehavior.Scoped);
             container.Register<IPrimitiveMoveService, PrimitiveMoveService>(ServiceBehavior.Scoped);
@@ -72,18 +56,6 @@ namespace KittyEngine.Infrastructure.Client.Behaviors.Compositions
 
             // Entry point
             container.Register<IClientThread, ClientThread>(ServiceBehavior.Scoped);
-        }
-
-        private void OnConsoleStartup(IServiceContainer container)
-        {
-            // Console-specific adapter wiring is expected from host-level composition
-            // (e.g. KittyEngine.Rendering.Console.RegisterConsoleServicesBehavior).
-        }
-
-        private void OnWPFStartup(IServiceContainer container)
-        {
-            // WPF-specific adapter wiring is now expected from host-level composition
-            // (e.g. KittyEngine.Rendering.Wpf.RegisterWpfServicesBehavior).
         }
     }
 }

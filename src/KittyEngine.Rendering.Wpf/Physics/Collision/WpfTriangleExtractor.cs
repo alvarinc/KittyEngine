@@ -2,7 +2,7 @@ using KittyEngine.Domain.Geometry;
 using KittyEngine.Domain.Math;
 using System.Windows.Media.Media3D;
 
-namespace KittyEngine.Rendering.Wpf.Collision;
+namespace KittyEngine.Rendering.Wpf.Physics.Collision;
 
 internal static class WpfTriangleExtractor
 {

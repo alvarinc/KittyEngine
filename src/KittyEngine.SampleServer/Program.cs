@@ -10,8 +10,6 @@ namespace KittyEngine.SampleServer
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Configure server...");
-
             var builder = ServerApplication.CreateBuilder();
 
             // Configure default behaviors
@@ -31,7 +29,6 @@ namespace KittyEngine.SampleServer
             var app = builder.Build();
 
             // Run app
-            Console.WriteLine("Start server...");
             app.Run();
         }
     }
