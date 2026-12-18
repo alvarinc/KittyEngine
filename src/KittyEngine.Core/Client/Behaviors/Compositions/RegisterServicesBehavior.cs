@@ -4,12 +4,13 @@ using KittyEngine.Application.Graphics.Assets;
 using KittyEngine.Application.Physics;
 using KittyEngine.Application.Physics.Collisions;
 using KittyEngine.Application.Physics.Collisions.BVH;
-using KittyEngine.Application.Services.Logging;
+using KittyEngine.Contracts.Services.Logging;
 using KittyEngine.Infrastructure.Services.Configuration;
-using KittyEngine.Application.Services.IoC;
+using KittyEngine.Contracts.Services.IoC;
 using KittyEngine.Infrastructure.Services.Logging.Conenctors;
 using KittyEngine.Infrastructure.Services.Logging;
-using KittyEngine.Application.Services.Configuration;
+using KittyEngine.Contracts.Services.Configuration;
+using KittyEngine.Contracts.Composition;
 
 namespace KittyEngine.Core.Client.Behaviors.Compositions
 {

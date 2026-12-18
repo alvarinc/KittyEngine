@@ -1,5 +1,5 @@
 ﻿
-namespace KittyEngine.Application.Services.IoC
+namespace KittyEngine.Contracts.Services.IoC
 {
     public enum ServiceBehavior
     {

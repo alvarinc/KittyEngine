@@ -1,4 +1,4 @@
-using KittyEngine.Application.Services.IoC;
+using KittyEngine.Contracts.Services.IoC;
 using KittyEngine.Infrastructure.Services.IoC;
 
 namespace KittyEngine.Core

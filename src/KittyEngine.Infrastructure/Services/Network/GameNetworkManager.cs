@@ -1,4 +1,4 @@
-﻿using KittyEngine.Application.Services.Logging;
+﻿using KittyEngine.Contracts.Services.Logging;
 using KittyEngine.Infrastructure.Services.Logging;
 using LiteNetLib;
 using System.Net;

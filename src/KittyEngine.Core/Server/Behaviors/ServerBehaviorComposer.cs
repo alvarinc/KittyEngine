@@ -1,4 +1,5 @@
-﻿using KittyEngine.Application.Services.IoC;
+﻿using KittyEngine.Contracts.Services.IoC;
+using KittyEngine.Contracts.Composition;
 
 namespace KittyEngine.Core.Server.Behaviors
 {

@@ -1,4 +1,6 @@
 ﻿
+using KittyEngine.Contracts.Composition;
+
 namespace KittyEngine.Core.Client.Behaviors.Compositions
 {
     public static class CompositionExtensions

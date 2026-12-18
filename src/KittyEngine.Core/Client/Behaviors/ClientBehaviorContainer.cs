@@ -1,6 +1,6 @@
 
 using KittyEngine.Application.Server;
-using KittyEngine.Application.Services.IoC;
+using KittyEngine.Contracts.Services.IoC;
 using KittyEngine.Domain.State;
 
 namespace KittyEngine.Core.Client.Behaviors

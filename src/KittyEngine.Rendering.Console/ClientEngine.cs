@@ -1,8 +1,9 @@
-using KittyEngine.Application.Services.Configuration;
+using KittyEngine.Contracts.Services.Configuration;
 using KittyEngine.Contracts.Client.Model;
 using KittyEngine.Core;
 using KittyEngine.Core.Client;
 using KittyEngine.Core.Client.Behaviors.Compositions;
+using KittyEngine.Contracts.Composition;
 
 namespace KittyEngine.Rendering.Console;
 

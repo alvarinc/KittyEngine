@@ -1,6 +1,6 @@
 using KittyEngine.Contracts.Client.Model;
 
-namespace KittyEngine.Application.Services.Configuration
+namespace KittyEngine.Contracts.Services.Configuration
 {
     public interface IConfigurationService
     {

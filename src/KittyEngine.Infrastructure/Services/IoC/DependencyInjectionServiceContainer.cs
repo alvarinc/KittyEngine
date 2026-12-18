@@ -1,4 +1,4 @@
-﻿using KittyEngine.Application.Services.IoC;
+﻿using KittyEngine.Contracts.Services.IoC;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace KittyEngine.Infrastructure.Services.IoC

@@ -1,5 +1,5 @@
 ﻿
-namespace KittyEngine.Application.Services.Logging
+namespace KittyEngine.Contracts.Services.Logging
 {
     public interface ILogger
     {

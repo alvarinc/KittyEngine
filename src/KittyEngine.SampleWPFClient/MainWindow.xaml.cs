@@ -1,6 +1,6 @@
-﻿using KittyEngine.Core;
-using KittyEngine.Rendering.Wpf;
+﻿using KittyEngine.Rendering.Wpf;
 using KittyEngine.SampleMaps;
+using KittyEngine.Contracts.Composition;
 using System.Windows;
 
 namespace KittyEngine.SampleWPFClient

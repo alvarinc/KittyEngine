@@ -1,7 +1,7 @@
 using KittyEngine.Contracts.Client.Input.Models;
 using KittyEngine.Application.Server;
 using KittyEngine.Domain.Physics;
-using KittyEngine.Application.Services.Configuration;
+using KittyEngine.Contracts.Services.Configuration;
 using KittyEngine.Domain.State;
 using KittyEngine.Domain.Math;
 

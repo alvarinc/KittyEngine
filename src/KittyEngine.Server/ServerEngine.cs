@@ -1,6 +1,7 @@
 using KittyEngine.Core;
 using KittyEngine.Application.Graphics.Assets.Maps;
 using KittyEngine.Core.Server.Behaviors.Compositions;
+using KittyEngine.Contracts.Composition;
 
 namespace KittyEngine.Server;
 

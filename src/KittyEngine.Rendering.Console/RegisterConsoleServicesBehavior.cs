@@ -1,11 +1,12 @@
 using KittyEngine.Core;
 using KittyEngine.Application.Client.Input;
 using KittyEngine.Application.Graphics;
-using KittyEngine.Application.Services.IoC;
+using KittyEngine.Contracts.Services.IoC;
 using KittyEngine.Contracts.Client.Outputs;
 using KittyEngine.Rendering.Console.Input;
 using KittyEngine.Rendering.Console.Outputs;
 using KittyEngine.Rendering.Console.Renderer;
+using KittyEngine.Contracts.Composition;
 
 namespace KittyEngine.Rendering.Console;
 
