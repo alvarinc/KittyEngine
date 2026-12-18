@@ -1,3 +1,4 @@
+using KittyEngine.Application.Services.Configuration;
 using KittyEngine.Contracts.Client.Model;
 
 namespace KittyEngine.Infrastructure.Services.Configuration

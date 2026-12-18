@@ -1,4 +1,4 @@
-﻿namespace KittyEngine.Infrastructure.Services.Configuration
+﻿namespace KittyEngine.Application.Services.Configuration
 {
     public struct MouseSettings
     {

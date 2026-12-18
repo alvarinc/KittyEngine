@@ -6,10 +6,12 @@ using KittyEngine.Application.Physics;
 using KittyEngine.Application.Physics.Collisions;
 using KittyEngine.Application.Physics.Collisions.BVH;
 using KittyEngine.Infrastructure.Services.Configuration;
-using KittyEngine.Infrastructure.Services.IoC;
+using KittyEngine.Application.Services.IoC;
 using KittyEngine.Infrastructure.Services.Logging;
 using KittyEngine.Infrastructure.Services.Logging.Conenctors;
 using KittyEngine.Application.Services.Logging;
+using KittyEngine.Application.Services.Configuration;
+
 namespace KittyEngine.Core.Server.Behaviors.Compositions
 {
     public class RegisterServicesBehavior : CompositionBehavior

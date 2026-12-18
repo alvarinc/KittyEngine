@@ -1,7 +1,7 @@
 ﻿using KittyEngine.Core;
 using KittyEngine.Application.Graphics.Assets;
 using KittyEngine.Application.Graphics.Assets.Maps;
-using KittyEngine.Infrastructure.Services.IoC;
+using KittyEngine.Application.Services.IoC;
 using KittyEngine.SampleMaps.Maze;
 using System.Reflection;
 

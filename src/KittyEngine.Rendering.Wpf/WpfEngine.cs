@@ -3,8 +3,7 @@ using KittyEngine.Core;
 using CoreClient = KittyEngine.Core.Client.Client;
 using KittyEngine.Core.Client;
 using KittyEngine.Core.Client.Behaviors.Compositions;
-using KittyEngine.Infrastructure.Services.Configuration;
-using KittyEngine.Infrastructure.Services.IoC;
+using KittyEngine.Application.Services.Configuration;
 
 namespace KittyEngine.Rendering.Wpf;
 

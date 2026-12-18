@@ -3,7 +3,7 @@
     using KittyEngine.Application.Server;
 
     using KittyEngine.Contracts;
-    using KittyEngine.Infrastructure.Services.Configuration;
+    using KittyEngine.Application.Services.Configuration;
     using KittyEngine.Application.Services.Logging;
     using KittyEngine.Infrastructure.Services.Network;
     using LiteNetLib;

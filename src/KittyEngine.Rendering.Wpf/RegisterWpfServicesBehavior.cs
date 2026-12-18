@@ -1,5 +1,5 @@
 using KittyEngine.Core;
-using KittyEngine.Infrastructure.Services.IoC;
+using KittyEngine.Application.Services.IoC;
 
 namespace KittyEngine.Rendering.Wpf;
 

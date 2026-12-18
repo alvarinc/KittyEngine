@@ -1,5 +1,5 @@
 ﻿
-namespace KittyEngine.Infrastructure.Services.IoC
+namespace KittyEngine.Application.Services.IoC
 {
     public interface IServiceContainer
     {
