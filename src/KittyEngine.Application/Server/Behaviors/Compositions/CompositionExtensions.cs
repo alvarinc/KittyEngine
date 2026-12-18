@@ -1,7 +1,7 @@
 ﻿
 using KittyEngine.Contracts.Composition;
 
-namespace KittyEngine.Core.Server.Behaviors.Compositions
+namespace KittyEngine.Application.Server.Behaviors.Compositions
 {
     public static class CompositionExtensions
     {

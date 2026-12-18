@@ -1,13 +1,13 @@
-namespace KittyEngine.Core.Server
+namespace KittyEngine.Application.Server
 {
-    using KittyEngine.Application.Server;
+    using KittyEngine.Application.Server.Behaviors;
     using KittyEngine.Contracts;
-    using KittyEngine.Domain.Physics;
-    using KittyEngine.Core.Server.Behaviors;
-    using KittyEngine.Infrastructure.Services;
+    using KittyEngine.Contracts.Services;
     using KittyEngine.Contracts.Services.Logging;
-    using KittyEngine.Infrastructure.Synchronization;
+    using KittyEngine.Contracts.Synchronization;
+    using KittyEngine.Domain.Physics;
     using KittyEngine.Domain.State;
+        
     using Microsoft.AspNetCore.JsonPatch;
     using Newtonsoft.Json;
     using Newtonsoft.Json.Serialization;
@@ -27,12 +27,12 @@ namespace KittyEngine.Core.Server
 
         void OnStartGame();
 
-        void GameLoop(GameTime gameTime);
+        void GameLoop(IGameTime gameTime);
 
         void OnStopGame();
     }
 
-    internal class ServerGameLogic : IServerGameLogic
+    public class ServerGameLogic : IServerGameLogic
     {
         private class GameCommandRequest
         {
@@ -57,6 +57,7 @@ namespace KittyEngine.Core.Server
         private readonly IPhysicsEngine _physicsEngine;
         private readonly IServerBehaviorContainer _serverBehaviorContainer;
         private readonly KittyEngine.Application.State.ServerState _applicationServerState;
+        private readonly IStateSynchronizerFactory _synchronizerFactory;
         private readonly GameState _serverGameState;
         private readonly IGameCommandValidator _commandValidator;
         private readonly Dictionary<int, long> _lastProcessedCommandSequenceByPeer = new();
@@ -77,6 +78,7 @@ namespace KittyEngine.Core.Server
             IPhysicsEngine physicsEngine,
             IServerBehaviorContainer serverBehaviorContainer,
             KittyEngine.Application.State.ServerState applicationServerState,
+            IStateSynchronizerFactory synchronizerFactory,
             IGameCommandValidator commandValidator)
         {
             _logger = logger;
@@ -84,6 +86,7 @@ namespace KittyEngine.Core.Server
             _serverBehaviorContainer = serverBehaviorContainer;
             _applicationServerState = applicationServerState;
             _serverGameState = applicationServerState.GameState;
+            _synchronizerFactory = synchronizerFactory;
             _commandValidator = commandValidator;
         }
 
@@ -150,7 +153,7 @@ namespace KittyEngine.Core.Server
             }
         }
 
-        public void GameLoop(GameTime gameTime)
+        public void GameLoop(IGameTime gameTime)
         {
             EnsureIsConnected();
             _lastServerTick = gameTime.Tick;
@@ -158,7 +161,7 @@ namespace KittyEngine.Core.Server
             // Get clients inputs
             _networkAdapter.HandlePeersEvents();
 
-            var synchronizer = new StateSynchronizer<GameState>(_serverGameState);
+            var synchronizer = _synchronizerFactory.Create(_serverGameState);
 
             // Update players
             var commandResultByPeers = ExecuteCommands(gameTime.Tick);
@@ -179,7 +182,6 @@ namespace KittyEngine.Core.Server
             SynchronizeClients(commandResultByPeers, synchronizer, gameTime.Tick);
             SyncServerGameStateToApplicationState();
             LogServerDiagnostics(commandResultByPeers);
-
         }
 
         public void OnStopGame()
@@ -249,7 +251,7 @@ namespace KittyEngine.Core.Server
                 }
             }
 
-            var synchronizer = new StateSynchronizer<GameState>(_serverGameState);
+            var synchronizer = _synchronizerFactory.Create(_serverGameState);
 
             var behaviors = _serverBehaviorContainer.GetBehaviors();
             var result = new GameCommandResult();
@@ -286,7 +288,7 @@ namespace KittyEngine.Core.Server
             }
         }
 
-        private void SynchronizeClients(Dictionary<int, GameCommandResult> commandResultByPeers, StateSynchronizer<GameState> synchronizer, long serverTick)
+        private void SynchronizeClients(Dictionary<int, GameCommandResult> commandResultByPeers, IStateSynchronizer<GameState> synchronizer, long serverTick)
         {
             _lastPatchedPeerCount = 0;
             _lastFullPeerCount = 0;

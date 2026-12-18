@@ -9,7 +9,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\KittyEngine.Core\KittyEngine.Core.csproj" />
     <ProjectReference Include="..\KittyEngine.Rendering.Wpf\KittyEngine.Rendering.Wpf.csproj" />
     <ProjectReference Include="..\KittyEngine.SampleMaps\KittyEngine.SampleMaps.csproj" />
   </ItemGroup>

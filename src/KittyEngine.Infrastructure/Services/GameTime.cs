@@ -1,8 +1,9 @@
-﻿using System.Diagnostics;
+﻿using KittyEngine.Contracts.Services;
+using System.Diagnostics;
 
 namespace KittyEngine.Infrastructure.Services
 {
-    public class GameTime
+    public class GameTime : IGameTime
     {
         private Stopwatch _totalStopwatch;
         private Stopwatch _deltaStopwatch;
@@ -38,11 +39,6 @@ namespace KittyEngine.Infrastructure.Services
         {
             _totalStopwatch.Start();
             _deltaStopwatch.Start();
-        }
-
-        public void Mark()
-        {
-            _deltaStopwatch.Restart();
         }
 
         public void AdvanceTick()

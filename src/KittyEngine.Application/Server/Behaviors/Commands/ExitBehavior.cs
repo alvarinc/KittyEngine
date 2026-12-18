@@ -1,7 +1,7 @@
 ﻿using KittyEngine.Application.Server;
 using KittyEngine.Contracts.Services.Logging;
 
-namespace KittyEngine.Core.Server.Behaviors.Commands
+namespace KittyEngine.Application.Server.Behaviors.Commands
 {
     internal class ExitBehavior : ServerBehavior
     {

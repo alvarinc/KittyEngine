@@ -1,6 +1,7 @@
 using KittyEngine.Application.Graphics.Assets.Maps;
-using KittyEngine.Core.Server.Behaviors.Compositions;
+using KittyEngine.Application.Server.Behaviors.Compositions;
 using KittyEngine.Contracts.Composition;
+using KittyEngine.Infrastructure.Server.Behaviors.Compositions;
 using KittyEngine.Infrastructure.Services.IoC;
 
 namespace KittyEngine.Server;
@@ -36,7 +37,7 @@ public static class ServerEngine
 
         container.Get<IMapBuilderFactory>().RegisterMapsFromAssets();
 
-        var server = container.Get<KittyEngine.Core.Server.IServerThread>();
+        var server = container.Get<KittyEngine.Application.Server.IServerThread>();
 
         var thread = new Thread(() => server.Run(port, cancellationToken));
         thread.Name = "GameServer";

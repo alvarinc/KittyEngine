@@ -4,7 +4,7 @@ using KittyEngine.Application.Physics.Collisions.BVH;
 using KittyEngine.Contracts.Services.Logging;
 using KittyEngine.Domain.State;
 
-namespace KittyEngine.Core.Server.Behaviors.Commands
+namespace KittyEngine.Application.Server.Behaviors.Commands
 {
     public class LoadMapBehavior : ServerBehavior
     {

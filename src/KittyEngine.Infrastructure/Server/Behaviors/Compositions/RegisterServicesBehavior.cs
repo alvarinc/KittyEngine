@@ -1,19 +1,22 @@
 using KittyEngine.Application.Graphics.Assets;
-using KittyEngine.Application.Server;
 using KittyEngine.Application.Graphics.Assets.Maps;
 using KittyEngine.Application.Physics;
 using KittyEngine.Application.Physics.Collisions;
 using KittyEngine.Application.Physics.Collisions.BVH;
+using KittyEngine.Application.Server;
+using KittyEngine.Application.Server.Behaviors;
+using KittyEngine.Contracts.Composition;
+using KittyEngine.Contracts.Services.Configuration;
 using KittyEngine.Contracts.Services.IoC;
 using KittyEngine.Contracts.Services.Logging;
-using KittyEngine.Contracts.Services.Configuration;
-using KittyEngine.Contracts.Composition;
+using KittyEngine.Contracts.Synchronization;
 using KittyEngine.Domain.Physics;
 using KittyEngine.Infrastructure.Services.Configuration;
 using KittyEngine.Infrastructure.Services.Logging;
 using KittyEngine.Infrastructure.Services.Logging.Conenctors;
+using KittyEngine.Infrastructure.Synchronization;
 
-namespace KittyEngine.Core.Server.Behaviors.Compositions
+namespace KittyEngine.Infrastructure.Server.Behaviors.Compositions
 {
     public class RegisterServicesBehavior : CompositionBehavior
     {
@@ -37,6 +40,7 @@ namespace KittyEngine.Core.Server.Behaviors.Compositions
 
             // State
             container.Register<KittyEngine.Application.State.ServerState>(ServiceBehavior.Scoped);
+            container.Register<IStateSynchronizerFactory, StateSynchronizerFactory>(ServiceBehavior.Scoped);
 
             // Behaviors
             container.Register<IServerBehaviorContainer, ServerBehaviorContainer>(ServiceBehavior.Scoped);

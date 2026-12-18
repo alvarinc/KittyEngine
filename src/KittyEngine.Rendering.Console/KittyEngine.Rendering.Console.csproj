@@ -9,8 +9,8 @@
 
   <ItemGroup>
 	<ProjectReference Include="..\KittyEngine.Application\KittyEngine.Application.csproj" />
-	<ProjectReference Include="..\KittyEngine.Core\KittyEngine.Core.csproj" />
 	<ProjectReference Include="..\KittyEngine.Contracts\KittyEngine.Contracts.csproj" />
+	<ProjectReference Include="..\KittyEngine.Infrastructure\KittyEngine.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

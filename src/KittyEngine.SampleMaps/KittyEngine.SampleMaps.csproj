@@ -151,7 +151,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\KittyEngine.Core\KittyEngine.Core.csproj" />
+    <ProjectReference Include="..\KittyEngine.Application\KittyEngine.Application.csproj" />
+    <ProjectReference Include="..\KittyEngine.Domain\KittyEngine.Domain.csproj" />
   </ItemGroup>
 
 </Project>

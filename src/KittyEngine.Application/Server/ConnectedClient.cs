@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace KittyEngine.Core.Server
+﻿namespace KittyEngine.Application.Server
 {
     public class ConnectedClient
     {

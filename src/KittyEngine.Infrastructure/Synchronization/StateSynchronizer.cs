@@ -1,3 +1,4 @@
+using KittyEngine.Contracts.Synchronization;
 using KittyEngine.Infrastructure.Common;
 using Microsoft.AspNetCore.JsonPatch;
 using Newtonsoft.Json;
@@ -6,7 +7,7 @@ using Newtonsoft.Json.Serialization;
 
 namespace KittyEngine.Infrastructure.Synchronization;
 
-public class StateSynchronizer<TSynchronized>
+public class StateSynchronizer<TSynchronized> : IStateSynchronizer<TSynchronized>
 {
     private sealed class SynchronizationContractResolver : DefaultContractResolver
     {

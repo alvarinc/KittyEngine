@@ -9,13 +9,10 @@
 
   <ItemGroup>
     <Compile Remove="Graphics\**" />
-    <Compile Remove="Server\Model\**" />
     <Compile Remove="State\**" />
     <EmbeddedResource Remove="Graphics\**" />
-    <EmbeddedResource Remove="Server\Model\**" />
     <EmbeddedResource Remove="State\**" />
     <None Remove="Graphics\**" />
-    <None Remove="Server\Model\**" />
     <None Remove="State\**" />
   </ItemGroup>
 

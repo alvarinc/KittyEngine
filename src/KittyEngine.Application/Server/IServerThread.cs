@@ -1,6 +1,5 @@
-﻿using KittyEngine.Application.Server;
-
-namespace KittyEngine.Core.Server
+﻿
+namespace KittyEngine.Application.Server
 {
     public interface IServerThread
     {

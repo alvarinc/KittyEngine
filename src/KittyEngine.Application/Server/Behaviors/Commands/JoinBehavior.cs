@@ -3,7 +3,7 @@ using KittyEngine.Contracts.Services.Logging;
 using KittyEngine.Domain.State;
 using KittyEngine.Domain.Math;
 
-namespace KittyEngine.Core.Server.Behaviors.Commands
+namespace KittyEngine.Application.Server.Behaviors.Commands
 {
     public class JoinBehavior : ServerBehavior
     {

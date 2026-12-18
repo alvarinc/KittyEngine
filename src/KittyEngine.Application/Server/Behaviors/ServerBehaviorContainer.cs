@@ -1,7 +1,7 @@
 ﻿
 using KittyEngine.Contracts.Services.IoC;
 
-namespace KittyEngine.Core.Server.Behaviors
+namespace KittyEngine.Application.Server.Behaviors
 {
     public class ServerBehaviorContainer : IServerBehaviorContainer
     {

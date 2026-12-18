@@ -1,4 +1,4 @@
-﻿namespace KittyEngine.Core.Server
+﻿namespace KittyEngine.Infrastructure.Server
 {
     using KittyEngine.Application.Server;
 

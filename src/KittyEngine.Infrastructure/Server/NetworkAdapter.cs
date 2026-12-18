@@ -3,7 +3,7 @@ using KittyEngine.Contracts;
 using LiteNetLib;
 using KittyEngine.Infrastructure.Services.Network;
 
-namespace KittyEngine.Core.Server
+namespace KittyEngine.Infrastructure.Server
 {
     public class NetworkAdapter : INetworkAdapter
     {

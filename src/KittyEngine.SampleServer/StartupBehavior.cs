@@ -1,13 +1,13 @@
 ﻿using KittyEngine.Application.Server;
-using KittyEngine.Core.Server.Behaviors;
+using KittyEngine.Application.Server.Behaviors;
 
 namespace KittyEngine.SampleServer
 {
     public class StartupBehavior : ServerBehavior
     {
-        private Core.Server.IServerThread _server;
+        private Application.Server.IServerThread _server;
 
-        public StartupBehavior(Core.Server.IServerThread server)
+        public StartupBehavior(Application.Server.IServerThread server)
         {
             _server = server;
         }

@@ -1,4 +1,3 @@
-using KittyEngine.Core;
 using KittyEngine.Contracts.Services.IoC;
 using KittyEngine.Contracts.Composition;
 

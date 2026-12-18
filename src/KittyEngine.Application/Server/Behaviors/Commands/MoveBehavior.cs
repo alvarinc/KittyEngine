@@ -3,7 +3,7 @@ using KittyEngine.Domain.Physics;
 using KittyEngine.Contracts.Services.Logging;
 using KittyEngine.Domain.Math;
 
-namespace KittyEngine.Core.Server.Behaviors.Commands
+namespace KittyEngine.Application.Server.Behaviors.Commands
 {
     public class MoveBehavior : ServerBehavior
     {

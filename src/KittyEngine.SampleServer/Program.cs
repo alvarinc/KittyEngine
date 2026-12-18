@@ -1,5 +1,5 @@
 ﻿
-using KittyEngine.Core.Server.Behaviors.Compositions;
+using KittyEngine.Application.Server.Behaviors.Compositions;
 using KittyEngine.Server;
 using KittyEngine.SampleMaps;
 using KittyEngine.Contracts.Composition;

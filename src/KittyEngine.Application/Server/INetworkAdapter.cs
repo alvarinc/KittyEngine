@@ -1,7 +1,7 @@
 ﻿using KittyEngine.Application.Server;
 using KittyEngine.Contracts;
 
-namespace KittyEngine.Core.Server
+namespace KittyEngine.Application.Server
 {
     public interface INetworkAdapter
     {

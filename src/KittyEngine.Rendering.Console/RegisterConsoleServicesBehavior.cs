@@ -1,4 +1,3 @@
-using KittyEngine.Core;
 using KittyEngine.Application.Client.Input;
 using KittyEngine.Application.Graphics;
 using KittyEngine.Contracts.Services.IoC;

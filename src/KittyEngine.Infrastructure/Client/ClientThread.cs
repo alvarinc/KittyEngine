@@ -147,7 +147,7 @@ namespace KittyEngine.Infrastructure.Client
 
             _listener = new EventBasedNetListener();
             _client = new NetManager(_listener);
-            _networkAdapter = new NetworkAdapter(_client, _serializer);
+            _networkAdapter = new Client.NetworkAdapter(_client, _serializer);
             _gameLogic.Bind(_networkAdapter);
 
             _listener.PeerConnectedEvent += peer =>

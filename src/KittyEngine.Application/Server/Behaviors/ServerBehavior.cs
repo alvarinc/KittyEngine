@@ -1,6 +1,6 @@
 ﻿using KittyEngine.Application.Server;
 
-namespace KittyEngine.Core.Server.Behaviors
+namespace KittyEngine.Application.Server.Behaviors
 {
     public class ServerBehavior
     {

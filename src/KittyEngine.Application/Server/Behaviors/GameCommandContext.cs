@@ -1,7 +1,7 @@
 using KittyEngine.Application.Server;
 using KittyEngine.Domain.State;
 
-namespace KittyEngine.Core.Server.Behaviors
+namespace KittyEngine.Application.Server.Behaviors
 {
     public class GameCommandContext : IServerCommandContext
     {

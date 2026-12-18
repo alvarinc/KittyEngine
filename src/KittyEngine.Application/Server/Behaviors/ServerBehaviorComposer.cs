@@ -1,7 +1,7 @@
 ﻿using KittyEngine.Contracts.Services.IoC;
 using KittyEngine.Contracts.Composition;
 
-namespace KittyEngine.Core.Server.Behaviors
+namespace KittyEngine.Application.Server.Behaviors
 {
     public class ServerBehaviorComposer<TServerBehavior> : CompositionBehavior where TServerBehavior : ServerBehavior
     {

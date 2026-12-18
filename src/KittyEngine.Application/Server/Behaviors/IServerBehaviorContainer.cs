@@ -1,5 +1,5 @@
 ﻿
-namespace KittyEngine.Core.Server.Behaviors
+namespace KittyEngine.Application.Server.Behaviors
 {
     public interface IServerBehaviorContainer
     {
