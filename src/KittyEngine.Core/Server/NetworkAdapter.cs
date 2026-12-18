@@ -5,7 +5,7 @@ using KittyEngine.Infrastructure.Services.Network;
 
 namespace KittyEngine.Core.Server
 {
-    public class NetworkAdapter
+    public class NetworkAdapter : INetworkAdapter
     {
         private NetManager _server;
         private LargeMessageSender _largeMessageSender;

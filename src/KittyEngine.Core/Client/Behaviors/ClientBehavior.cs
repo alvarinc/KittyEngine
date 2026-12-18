@@ -2,6 +2,7 @@ using KittyEngine.Contracts.Client.Input.Models;
 using KittyEngine.Application.Client;
 using KittyEngine.Application.Server;
 using KittyEngine.Domain.State;
+
 namespace KittyEngine.Core.Client.Behaviors
 {
     public abstract class ClientBehavior

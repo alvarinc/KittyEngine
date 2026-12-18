@@ -7,11 +7,11 @@ namespace KittyEngine.Core.Server.Behaviors
 {
     public class GameCommandContext : IServerCommandContext
     {
-        private readonly NetworkAdapter _adapter;
+        private readonly INetworkAdapter _adapter;
         public GameState GameState { get; }
         public Player Player { get; }
 
-        public GameCommandContext(NetworkAdapter adapter, GameState gameState, Player player)
+        public GameCommandContext(INetworkAdapter adapter, GameState gameState, Player player)
         {
             _adapter = adapter;
             GameState = gameState;

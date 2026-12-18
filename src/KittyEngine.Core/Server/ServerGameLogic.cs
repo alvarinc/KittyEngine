@@ -19,7 +19,7 @@ namespace KittyEngine.Core.Server
 
     public interface IServerGameLogic
     {
-        void Bind(NetworkAdapter networkAdapter);
+        void Bind(INetworkAdapter networkAdapter);
 
         void OnClientConnected(NetPeer peer);
 
@@ -71,7 +71,7 @@ namespace KittyEngine.Core.Server
         private int _lastPatchedPeerCount;
         private int _lastFullPeerCount;
 
-        private NetworkAdapter _networkAdapter;
+        private INetworkAdapter _networkAdapter;
         private readonly ConcurrentQueue<GameCommandRequest> _gameCommandRequests = new();
 
         public ServerGameLogic(
@@ -94,7 +94,7 @@ namespace KittyEngine.Core.Server
             _applicationServerState.GameState = _serverGameState;
         }
 
-        public void Bind(NetworkAdapter networkAdapter)
+        public void Bind(INetworkAdapter networkAdapter)
         {
             if (_networkAdapter != null)
             {

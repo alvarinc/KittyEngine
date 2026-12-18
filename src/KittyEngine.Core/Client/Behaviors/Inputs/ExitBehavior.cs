@@ -2,6 +2,7 @@ using KittyEngine.Contracts.Client.Input.Models;
 using KittyEngine.Application.Client;
 using KittyEngine.Application.State;
 using KittyEngine.Application.Server;
+
 namespace KittyEngine.Core.Client.Behaviors.Inputs
 {
     public class ExitBehavior : ClientBehavior

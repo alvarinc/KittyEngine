@@ -1,6 +1,5 @@
 ﻿using KittyEngine.Contracts.Services.IoC;
 using KittyEngine.Contracts.Composition;
-using KittyEngine.Contracts.Services.IoC;
 
 namespace KittyEngine.Core.Client.Behaviors.Compositions
 {

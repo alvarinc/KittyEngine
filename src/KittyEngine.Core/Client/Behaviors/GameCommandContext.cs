@@ -1,11 +1,12 @@
 using KittyEngine.Application.Client;
 using KittyEngine.Application.Server;
 using KittyEngine.Domain.State;
+
 namespace KittyEngine.Core.Client.Behaviors
 {
     public class GameCommandContext : IClientCommandContext
     {
-        private NetworkAdapter _adapter;
+        private INetworkAdapter _adapter;
 
         public KittyEngine.Application.State.ClientState State { get; }
         public GameState AuthoritativeGameState { get; set; }
@@ -14,7 +15,7 @@ namespace KittyEngine.Core.Client.Behaviors
         public int PeerId => _adapter.PeerId ?? throw new InvalidOperationException("The client is not connected to a peer.");
 
         public GameCommandContext(
-            NetworkAdapter adapter,
+            INetworkAdapter adapter,
             KittyEngine.Application.State.ClientState state,
             GameState authoritativeGameState)
         {

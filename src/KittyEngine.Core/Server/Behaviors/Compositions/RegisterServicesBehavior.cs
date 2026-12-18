@@ -1,17 +1,17 @@
 using KittyEngine.Application.Graphics.Assets;
 using KittyEngine.Application.Server;
-using KittyEngine.Domain.Physics;
 using KittyEngine.Application.Graphics.Assets.Maps;
 using KittyEngine.Application.Physics;
 using KittyEngine.Application.Physics.Collisions;
 using KittyEngine.Application.Physics.Collisions.BVH;
-using KittyEngine.Infrastructure.Services.Configuration;
 using KittyEngine.Contracts.Services.IoC;
-using KittyEngine.Infrastructure.Services.Logging;
-using KittyEngine.Infrastructure.Services.Logging.Conenctors;
 using KittyEngine.Contracts.Services.Logging;
 using KittyEngine.Contracts.Services.Configuration;
 using KittyEngine.Contracts.Composition;
+using KittyEngine.Domain.Physics;
+using KittyEngine.Infrastructure.Services.Configuration;
+using KittyEngine.Infrastructure.Services.Logging;
+using KittyEngine.Infrastructure.Services.Logging.Conenctors;
 
 namespace KittyEngine.Core.Server.Behaviors.Compositions
 {

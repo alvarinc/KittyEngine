@@ -16,7 +16,7 @@ namespace KittyEngine.Core.Client
 
     public interface IClientGameLogic
     {
-        void Bind(NetworkAdapter networkAdapter);
+        void Bind(INetworkAdapter networkAdapter);
 
         void HandleServerMessage(GameCommandInput input);
 
@@ -36,7 +36,7 @@ namespace KittyEngine.Core.Client
 
         private bool _gameStateUpdated = false;
 
-        private NetworkAdapter _networkAdapter;
+        private INetworkAdapter _networkAdapter;
 
         private ILogger _logger;
         private IRenderer _renderer;
@@ -92,7 +92,7 @@ namespace KittyEngine.Core.Client
             // Mode is application-owned during bridge phase.
         }
 
-        public void Bind(NetworkAdapter networkAdapter)
+        public void Bind(INetworkAdapter networkAdapter)
         {
             if (_networkAdapter != null)
             {
