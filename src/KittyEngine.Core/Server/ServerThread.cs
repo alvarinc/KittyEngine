@@ -9,7 +9,7 @@
     using LiteNetLib;
     using System;
 
-    public class Server
+    public class ServerThread : IServerThread
     {
         private NetManager _server;
         private EventBasedNetListener _listener;
@@ -20,7 +20,7 @@
         private IServerGameLogic _gameLogic;
         private readonly IMessageSerializer _serializer;
 
-        public Server(ILogger logger, IConfigurationService configuration, IServerGameLogic gameLogic)
+        public ServerThread(ILogger logger, IConfigurationService configuration, IServerGameLogic gameLogic)
         {
             _logger = logger;
             _configuration = configuration;
@@ -116,7 +116,7 @@
 
             if (input != null)
             {
-                _gameLogic.OnMessageReceived(peer, input);
+                _gameLogic.OnMessageReceived(new ConnectedClient(peer.Id), input);
             }
         }
 
@@ -139,12 +139,12 @@
 
             _listener.PeerConnectedEvent += peer =>
             {
-                _gameLogic.OnClientConnected(peer);
+                _gameLogic.OnClientConnected(new ConnectedClient(peer.Id));
             };
 
             _listener.PeerDisconnectedEvent += (peer, disconnectInfo) =>
             {
-                _gameLogic.OnClientDisconnected(peer);
+                _gameLogic.OnClientDisconnected(new ConnectedClient(peer.Id));
             };
 
             _listener.NetworkReceiveEvent += (peer, reader, channel, deliveryMethod) =>

@@ -2,32 +2,17 @@ namespace KittyEngine.Core.Client
 {
     using KittyEngine.Application.Server;
     using KittyEngine.Application.Client;
-    using KittyEngine.Contracts;
-    using KittyEngine.Core.Client.Behaviors;
     using KittyEngine.Application.Client.Input;
-    using KittyEngine.Contracts.Client.Outputs;
     using KittyEngine.Application.Graphics;
     using KittyEngine.Application.Physics.Collisions.BVH;
+    using KittyEngine.Contracts;
+    using KittyEngine.Contracts.Client.Outputs;
+    using KittyEngine.Contracts.Services.Logging;
     using KittyEngine.Domain.State;
     using KittyEngine.Domain.Graphics;
-    using KittyEngine.Contracts.Services.Logging;
+    using KittyEngine.Core.Client.Behaviors;
     using Newtonsoft.Json;
     using System.Diagnostics;
-
-    public interface IClientGameLogic
-    {
-        void Bind(INetworkAdapter networkAdapter);
-
-        void HandleServerMessage(GameCommandInput input);
-
-        void HandleServerSnapshot(GameStateSnapshotMessage snapshot);
-
-        void SimulationLoop();
-
-        void RunSimulation(CancellationToken cancellationToken);
-
-        void NetworkLoop(CancellationToken cancellationToken);
-    }
 
     internal class ClientGameLogic : IClientGameLogic
     {

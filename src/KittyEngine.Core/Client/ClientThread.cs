@@ -9,7 +9,7 @@ namespace KittyEngine.Core.Client
     using Newtonsoft.Json;
     using System;
 
-    public class Client
+    public class ClientThread : IClientThread
     {
         private NetManager _client;
         private EventBasedNetListener _listener;
@@ -23,7 +23,7 @@ namespace KittyEngine.Core.Client
         private PlayerInput _player;
         private bool _inGame = false;
 
-        public Client(ILogger logger, IClientGameLogic gameLogic)
+        public ClientThread(ILogger logger, IClientGameLogic gameLogic)
         {
             _logger = logger;
             _gameLogic = gameLogic;

@@ -1,7 +1,7 @@
-using KittyEngine.Core;
 using KittyEngine.Application.Graphics.Assets.Maps;
 using KittyEngine.Core.Server.Behaviors.Compositions;
 using KittyEngine.Contracts.Composition;
+using KittyEngine.Infrastructure.Services.IoC;
 
 namespace KittyEngine.Server;
 
@@ -14,7 +14,7 @@ public static class ServerEngine
 
     public static Thread StartServer(int port = 0, Action<List<CompositionBehavior>>? onloadBehaviors = null, CancellationToken cancellationToken = default)
     {
-        var container = Engine.CreateContainer();
+        var container = ContainerBuilder.CreateContainer();
         var compositionBehaviors = new List<CompositionBehavior>()
             .AddComposer<RegisterServicesBehavior>()
             .AddFpsServerBehaviors();
@@ -36,7 +36,7 @@ public static class ServerEngine
 
         container.Get<IMapBuilderFactory>().RegisterMapsFromAssets();
 
-        var server = container.Get<KittyEngine.Core.Server.Server>();
+        var server = container.Get<KittyEngine.Core.Server.IServerThread>();
 
         var thread = new Thread(() => server.Run(port, cancellationToken));
         thread.Name = "GameServer";

@@ -54,7 +54,7 @@ namespace KittyEngine.Core.Server.Behaviors.Compositions
             container.Register<IMapCollisionBuilder, MapCollisionBuilder>(ServiceBehavior.Scoped);
 
             // Entry point
-            container.Register<Server>(ServiceBehavior.Scoped);
+            container.Register<IServerThread, ServerThread>(ServiceBehavior.Scoped);
         }
     }
 }

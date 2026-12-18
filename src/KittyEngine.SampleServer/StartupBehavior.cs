@@ -5,9 +5,9 @@ namespace KittyEngine.SampleServer
 {
     public class StartupBehavior : ServerBehavior
     {
-        private Core.Server.Server _server;
+        private Core.Server.IServerThread _server;
 
-        public StartupBehavior(Core.Server.Server server)
+        public StartupBehavior(Core.Server.IServerThread server)
         {
             _server = server;
         }

@@ -69,7 +69,7 @@ namespace KittyEngine.Core.Client.Behaviors.Compositions
             container.Register<IClientGameLogic, ClientGameLogic>(ServiceBehavior.Scoped);
 
             // Entry point
-            container.Register<Client>(ServiceBehavior.Scoped);
+            container.Register<IClientThread, ClientThread>(ServiceBehavior.Scoped);
         }
 
         private void OnConsoleStartup(IServiceContainer container)

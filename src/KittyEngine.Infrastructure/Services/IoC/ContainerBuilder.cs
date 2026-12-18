@@ -1,13 +1,12 @@
 using KittyEngine.Contracts.Services.IoC;
-using KittyEngine.Infrastructure.Services.IoC;
 
-namespace KittyEngine.Core
+namespace KittyEngine.Infrastructure.Services.IoC
 {
     /// <summary>
     /// Core container factory configuration.
     /// Host/runtime bootstrapping is owned by adapter/host projects.
     /// </summary>
-    public static class Engine
+    public static class ContainerBuilder
     {
         private static Func<IServiceContainer> _containerBuilder = () => new DependencyInjectionServiceContainer();
 

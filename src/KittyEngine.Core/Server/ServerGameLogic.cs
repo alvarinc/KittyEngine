@@ -8,8 +8,6 @@ namespace KittyEngine.Core.Server
     using KittyEngine.Contracts.Services.Logging;
     using KittyEngine.Infrastructure.Synchronization;
     using KittyEngine.Domain.State;
-    using Player = KittyEngine.Domain.State.Player;
-    using LiteNetLib;
     using Microsoft.AspNetCore.JsonPatch;
     using Newtonsoft.Json;
     using Newtonsoft.Json.Serialization;
@@ -21,11 +19,11 @@ namespace KittyEngine.Core.Server
     {
         void Bind(INetworkAdapter networkAdapter);
 
-        void OnClientConnected(NetPeer peer);
+        void OnClientConnected(ConnectedClient connectedClient);
 
-        void OnClientDisconnected(NetPeer peer);
+        void OnClientDisconnected(ConnectedClient connectedClient);
 
-        void OnMessageReceived(NetPeer peer, GameCommandInput input);
+        void OnMessageReceived(ConnectedClient connectedClient, GameCommandInput input);
 
         void OnStartGame();
 
@@ -104,27 +102,27 @@ namespace KittyEngine.Core.Server
             _networkAdapter = networkAdapter;
         }
 
-        public void OnClientConnected(NetPeer peer)
+        public void OnClientConnected(ConnectedClient connectedClient)
         {
             EnsureIsConnected();
 
             // Register a new player for the client
-            _applicationServerState.ConnectedUsers.TryAdd(peer.Id, new Player(peer.Id));
+            _applicationServerState.ConnectedUsers.TryAdd(connectedClient.PeerId, new Player(connectedClient.PeerId));
             SyncServerGameStateToApplicationState();
-            _logger.Log(LogLevel.Info, $"[Server] Player {peer.Id} : connected.");
+            _logger.Log(LogLevel.Info, $"[Server] Player {connectedClient.PeerId} : connected.");
         }
 
-        public void OnClientDisconnected(NetPeer peer)
+        public void OnClientDisconnected(ConnectedClient connectedClient)
         {
-            _commandValidator.ResetPeer(peer.Id);
-            _lastProcessedCommandSequenceByPeer.Remove(peer.Id);
-            _serverGameState.Players.Remove(peer.Id);
-            _applicationServerState.ConnectedUsers.Remove(peer.Id);
+            _commandValidator.ResetPeer(connectedClient.PeerId);
+            _lastProcessedCommandSequenceByPeer.Remove(connectedClient.PeerId);
+            _serverGameState.Players.Remove(connectedClient.PeerId);
+            _applicationServerState.ConnectedUsers.Remove(connectedClient.PeerId);
             SyncServerGameStateToApplicationState();
-            _logger.Log(LogLevel.Info, $"[Server] Player {peer.Id} : disconnected.");
+            _logger.Log(LogLevel.Info, $"[Server] Player {connectedClient.PeerId} : disconnected.");
         }
 
-        public void OnMessageReceived(NetPeer peer, GameCommandInput input)
+        public void OnMessageReceived(ConnectedClient connectedClient, GameCommandInput input)
         {
             EnsureIsConnected();
 
@@ -134,7 +132,7 @@ namespace KittyEngine.Core.Server
                 return;
             }
 
-            _gameCommandRequests.Enqueue(new GameCommandRequest(peer != null ? peer.Id : -1, input));
+            _gameCommandRequests.Enqueue(new GameCommandRequest(connectedClient != null? connectedClient.PeerId : -1, input));
         }
 
         public void OnStartGame()
