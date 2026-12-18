@@ -126,13 +126,19 @@ namespace KittyEngine.Core.Server
         {
             EnsureIsConnected();
 
-            if (input == null || string.IsNullOrWhiteSpace(input.Command))
+            if (connectedClient == null)
             {
-                _logger.Log(LogLevel.Warn, "[Server] Ignored an empty command.");
+                _logger.Log(LogLevel.Warn, "[Server] Ignored a message. Reason : null connectedClient.");
                 return;
             }
 
-            _gameCommandRequests.Enqueue(new GameCommandRequest(connectedClient != null? connectedClient.PeerId : -1, input));
+            if (input == null || string.IsNullOrWhiteSpace(input.Command))
+            {
+                _logger.Log(LogLevel.Warn, "[Server] Ignored a message. Reason : null or empty command.");
+                return;
+            }
+
+            _gameCommandRequests.Enqueue(new GameCommandRequest(connectedClient.PeerId, input));
         }
 
         public void OnStartGame()

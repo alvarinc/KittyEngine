@@ -97,7 +97,7 @@
 
         public void SendMessage(GameCommandInput input)
         {
-            _gameLogic.OnMessageReceived(null, input);
+            _gameLogic.OnMessageReceived(new ConnectedClient(-1), input);
         }
 
         private void OnCompleteMessageReceived(NetPeer peer, string checksum, byte[] completeMessage)
