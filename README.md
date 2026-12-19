@@ -20,12 +20,13 @@ For use an other map, change `KittyEngine.SampleMaps.MapNames` value in file `sr
 Key concepts:
 - Use `Clean Architecture` design.
 - Client / Server runtime separation
-- Designed for support multiple client kind (here, we have a Wfp client, and a very limited Console client)
-- Multi player support
+- Designed for support multiple client application types (here, we have a Wfp client, and a very limited Console client)
+- Multiplayer support
 
 Future enhancements:
 - Minecraft like players with walking animations
 - Better map management
+- webapp client in React
 
 ### Screenshoots
 
