@@ -24,6 +24,7 @@ Key concepts:
 - Multiplayer support
 
 Future enhancements:
+- Better Wpf demo application
 - Minecraft like players with walking animations
 - Better map management
 - webapp client in React
