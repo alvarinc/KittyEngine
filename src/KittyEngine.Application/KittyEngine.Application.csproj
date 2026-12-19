@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+	<TargetFramework>$(DotNetTargetFramework)</TargetFramework>
+	<ImplicitUsings>enable</ImplicitUsings>
+	<Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\Models\Base\Volume\Volume.obj" />
+    <EmbeddedResource Include="Assets\Skyboxes\sky1-full.png" />
+    <EmbeddedResource Include="Assets\Textures\default.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+	<ProjectReference Include="..\KittyEngine.Domain\KittyEngine.Domain.csproj" />
+	<ProjectReference Include="..\KittyEngine.Contracts\KittyEngine.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+	<PackageReference Include="Microsoft.AspNetCore.JsonPatch" Version="$(MicrosoftAspNetCoreJsonPatchVersion)" />
+    <PackageReference Include="System.Drawing.Common" Version="11.0.1" />
+  </ItemGroup>
+
+</Project>

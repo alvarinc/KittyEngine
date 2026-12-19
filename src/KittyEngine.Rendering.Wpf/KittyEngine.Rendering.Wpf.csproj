@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+	<TargetFramework>$(DotNetWindowsTargetFramework)</TargetFramework>
+	<Nullable>enable</Nullable>
+	<ImplicitUsings>enable</ImplicitUsings>
+	<UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+	<ProjectReference Include="..\KittyEngine.Application\KittyEngine.Application.csproj" />
+	<ProjectReference Include="..\KittyEngine.Infrastructure\KittyEngine.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -2,9 +2,9 @@
 
 ### How to use
 
-Start `KittyEngine.Server`. Then start `KittyEngine.SampleGame`
+Start `KittyEngine.SampleServer`. Then start `KittyEngine.SampleWPFClient`
 
-For use an other map, change `KittyEngine.SampleMaps.MapNames` value in file `src\KittyEngine.Server\StartupBehavior.cs`
+For use an other map, change `KittyEngine.SampleMaps.MapNames` value in file `src\KittyEngine.SampleServer\StartupBehavior.cs`
 
 ### Commands
 
@@ -15,6 +15,19 @@ For use an other map, change `KittyEngine.SampleMaps.MapNames` value in file `sr
 - Jump by press `Space`
 
 - Quit by press `Esc` to open the in-game menu.
+
+### Technical overview
+Key concepts:
+- Use `Clean Architecture` design.
+- Client / Server runtime separation
+- Designed for support multiple client application types (here, we have a Wfp client, and a very limited Console client)
+- Multiplayer support
+
+Future enhancements:
+- Better Wpf demo application
+- Minecraft like players with walking animations
+- Better map management
+- webapp client in React
 
 ### Screenshoots
 

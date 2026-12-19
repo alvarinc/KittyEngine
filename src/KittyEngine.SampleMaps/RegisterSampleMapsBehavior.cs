@@ -1,9 +1,9 @@
-﻿using KittyEngine.Core;
-using KittyEngine.Core.GameEngine.Graphics.Assets;
-using KittyEngine.Core.Graphics.Assets.Maps;
-using KittyEngine.Core.Services.IoC;
+﻿using KittyEngine.Application.Graphics.Assets;
+using KittyEngine.Application.Graphics.Assets.Maps;
+using KittyEngine.Contracts.Services.IoC;
 using KittyEngine.SampleMaps.Maze;
 using System.Reflection;
+using KittyEngine.Contracts.Composition;
 
 namespace KittyEngine.SampleMaps
 {
