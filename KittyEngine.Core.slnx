@@ -1,0 +1,28 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/Samples/">
+    <Project Path="src/KittyEngine.SampleConsoleClient/KittyEngine.SampleConsoleClient.csproj" />
+    <Project Path="src/KittyEngine.SampleMaps/KittyEngine.SampleMaps.csproj" />
+    <Project Path="src/KittyEngine.SampleServer/KittyEngine.SampleServer.csproj" />
+    <Project Path="src/KittyEngine.SampleWPFClient/KittyEngine.SampleWPFClient.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="tests/KittyEngine.Core.Tests/KittyEngine.Core.Tests.csproj" />
+  </Folder>
+  <Project Path="src/KittyEngine.Application/KittyEngine.Application.csproj" />
+  <Project Path="src/KittyEngine.Contracts/KittyEngine.Contracts.csproj" />
+  <Project Path="src/KittyEngine.Domain/KittyEngine.Domain.csproj" />
+  <Project Path="src/KittyEngine.Infrastructure/KittyEngine.Infrastructure.csproj" Id="b173fc57-e6b9-4997-b386-7bef44dc17cb" />
+  <Project Path="src/KittyEngine.Rendering.Console/KittyEngine.Rendering.Console.csproj" />
+  <Project Path="src/KittyEngine.Rendering.Wpf/KittyEngine.Rendering.Wpf.csproj" />
+</Solution>
+
+
+
+
+
+
