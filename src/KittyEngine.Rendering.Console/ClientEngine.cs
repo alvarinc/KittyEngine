@@ -5,6 +5,7 @@ using KittyEngine.Contracts.Client.Model;
 using KittyEngine.Contracts.Composition;
 using KittyEngine.Infrastructure.Client.Behaviors.Compositions;
 using KittyEngine.Infrastructure.Services.IoC;
+using KittyEngine.Rendering.Console.Client.Behaviors.Compositions;
 
 namespace KittyEngine.Rendering.Console;
 

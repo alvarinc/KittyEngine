@@ -2,10 +2,10 @@ using KittyEngine.Application.Server;
 using KittyEngine.Application.Client.Input;
 using KittyEngine.Application.Client.Behaviors;
 using KittyEngine.Contracts.Client.Input.Models;
-using KittyEngine.Rendering.Console.Input.ConsoleKeyboard;
-using KittyEngine.Rendering.Console.Input.ConsoleMouse;
+using KittyEngine.Rendering.Console.Client.Input.ConsoleKeyboard;
+using KittyEngine.Rendering.Console.Client.Input.ConsoleMouse;
 
-namespace KittyEngine.Rendering.Console.Input;
+namespace KittyEngine.Rendering.Console.Client.Input;
 
 internal class ConsoleInputHanlder : IInputHandler
 {
@@ -48,7 +48,7 @@ internal class ConsoleInputHanlder : IInputHandler
     {
     }
 
-    public List<GameCommandInput> HandleEvents(KittyEngine.Domain.State.GameState gameState, string playerId)
+    public List<GameCommandInput> HandleEvents(Domain.State.GameState gameState, string playerId)
     {
         var results = new List<GameCommandInput>();
         var clientBehaviors = _behaviorContainer.GetBehaviors();

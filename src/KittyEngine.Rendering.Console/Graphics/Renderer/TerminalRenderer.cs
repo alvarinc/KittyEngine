@@ -5,7 +5,7 @@ using KittyEngine.Domain.Graphics.Models.Definitions;
 using KittyEngine.Domain.Math;
 using System.Text;
 
-namespace KittyEngine.Rendering.Console.Renderer;
+namespace KittyEngine.Rendering.Console.Graphics.Renderer;
 
 internal class TerminalRenderer : IRenderer
 {

@@ -1,6 +1,6 @@
 using KittyEngine.Contracts.Client.Outputs;
 
-namespace KittyEngine.Rendering.Console.Outputs;
+namespace KittyEngine.Rendering.Console.Client.Outputs;
 
 internal sealed class ConsoleGameHost : IGameHost
 {

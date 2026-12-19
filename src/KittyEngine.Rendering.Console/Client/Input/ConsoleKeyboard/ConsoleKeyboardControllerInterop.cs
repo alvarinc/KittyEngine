@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace KittyEngine.Rendering.Console.Input.ConsoleKeyboard;
+namespace KittyEngine.Rendering.Console.Client.Input.ConsoleKeyboard;
 
 public class ConsoleKeyboardControllerInterop
 {

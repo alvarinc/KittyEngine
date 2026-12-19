@@ -2,12 +2,12 @@ using KittyEngine.Application.Client.Input;
 using KittyEngine.Application.Graphics;
 using KittyEngine.Contracts.Services.IoC;
 using KittyEngine.Contracts.Client.Outputs;
-using KittyEngine.Rendering.Console.Input;
-using KittyEngine.Rendering.Console.Outputs;
-using KittyEngine.Rendering.Console.Renderer;
 using KittyEngine.Contracts.Composition;
+using KittyEngine.Rendering.Console.Graphics.Renderer;
+using KittyEngine.Rendering.Console.Client.Input;
+using KittyEngine.Rendering.Console.Client.Outputs;
 
-namespace KittyEngine.Rendering.Console;
+namespace KittyEngine.Rendering.Console.Client.Behaviors.Compositions;
 
 public sealed class RegisterConsoleServicesBehavior : CompositionBehavior
 {

@@ -1,6 +1,6 @@
 using KittyEngine.Contracts.Client.Input.Models;
 
-namespace KittyEngine.Rendering.Console.Input.ConsoleMouse;
+namespace KittyEngine.Rendering.Console.Client.Input.ConsoleMouse;
 
 public sealed class ConsoleMouseInputFactory
 {

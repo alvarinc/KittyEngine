@@ -1,5 +1,6 @@
 using KittyEngine.Contracts.Client.Model;
-using ConsoleRendering = KittyEngine.Rendering.Console;
+using KittyEngine.Infrastructure.Client;
+using KittyEngine.Rendering.Console;
 
 namespace KittyEngine.SampleConsoleClient
 {
@@ -7,12 +8,23 @@ namespace KittyEngine.SampleConsoleClient
     {
         static void Main(string[] args)
         {
-            var guid = Guid.NewGuid().ToString();
-            var player = new PlayerInput(guid, $"Player-{guid}");
+            var builder = ClientApplication.CreateBuilder();
 
-            Console.WriteLine("Starting client...");
+            // Client configuration
+            var playerId = Guid.NewGuid().ToString();
+            builder.Options.Player = new PlayerInput(playerId, $"Player-{playerId}");
 
-            ConsoleRendering.ClientEngine.RunConsoleClient(player);
+            // Configure default behaviors
+            builder.AddKittyClientEngine();
+            builder.AddFpsClientBehaviors();
+
+            builder.UseConsole();
+
+            // Build app
+            var app = builder.Build();
+
+            // Run app
+            app.Run();
         }
     }
 }
